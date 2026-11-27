@@ -1,0 +1,17 @@
+// Design system Le Label Records — point d'entrée.
+// Ordre : tokens → base → layout → composants (1 partial SCSS ↔ 1 primitive ui/).
+
+@use 'tokens';
+@use 'base';
+@use 'layout';
+@use 'components/logo';
+@use 'components/header';
+@use 'components/footer';
+@use 'components/button';
+@use 'components/label';
+@use 'components/tabs';
+@use 'components/cover';
+@use 'components/hero';
+@use 'components/list';
+@use 'components/ds';
+@use 'components/bcard';

@@ -1,0 +1,72 @@
+@use '../tokens' as *;
+
+// Bloc visuel 3:2 (bannières) et 2:3 (cartes produit)
+.image-container {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  height: 0;
+  padding-bottom: 66.666%;
+  line-height: 0;
+}
+
+.image-container.is-product {
+  padding-bottom: 150%;
+}
+
+// Visuel en contour uniquement (bordure 1px, pas de fond) + pastille centrée
+.cover--red {
+  background-color: var(--bg);
+  border: solid $bw var(--accent);
+  color: var(--accent);
+}
+
+// Au survol, le contour se remplit
+.hover-image:hover .cover--red,
+.hover-image:focus-visible .cover--red {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+// Pastille centrée sur le visuel = nom de l'artiste — taille display dédiée, bien visible
+.image-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  display: inline;
+  background-color: var(--bg);
+  color: var(--accent);
+  padding: 0.5rem 1.25rem 0.58333rem;
+  border: solid $bw var(--accent);
+  border-radius: $radius;
+  white-space: nowrap;
+  font-family: $font-black;
+  font-weight: 900;
+  font-size: $fs-image-label;
+  line-height: 1;
+  text-transform: uppercase;
+  max-width: 92%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.release-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 15px;
+  font-size: $fs-small;
+  line-height: $lh-small;
+}
+
+// Intitulé d'une carte produit (titre / artiste) — plus gros que le corps : 900, capitales
+.release-title {
+  font-family: $font-black;
+  font-weight: 900;
+  font-size: $fs-card-title;
+  line-height: 1.15;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+

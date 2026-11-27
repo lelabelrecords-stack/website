@@ -1,0 +1,40 @@
+@use '../tokens' as *;
+
+#footer {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  margin-top: 2.08333rem;
+  padding: 2.08333rem 3.33333rem 1.5rem;
+}
+
+#footer a {
+  color: var(--on-accent);
+}
+
+#footer a:hover {
+  color: var(--on-accent);
+  text-decoration: underline;
+}
+
+#footer .footer-nav ul {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 5px 20px;
+}
+
+// Colonne infos compacte : 3 lignes max, interligne resserré (équilibre avec la nav à gauche)
+#footer .footer-info p + p {
+  margin-top: 0.41667rem;
+}
+
+#footer .footer-bottom {
+  margin-top: 1.5rem;
+  font-size: $fs-small;
+  line-height: $lh-small;
+}
+
+@media (max-width: $sp) {
+  #footer {
+    padding: 1.5rem 2.08333rem 1rem;
+  }
+}

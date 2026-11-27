@@ -1,0 +1,68 @@
+// Design tokens — Le Label Records
+// Source unique : couleurs (thèmes), typographie, espacements, grille, z-index, traits communs.
+// Toute règle UI doit consommer ces tokens (via var(--*) pour les couleurs runtime).
+
+:root {
+  --accent: #db0000;
+  --bg: #ffffff;
+  --on-accent: #ffffff;
+}
+
+html[data-theme='mono'] {
+  --accent: #343434;
+}
+
+@font-face {
+  font-family: 'Archivo Variable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/archivo-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+$font: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+$font-black: 'Archivo Variable', 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+// Breakpoints
+$sp: 767px;
+$tablet: 1023px;
+$pc-small: 1280px;
+$pc-large: 1700px;
+
+// Grille
+$gut: 25px;
+$cols: 10 14 15 16 20 25 30 33 35 40 45 50 55 60 65 66 70 75 80 85 90 95 100;
+
+// Échelle d'espacement vertical (rem, base 12px) — génère les classes .row … ._____row
+$spaces: (
+  'row': 4.16667rem,
+  '_row': 2.08333rem,
+  '__row': 1.04167rem,
+  '___row': 0.69444rem,
+  '____row': 0.52083rem,
+  '_____row': 0.41667rem
+);
+
+// Échelle typographique
+$fs-small: 0.83333rem;
+$fs-regular: 1rem;
+$fs-lead: clamp(1.5rem, 3.2vw, 2.5rem);
+$fs-h2: clamp(1.5rem, 3.2vw, 2.5rem);
+$fs-h3: 1.25rem;
+$fs-hero: clamp(3.5rem, 14vw, 12rem);
+$fs-marquee: 1.25rem;
+$fs-card-title: 1.25rem;
+$fs-image-label: clamp(1rem, 2.2vw, 1.75rem);
+
+$lh-regular: 1.66667rem;
+$lh-small: 1.25rem;
+
+// Traits communs
+$bw: 1px;
+$radius: 0;
+$z-header: 40;
+$z-menu: 50;
+$z-actions: 60;
+$z-skip: 100;
+$dur: 0.2s;

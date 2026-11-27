@@ -1,0 +1,31 @@
+@use '../tokens' as *;
+
+// Bouton : contour, rempli au survol (même scénario que les cartes produit), suit le thème
+.button {
+  position: relative;
+  display: inline-block;
+  border: solid $bw var(--accent);
+  border-radius: $radius;
+  background-color: var(--bg);
+  color: var(--accent);
+  padding: 0.5rem 1.25rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+// Bouton lien externe : la flèche ↗ (règle globale a[target='_blank']::after) passe
+// dans le coin interne supérieur droit du bouton (dans la zone de padding, sans toucher au texte)
+.button[target='_blank']::after {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.3rem;
+  margin-left: 0;
+  font-size: 0.7em;
+}
+
+.button:hover,
+.button:focus-visible {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+}

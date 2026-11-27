@@ -1,0 +1,56 @@
+{
+  "label_name": "Le Label Records",
+  "baseline": "Label indépendant — Nîmes, France",
+  "description": "ᖇᗴᑕᗝᖇᗪᔕ ᒪᗩᗷᗴᒪ Ꭵᑎ ᑎîᗰᗴᔕ \"ᒪᗩ ᗰᑌᔕᎥɊᑌᗴ ᑎ’ᗴᔕ丅 ᑭᗩᔕ ᔕᎥᗰᑭᒪᗰᗴᑎ丅 ᑌᑎᗴ ᕼᎥᔕ丅ᗝᎥᖇᗴ ᗪᗴ ᔕᗝᑎᔕ, ᑕ’ᗴᔕ丅 ᗩᐯᗩᑎ丅 丅ᗝᑌ丅 ᑌᑎᗴ ᗩᐯᗴᑎᗝᑌᖇᗴ ᑭᖇᗝᖴᗝᑎᗪéᗰᗴᑎ丅 ᕼᑌᗰᗩᎥᑎᗴ.\"",
+  "email": "lelabel@le-label.org",
+  "demo_submission_email": "lelabel@le-label.org",
+  "address": "8 rue Nationale, 30000 Nîmes, France",
+  "design_system_url": "https://lelabelrecords-stack.github.io/website/",
+  "social": {
+    "bandcamp": "https://lelabelrecords.bandcamp.com/",
+    "linktree": "https://linktr.ee/le.label",
+    "instagram": "https://www.instagram.com/le.label/",
+    "soundcloud": "https://soundcloud.com/le.label/"
+  },
+  "radio": {
+    "name": "Le Label²",
+    "tagline": "Un label indépendant, une heure, les morceaux qui le définissent. Une production du Label avec Roxanne et Christophe.",
+    "slots": [
+      {
+        "label": "Rayvox",
+        "detail": "un lundi par mois, 20h, en direct",
+        "link": "https://www.rayvox.org/podcastFilter?e=70&t=&l=1"
+      },
+      {
+        "label": "Raje Radio",
+        "detail": "mardi 20h · 102.5 FM Nîmes / 90.3 FM Avignon",
+        "link": "https://raje.fr/programmes/le-label2"
+      },
+      {
+        "label": "Radio Alliance +",
+        "detail": "jeudi 19h · 103.2 FM Nîmes + DAB+",
+        "link": "https://radioallianceplus.fr/show/le-label-au-carre/"
+      }
+    ],
+    "episodes": [
+      {
+        "n": 1,
+        "label": "PNKSLM Recordings",
+        "place": "Stockholm",
+        "link": "https://www.rayvox.org/podcastFilter?e=70&t=&l=1"
+      },
+      {
+        "n": 2,
+        "label": "Sounds of Subterrania",
+        "place": "Hambourg — fondé en 1998 à Cassel",
+        "link": "https://www.rayvox.org/podcastFilter?e=70&t=&l=1"
+      },
+      {
+        "n": 3,
+        "label": "Chrüsümïsi Records",
+        "place": "Suisse alémanique — « méli-mélo »",
+        "link": "https://www.rayvox.org/podcastFilter?e=70&t=&l=1"
+      }
+    ]
+  }
+}

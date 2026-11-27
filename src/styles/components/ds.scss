@@ -1,0 +1,47 @@
+@use '../tokens' as *;
+
+// Page design system (interne, noindex)
+
+.ds-swatch {
+  height: 4rem;
+  border: $bw solid var(--accent);
+}
+
+.ds-swatch--accent { background-color: #db0000; }
+.ds-swatch--mono { background-color: #343434; }
+.ds-swatch--bg { background-color: #ffffff; }
+
+.ds-box {
+  border: $bw solid var(--accent);
+  padding: 1rem;
+  text-align: center;
+}
+
+// Table de documentation (props, tokens…)
+.ds-table {
+  border-collapse: collapse;
+  font-size: $fs-small;
+  line-height: $lh-small;
+}
+
+.ds-table th,
+.ds-table td {
+  border: $bw solid var(--accent);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ds-table th {
+  font-weight: 700;
+}
+
+// Bloc de code d'exemple (usage d'une primitive)
+.ds-code {
+  border: $bw solid var(--accent);
+  padding: 1rem;
+  font-size: $fs-small;
+  line-height: $lh-small;
+  overflow-x: auto;
+  white-space: pre;
+}
