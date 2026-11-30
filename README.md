@@ -35,6 +35,28 @@ Vérification : [Actions GitHub](https://github.com/lelabelrecords-stack/website
 
 **Source de vérité éditoriale : Notion.** Le CMS vit dans l'espace Notion « Le Label » → page **« CMS — le-label.org »** (9 bases : Config, Liens sociaux, Radio — Antenne, Radio — Épisodes, Artistes, Presse, Sorties, Événements, News). Workflow : on édite dans Notion, on passe l'**État** à « Publié », et `scripts/sync-notion.mjs` (tourné en CI avant le build, ou en local avec `npm run sync:notion`) régénère les `data/*.json` — le site se met à jour au déploiement suivant. Les lignes « Brouillon » partent dans `data/drafts.json` (non embarquées), « Masqué » = embarquées avec `hidden: true`. Les IDs des bases sont dans `notion.databases.json` (non secret) ; le token de l'intégration interne Notion est dans la variable CI masquée `NOTION_TOKEN` (jamais commité). Voir aussi la doc sur la page CMS dans Notion.
 
+**Mise en place (une seule fois)** :
+1. Notion → Paramètres → Connexions → « My integrations » → **nouvelle intégration interne « website-sync »** (lecture seule) → copier le token `secret_…`.
+2. Partager les 9 bases du CMS avec l'intégration (Share → website-sync).
+3. Secrets (jamais commités) :
+   - **GitLab** (projet `le-label-records-group/website` → Settings → CI/CD → Variables) : `NOTION_TOKEN` (masked + protected — `main` doit rester protégée pour qu'un schedule sur `main` reçoive les variables protégées) et `GITHUB_SYNC_TOKEN` (PAT GitHub `contents:write` sur ce dépôt, masked + protected).
+   - **Cloudflare Pages** (projet `website` → Settings → Environment variables, Production + Preview) : `NOTION_TOKEN`, si le sync tourne aussi au build Pages (étape 4).
+4. **Cloudflare Pages** (projet `website` → Settings → Build & deployments) — commande de build :
+   ```
+   npm ci && { [ -n "$NOTION_TOKEN" ] && npm run sync:notion || echo "sync Notion ignoré (pas de NOTION_TOKEN)"; } && npm run build
+   ```
+   (le garde-fou rend la commande sûre même si la variable n'est pas encore posée).
+5. **Déclencheur instantané (optionnel)** : créer un deploy hook Pages (API : `POST /client/v4/accounts/<account_id>/pages/projects/website/deploy_hooks` avec `{"name":"notion"}`) et y brancher un **webhook Notion** de l'intégration website-sync (événements `page.created` / `page.updated` / `page.deleted` sur les 9 bases du CMS) → chaque édition Notion déclenche un rebuild Pages avec resync. Sans webhook, le cron suffit.
+6. **GitLab** → Settings → CI/CD → Schedules : toutes les **30 min**, branche `main`.
+
+**Déclencheurs du sync** (le site reste 100 % statique : le sync ne fait que régénérer `data/*.json` avant le build) :
+- **Cron GitLab toutes les 30 min** (job `notion-sync`) : resync, puis push sur GitHub `main` via `GITHUB_SYNC_TOKEN` **uniquement si `data/` a changé** → miroir `deploy.yml` → pipeline normale → build (resync idempotent) → déploiement Pages. Aucun changement = aucun redéploiement (économie de minutes CI) ; sans `GITHUB_SYNC_TOKEN`, la dérive est seulement loguée (le prochain build resyncera de toute façon).
+- **Webhook Notion → deploy hook Pages** (étape 5) : publication quasi instantanée.
+- **Manuel** : `NOTION_TOKEN=secret_… npm run sync:notion` en local, job `notion-sync` en manuel dans l'UI GitLab, ou `npm run sync:notion -- --check` pour détecter une dérive sans rien écrire (exit 1).
+- **À chaque build** : le job CI `build` et la commande de build Pages resyncrent avant `vite build` quand `NOTION_TOKEN` est présent.
+
+**Validation (bloquante)** : `scripts/sync-notion.mjs` échoue (exit 1, aucun fichier écrit → le build CI échoue) si une ligne est invalide : champ requis manquant, date non ISO `AAAA-MM-JJ`, URL non http(s), slug hors `^[a-z0-9-]+$` ou dupliqué, type d'événement hors `concert|festival|release|tournee`, cover hors `red|black`, relation vers un artiste inconnu, État inconnu. Le mapping Notion → JSON est documenté en tête du script et sur la page CMS dans Notion. Tests du mapping **sans token** (fixtures + `node --test`) : `npm run test:sync` (job CI `sync-tests`, image Node 20, zéro dépendance ajoutée — transport REST en `fetch` natif).
+
 En secours / édition technique directe, tout le contenu reste dans `data/` — éditer les JSON, commit, push sur `main`, le site se met à jour automatiquement :
 
 ```
@@ -75,7 +97,7 @@ Il n'est pas embarqué dans le build de production (ni dans robots.txt/sitemap).
 ## CI, qualité & sécurité
 
 - **GitHub Actions** : `deploy.yml` (miroir GitLab) + `storybook-pages.yml` (DS Storybook → GitHub Pages, noindex).
-- **GitLab CI** (`.gitlab-ci.yml`, branche `main`) : `build` → `audit` (npm audit bloquant, 0 vulnérabilité grâce aux overrides glob/minimatch) → `budget` (`scripts/budget.mjs` : JS ≤ 100 Ko gzip, CSS ≤ 45 Ko, dist ≤ 512 Ko) → `validate` (fichiers attendus dans dist/) → `ds-tests` (Storybook addon-vitest : navigateur playwright headless, inclut le play test de Tab) → `lighthouse` (binaire Chromium téléchargé par Playwright, lancé en direct avec `--remote-debugging-port=0` + Lighthouse connecté via `flags.port` — `scripts/lighthouse-run.mjs` ; budgets `lighthouse-budget.json` : 0 font externe, 0 third-party, poids total ≤ 600 Ko).
+- **GitLab CI** (`.gitlab-ci.yml`, branche `main`) : `build` (resync Notion → `data/*.json` avant le build si `NOTION_TOKEN` est posé, garde-fou sinon) + `notion-sync` (pipeline schedule toutes les 30 min : resync + push GitHub si `data/` change) + `sync-tests` (mapping Notion testé sur fixtures, sans token) → `audit` (npm audit bloquant, 0 vulnérabilité grâce aux overrides glob/minimatch) → `budget` (`scripts/budget.mjs` : JS ≤ 100 Ko gzip, CSS ≤ 45 Ko, dist ≤ 512 Ko) → `validate` (fichiers attendus dans dist/) → `ds-tests` (Storybook addon-vitest : navigateur playwright headless, inclut le play test de Tab) → `lighthouse` (binaire Chromium téléchargé par Playwright, lancé en direct avec `--remote-debugging-port=0` + Lighthouse connecté via `flags.port` — `scripts/lighthouse-run.mjs` ; budgets `lighthouse-budget.json` : 0 font externe, 0 third-party, poids total ≤ 600 Ko).
 - **Écoconception auditée (EcoIndex / RWEB)** : RWEB_0031 via `public/print.css` (`<link media="print">` dans `index.html` : chrome et images masqués, noir sur blanc) ; RWEB_0076 via brotli edge Cloudflare sur tout le texte + police inlinée en data URI (0 requête font) avec garde-fou CI « 0 fichier font dans `dist/` » (`scripts/budget.mjs`). Contrat documenté dans le DS (Storybook → Fondations → Écoconception, ou `/design-system` en dev). Note : EcoIndex met en cache son rapport par URL — re-scanner avec un paramètre anti-cache (`?eco=2`).
 - **Sécurité** : `public/.well-known/security.txt` (RFC 9116), CSP/HSTS/nosniff dans `_headers`, `npm audit` en CI, Dependabot (`.github/dependabot.yml`, hebdo).
 - **Protection de `main`** (à activer côté dashboard GitHub : Settings → Branches → Add rule sur `main` : « Do not allow force pushes » + « Require a pull request before merging » si vous passez en PR ; sinon gardez le push direct mais cochez au minimum l'interdiction du force-push). Templates : `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/`.

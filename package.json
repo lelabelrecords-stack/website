@@ -10,6 +10,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o storybook-static && cp storybook-public/robots.txt storybook-static/robots.txt && rm -f storybook-static/_headers && sed -i 's|<meta name=\"viewport\"|<meta name=\"robots\" content=\"noindex, nofollow\" /><meta name=\"viewport\"|' storybook-static/index.html storybook-static/iframe.html",
     "gen:og-image": "node scripts/gen-og-image.mjs",
+    "sync:notion": "node scripts/sync-notion.mjs",
+    "test:sync": "node --test scripts/sync-notion.test.mjs",
     "test:budget": "node scripts/budget.mjs",
     "test:lh": "node scripts/serve-dist.mjs dist 8080 & sleep 1; node scripts/lighthouse-run.mjs http://127.0.0.1:8080/; RC=$?; kill %1 2>/dev/null; exit $RC",
     "test:storybook": "vitest run"

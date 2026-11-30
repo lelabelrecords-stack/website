@@ -14,16 +14,55 @@ variables:
 build:
   stage: build
   image: $NODE_IMAGE
+  rules:
+    # le cron (schedule) ne lance que le job notion-sync ci-dessous
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+      when: never
+    - when: on_success
   script:
     - npm ci
+    # CMS Notion : resync data/*.json avant le build si le secret est posé
+    # (sinon build depuis les data/ commitées — les forks restent buildables)
+    - 'if [ -n "$NOTION_TOKEN" ]; then npm run sync:notion; else echo "NOTION_TOKEN absent : sync Notion ignoré, build depuis data/ commités"; fi'
     - npm run build
   artifacts:
     paths:
       - $BUILD_OUTPUT_DIR/
 
+# Filet de sécurité du cron GitLab (schedule toutes les 30 min sur main) :
+# resync Notion → data/*.json, et pousse sur GitHub (source) UNIQUEMENT si data/ change.
+# Le push GitHub déclenche deploy.yml (miroir GitLab) → pipeline normale → build + déploiement Pages.
+notion-sync:
+  stage: build
+  image: $NODE_IMAGE
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $PRODUCTION_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $PRODUCTION_BRANCH'
+      when: manual
+      allow_failure: true
+  script:
+    - npm ci --no-audit --no-fund
+    - npm run sync:notion
+    - |
+      if git diff --quiet -- data/; then
+        echo "Aucun changement Notion — rien à pousser, pas de redéploiement."
+      elif [ -z "$GITHUB_SYNC_TOKEN" ]; then
+        echo "Dérive détectée mais GITHUB_SYNC_TOKEN absent : non poussé (le prochain build resyncera de toute façon)."
+        git diff --stat -- data/
+      else
+        git config user.email "bot@le-label.org"
+        git config user.name "le-label-bot"
+        git add data/
+        git commit -m "chore(cms): sync Notion vers data/*.json"
+        git push "https://x-access-token:${GITHUB_SYNC_TOKEN}@github.com/lelabelrecords-stack/website.git" "HEAD:$PRODUCTION_BRANCH"
+        echo "Sync poussé sur GitHub main → miroir GitLab → déploiement Pages."
+      fi
+
 audit:
   stage: validate
   image: $NODE_IMAGE
+  rules:
+    - if: '$CI_PIPELINE_SOURCE != "schedule"'
   script:
     - npm ci --no-audit --no-fund
     # bloquant : aucune vulnérabilité dans les dépendances de production
@@ -45,7 +84,7 @@ validate:
   needs:
     - build
   rules:
-    - if: $CI_COMMIT_BRANCH == $PRODUCTION_BRANCH
+    - if: $CI_COMMIT_BRANCH == $PRODUCTION_BRANCH && $CI_PIPELINE_SOURCE != "schedule"
   script:
     - test -f "$BUILD_OUTPUT_DIR/index.html"
     - test -f "$BUILD_OUTPUT_DIR/favicon.svg"
@@ -57,11 +96,20 @@ validate:
     - test -f "$BUILD_OUTPUT_DIR/vcard/roxane-gire.vcf"
     - 'echo "dist/ OK - deploiement natif Cloudflare Pages (projet $CF_PAGES_PROJECT_NAME, branche $PRODUCTION_BRANCH, output $BUILD_OUTPUT_DIR)."'
 
+sync-tests:
+  stage: test
+  image: $NODE_IMAGE
+  rules:
+    - if: $CI_COMMIT_BRANCH == $PRODUCTION_BRANCH && $CI_PIPELINE_SOURCE != "schedule"
+  script:
+    - npm ci --no-audit --no-fund
+    - npm run test:sync   # mapping Notion → data/*.json testé sur fixtures, sans token
+
 ds-tests:
   stage: test
   image: $NODE_IMAGE_FULL
   rules:
-    - if: $CI_COMMIT_BRANCH == $PRODUCTION_BRANCH
+    - if: $CI_COMMIT_BRANCH == $PRODUCTION_BRANCH && $CI_PIPELINE_SOURCE != "schedule"
   script:
     - npm ci --no-audit --no-fund
     - npx playwright install-deps chromium > /dev/null
@@ -76,7 +124,7 @@ lighthouse:
   needs:
     - build
   rules:
-    - if: $CI_COMMIT_BRANCH == $PRODUCTION_BRANCH
+    - if: $CI_COMMIT_BRANCH == $PRODUCTION_BRANCH && $CI_PIPELINE_SOURCE != "schedule"
   script:
     - npm ci --no-audit --no-fund
     - npx playwright install-deps chromium > /dev/null
