@@ -385,7 +385,7 @@ export function buildFiles(allRows, map) {
 // ---------- transport REST Notion (fetch natif, aucune dépendance) ----------
 
 const NOTION_API = 'https://api.notion.com/v1'
-const NOTION_VERSION = '2025-09-03' // version requise par l'endpoint /data-sources/*
+const NOTION_VERSION = '2026-03-11' // dernière version ; l'endpoint est /v1/data_sources/{id}/query (underscores !)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
 async function notionPost(pathname, token, body, attempt = 0) {
@@ -416,8 +416,9 @@ export async function queryAllRows(dataSource, token) {
   let cursor = null
   do {
     if (cursor) await sleep(350)
-    const res = await notionPost(`/data-sources/${id}/query`, token, {
+    const res = await notionPost(`/data_sources/${id}/query`, token, {
       page_size: 100,
+      result_type: 'page',
       ...(cursor ? { start_cursor: cursor } : {})
     })
     rows.push(...(res.results ?? []))

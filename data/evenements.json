@@ -48,20 +48,20 @@
     "link": "https://korrobor.bandcamp.com"
   },
   {
+    "date": "2027-06-02",
+    "title": "Belles Journées 2027 — co-organisation du Off du TINALS avec FEMAG",
+    "lieu": "Nîmes",
+    "ville": "Nîmes",
+    "type": "festival",
+    "link": null,
+    "dateEnd": "2027-06-06"
+  },
+  {
     "date": null,
     "title": "KØRROBOR — Tour Occitanie (4-5 dates)",
     "lieu": "À construire",
     "ville": "Occitanie",
     "type": "tournee",
-    "link": null
-  },
-  {
-    "date": "2027-06-02",
-    "dateEnd": "2027-06-06",
-    "title": "Belles Journées 2027 — co-organisation du Off du TINALS avec FEMAG",
-    "lieu": "Nîmes",
-    "ville": "Nîmes",
-    "type": "festival",
     "link": null
   }
 ]

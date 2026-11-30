@@ -1,19 +1,32 @@
 [
   {
+    "id": "k0rrobor",
+    "name": "KØRROBOR",
+    "genre": "Power trio instrumental",
+    "ville": "Nîmes",
+    "bio": "Alexandre, Maxime et Nicolas : trois musiciens formés au sein du groupe Gothking, aujourd'hui trio instrumental basé à Nîmes. De l'improvisation, de l'expérimentation et de la spontanéité comme langage à part entière. Sur scène, un set viscéral de 45 à 60 minutes — sans chanteur, mais jamais sans voix : celle des instruments.",
+    "links": {
+      "bandcamp": "https://korrobor.bandcamp.com"
+    },
+    "sorties": [
+      "k0rrobor-ep1"
+    ]
+  },
+  {
     "id": "montevideo",
     "name": "Montevideo",
     "genre": "Post-punk",
     "ville": "Nîmes",
     "bio": "Post-punk moderne et nerveux, porté par l'esprit de Gang of Four et d'Art Brut : des guitares qui avancent d'un pas tranquille, de l'auto-dérision et une critique du zeitgeist avec un sourire. Un morceau qui ne demande pas la permission.",
-    "sorties": [
-      "brawn",
-      "vision"
-    ],
     "links": {
       "artiste": "https://lnk.fanbazz.com/montevideo",
       "clip": "https://www.youtube.com/watch?v=Mn_pscQeAzg",
       "bandcamp": "https://lelabelrecords.bandcamp.com/"
     },
+    "sorties": [
+      "brawn",
+      "vision"
+    ],
     "presse": [
       {
         "quote": "Lean and lairy, serious about music, even as the lyrics indicate that the band know how to skewer their own egos. Brawn will get you hankering for the days when indie music had something to say.",
@@ -26,29 +39,16 @@
     ]
   },
   {
-    "id": "k0rrobor",
-    "name": "KØRROBOR",
-    "genre": "Power trio instrumental",
-    "ville": "Nîmes",
-    "bio": "Alexandre, Maxime et Nicolas : trois musiciens formés au sein du groupe Gothking, aujourd'hui trio instrumental basé à Nîmes. De l'improvisation, de l'expérimentation et de la spontanéité comme langage à part entière. Sur scène, un set viscéral de 45 à 60 minutes — sans chanteur, mais jamais sans voix : celle des instruments.",
-    "sorties": [
-      "k0rrobor-ep1"
-    ],
-    "links": {
-      "bandcamp": "https://korrobor.bandcamp.com"
-    }
-  },
-  {
     "id": "teknotrokids",
     "name": "Teknotrokids",
     "genre": "À écouter",
     "ville": "Nîmes",
     "bio": "LP « Bêtes Rave Party » en préparation sur Le Label, avec une release party à venir.",
-    "sorties": [
-      "teknotrokids-lp"
-    ],
     "links": {
       "bandcamp": "https://lelabelrecords.bandcamp.com/"
-    }
+    },
+    "sorties": [
+      "teknotrokids-lp"
+    ]
   }
 ]
