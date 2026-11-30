@@ -16,6 +16,7 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sé
 - Garde-fou CI RWEB_0076 : `scripts/budget.mjs` échoue si un fichier police (`.woff2/.woff/.ttf/.otf/.eot`) est présent dans `dist/`.
 
 ### Corrigé
+- Setup CMS exécuté par API (token Cloudflare scopé `Pages: Edit`) : build command du projet Pages `website` remplacé par la commande avec sync guardé (`npm ci && { if [ -n "$NOTION_TOKEN" ]; … } && npm run build`, vérifié 200 + rebuild de test `success`), deploy hook « notion » créé (branche main, test `curl -X POST` → build OK). Workflow « Ops — CMS Notion (setup GitLab) » exécuté : variable GitLab `NOTION_TOKEN` créée (masked+protected) + schedule id 4589505 toutes les 30 min sur `main`. Reste : env var Pages `NOTION_TOKEN` (Prod+Preview) et secret GitHub `GITHUB_SYNC_TOKEN` (re-run du workflow ops ensuite).
 - Chemin exact de création de la connexion Notion (UI 2026, documenté dans README + page CMS Notion) : Paramètres → Connexions, Mode développeur activé (Paramètres → Développeur), « + Nouvelle connexion » « website-sync » (capacité « Lire le contenu uniquement », jeton `ntn_…` copié via •••), puis partage de la seule page « CMS — le-label.org » via ••• → Connexions de la page.
 - `public/print.css` : règles encapsulées dans `@media print`, masquage renforcé (menu plein écran `.site-nav`, images `img`).
 
