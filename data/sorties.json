@@ -14,6 +14,18 @@
     "note": "Extrait de l'EP « Vision ». « Brawn » s'attaque à l'obsession contemporaine de la performance — bras, abds, cuisses — et la désosse avec un sourire."
   },
   {
+    "id": "teknotrokids-lp",
+    "title": "Bêtes Rave Party",
+    "artist": "Teknotrokids",
+    "date": "2026-10-16",
+    "type": "LP",
+    "cover": "black",
+    "links": {
+      "bandcamp": "https://lelabelrecords.bandcamp.com/"
+    },
+    "note": "LP en préparation — release party à venir."
+  },
+  {
     "id": "vision",
     "title": "Vision",
     "artist": "Montevideo",
@@ -27,27 +39,15 @@
     "note": "EP « Vision » — post-punk de Nîmes, sorti sur Le Label."
   },
   {
-    "id": "k0rrobor-ep1",
-    "title": "EP1",
+    "id": "k0rrobor-single",
+    "title": "1er Single",
     "artist": "KØRROBOR",
-    "date": "2026-12-18",
-    "type": "EP — 7 titres",
+    "date": "2027-01-15",
+    "type": "Single",
     "cover": "red",
     "links": {
       "bandcamp": "https://korrobor.bandcamp.com"
     },
-    "note": "Premier EP (7 titres) via WiseBand, précédé d'une résidence scénique (Paloma) et d'une release party à Nîmes, puis un tour de 4-5 dates en Occitanie."
-  },
-  {
-    "id": "teknotrokids-lp",
-    "title": "Bêtes Rave Party",
-    "artist": "Teknotrokids",
-    "date": null,
-    "type": "LP",
-    "cover": "black",
-    "links": {
-      "bandcamp": "https://lelabelrecords.bandcamp.com/"
-    },
-    "note": "LP en préparation — release party à venir."
+    "note": "Premier Single"
   }
 ]

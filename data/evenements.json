@@ -40,28 +40,27 @@
     "link": null
   },
   {
-    "date": "2026-12-18",
-    "title": "KØRROBOR — Release Party EP1",
-    "lieu": "Salle à caler",
-    "ville": "Nîmes",
-    "type": "release",
-    "link": "https://korrobor.bandcamp.com"
-  },
-  {
-    "date": "2027-06-02",
+    "date": null,
     "title": "Belles Journées 2027 — co-organisation du Off du TINALS avec FEMAG",
     "lieu": "Nîmes",
     "ville": "Nîmes",
     "type": "festival",
-    "link": null,
-    "dateEnd": "2027-06-06"
+    "link": null
   },
   {
     "date": null,
-    "title": "KØRROBOR — Tour Occitanie (4-5 dates)",
-    "lieu": "À construire",
-    "ville": "Occitanie",
-    "type": "tournee",
+    "title": "Fest’Hoche 2027 — co-organisation du Off du TINALS avec DYNAMO et Musight Club",
+    "lieu": "Nîmes",
+    "ville": "Nîmes",
+    "type": "festival",
     "link": null
+  },
+  {
+    "date": null,
+    "title": "Release Party de KØRROBOR",
+    "lieu": "Nîmes",
+    "ville": "Nîmes",
+    "type": "release",
+    "link": "https://korrobor.bandcamp.com"
   }
 ]

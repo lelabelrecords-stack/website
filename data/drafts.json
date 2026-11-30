@@ -42,6 +42,14 @@
       "ville": "Nîmes",
       "type": "release",
       "link": null
+    },
+    {
+      "date": null,
+      "title": "KØRROBOR — Tour Occitanie (4-5 dates)",
+      "lieu": "À construire",
+      "ville": "Occitanie",
+      "type": "tournee",
+      "link": null
     }
   ],
   "news": [
