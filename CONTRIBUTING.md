@@ -25,7 +25,7 @@ npm run test:storybook   # tests Storybook (addon-vitest + playwright) — en CI
 
 ## Process
 
-- branche `ops/<sujet>` → PR (template `.github/PULL_REQUEST_TEMPLATE.md`) → merge sur `main`.
+- branche `feat/<sujet>` → PR (template `.github/PULL_REQUEST_TEMPLATE.md`) → merge sur `main`.
 - `main` est protégée (pas de force-push) ; Dependabot ouvre des PR hebdo pour les deps.
 - Chaque release taguée : `git tag vX.Y.Z && git push origin vX.Y.Z` (voir CHANGELOG.md). Rollback Cloudflare Pages : Deployments → Revert.
 - Déploiement : push sur `main` → miroir GitLab → build natif Cloudflare Pages → `le-label.org` ; Storybook → GitHub Pages via Actions.
