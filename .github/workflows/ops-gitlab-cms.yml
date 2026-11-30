@@ -1,0 +1,103 @@
+name: Ops — CMS Notion (setup GitLab)
+
+# One-shot manuel (jamais déclenché par un push) : configure GitLab depuis les
+# secrets GitHub, via le secret GITLAB_TOKEN existant (besoin du scope `api`).
+#
+# Utilisation :
+#   1. GitHub → Settings → Secrets and variables → Actions → New repository secret :
+#        NOTION_TOKEN      = token de la connexion Notion « website-sync » (secret_…/ntn_…)
+#        GITHUB_SYNC_TOKEN = PAT fine-grained GitHub, dépôt lelabelrecords-stack/website,
+#                            permission « Contents: Read and write » (pour le push du cron)
+#   2. Actions → « Ops — CMS Notion (setup GitLab) » → Run workflow (branche main).
+#   Le workflow crée/met à jour les variables CI GitLab (masked + protected) et le
+#   schedule toutes les 30 min sur `main`. Idempotent, dry-run possible.
+#   Aucune valeur de secret n'est jamais imprimée dans les logs.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run : affiche les appels GitLab sans rien écrire"
+        type: choice
+        default: "false"
+        options: ["false", "true"]
+
+permissions:
+  contents: read
+
+env:
+  GITLAB_API: "https://gitlab.com/api/v4"
+  GITLAB_PROJECT_PATH: "le-label-records-group/website"
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Résoudre l'ID du projet GitLab
+        id: project
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          ENC=$(python3 -c "import urllib.parse; print(urllib.parse.quote('${{ env.GITLAB_PROJECT_PATH }}', safe=''))")
+          CODE=$(curl -s -o /tmp/proj.json -w "%{http_code}" --header "PRIVATE-TOKEN: $GITLAB_TOKEN" "$GITLAB_API/projects/$ENC")
+          echo "GET /projects/$GITLAB_PROJECT_PATH -> HTTP $CODE"
+          if [ "$CODE" != "200" ]; then
+            head -c 300 /tmp/proj.json; echo
+            echo "::error::GITLAB_TOKEN refuse (scope 'api' manquant ?) - remettre un PAT GitLab avec scope api dans le secret GITLAB_TOKEN, ou faire les étapes 2-3 à la main dans l'UI GitLab"
+            exit 1
+          fi
+          echo "id=$(python3 -c "import json; print(json.load(open('/tmp/proj.json'))['id'])")" >> "$GITHUB_OUTPUT"
+
+      - name: Variable CI GitLab (masked + protected) depuis un secret GitHub
+        # Factorisé en step réutilisable via un script inline ; on itère sur les 2 clés.
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          PROJECT_ID: ${{ steps.project.outputs.id }}
+          DRY: ${{ inputs.dry_run }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          GITHUB_SYNC_TOKEN: ${{ secrets.GITHUB_SYNC_TOKEN }}
+        run: |
+          set -u
+          set_var() {
+            local KEY="$1" VALUE="$2"
+            if [ -z "$VALUE" ]; then echo "secret GitHub $KEY absent -> variable GitLab $KEY ignorée (la poser plus tard, ou à la main)"; return 0; fi
+            local CODE
+            CODE=$(curl -s -o /tmp/v.json -w "%{http_code}" --header "PRIVATE-TOKEN: $GITLAB_TOKEN" "$GITLAB_API/projects/$PROJECT_ID/variables/$KEY")
+            local BODY
+            BODY=$(python3 -c "import json,os; print(json.dumps({'key':os.environ['K'],'value':os.environ['V'],'variable_type':'env_var','protected':True,'masked':True}))" )
+            if [ "$DRY" = "true" ]; then echo "[dry-run] $KEY -> HTTP $CODE ; body {key:$KEY, protected:true, masked:true, value:***}"; return 0; fi
+            if [ "$CODE" = "200" ]; then
+              curl -s --header "PRIVATE-TOKEN: $GITLAB_TOKEN" -H "Content-Type: application/json" -X PUT --data "$BODY" "$GITLAB_API/projects/$PROJECT_ID/variables/$KEY" > /tmp/v.json
+            else
+              curl -s --header "PRIVATE-TOKEN: $GITLAB_TOKEN" -H "Content-Type: application/json" -X POST --data "$BODY" "$GITLAB_API/projects/$PROJECT_ID/variables" > /tmp/v.json
+            fi
+            python3 -c "import json; d=json.load(open('/tmp/v.json')); print('variable', d.get('key'), '-> protected:', d.get('protected'), 'masked:', d.get('masked'))" || { head -c 300 /tmp/v.json; echo; return 1; }
+          }
+          export K=NOTION_TOKEN V="$NOTION_TOKEN"; set_var NOTION_TOKEN "$NOTION_TOKEN"
+          export K=GITHUB_SYNC_TOKEN V="$GITHUB_SYNC_TOKEN"; set_var GITHUB_SYNC_TOKEN "$GITHUB_SYNC_TOKEN"
+
+      - name: Schedule GitLab toutes les 30 min sur main (idempotent)
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          PROJECT_ID: ${{ steps.project.outputs.id }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          LIST=$(curl -s --header "PRIVATE-TOKEN: $GITLAB_TOKEN" "$GITLAB_API/projects/$PROJECT_ID/pipeline_schedules?per_page=100")
+          NB=$(echo "$LIST" | python3 -c "import sys,json; d=json.load(sys.stdin); print(len([s for s in d if s.get('ref')=='main' and s.get('active')]))" 2>/dev/null || echo 0)
+          echo "schedules actifs sur main: $NB"
+          if [ "$NB" -gt 0 ]; then echo "déjà en place — rien à faire"; exit 0; fi
+          if [ "$DRY" = "true" ]; then echo "[dry-run] POST pipeline_schedules {ref: main, cron: */30 * * * *, cron_timezone: Europe/Paris, active: true}"; exit 0; fi
+          curl -s --header "PRIVATE-TOKEN: $GITLAB_TOKEN" -H "Content-Type: application/json" -X POST \
+            --data '{"description":"notion-sync — resync Notion → data/*.json toutes les 30 min","ref":"main","cron":"*/30 * * * *","cron_timezone":"Europe/Paris","active":true}' \
+            "$GITLAB_API/projects/$PROJECT_ID/pipeline_schedules" \
+            | python3 -c "import sys,json; d=json.load(sys.stdin); print('schedule créé: id', d.get('id'), '| cron', d.get('cron'), '| ref', d.get('ref'), '| active', d.get('active'))"
+
+      - name: Récap — étapes restantes manuelles
+        run: |
+          echo "✅ GitLab configuré (variables + schedule 30 min sur main)."
+          echo "Reste à faire à la main :"
+          echo "  1. Notion : créer la connexion interne « website-sync » (lecture seule) et partager la page « CMS — le-label.org » avec (les 9 bases en héritent)."
+          echo "  2. Cloudflare Pages (projet website) : env var NOTION_TOKEN (Production + Preview) PUIS build command :"
+          echo "     npm ci && { if [ -n \"\$NOTION_TOKEN\" ]; then npm run sync:notion; else echo \"sync Notion ignoré (pas de NOTION_TOKEN)\"; fi; } && npm run build"
+          echo "  3. Cloudflare Pages : créer un deploy hook nommé « notion » (Settings → Build & deployments → Deploy hooks) et y brancher le webhook Notion de la connexion website-sync (événements page.created / page.updated / page.deleted)."
+          echo "  4. Branche main protégée côté GitLab (pour que les variables protected soient servies au schedule)."
