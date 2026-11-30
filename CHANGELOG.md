@@ -16,6 +16,7 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sé
 - Garde-fou CI RWEB_0076 : `scripts/budget.mjs` échoue si un fichier police (`.woff2/.woff/.ttf/.otf/.eot`) est présent dans `dist/`.
 
 ### Corrigé
+- Chemin exact de création de la connexion Notion (UI 2026, documenté dans README + page CMS Notion) : Paramètres → Connexions, Mode développeur activé (Paramètres → Développeur), « + Nouvelle connexion » « website-sync » (capacité « Lire le contenu uniquement », jeton `ntn_…` copié via •••), puis partage de la seule page « CMS — le-label.org » via ••• → Connexions de la page.
 - `public/print.css` : règles encapsulées dans `@media print`, masquage renforcé (menu plein écran `.site-nav`, images `img`).
 
 ### Changé (revue UX complète, documentée dans le DS + Storybook)
