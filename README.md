@@ -1,6 +1,6 @@
 # Le Label Records — site web
 
-> **Documentation d'exploitation complète** (infra Cloudflare/Pages, GitHub, GitLab, CMS Notion, secrets & rotation, runbook, historique) : page **« 📚 Documentation — le-label.org (website) »** dans l'espace Notion « Le Label » (9 pages filles). Règle : aucun token n'y est écrit en clair.
+> **Documentation d'exploitation complète** (infra Cloudflare/Pages, GitHub, GitLab, CMS Notion, secrets & rotation, runbook, historique) : page **« 📚 Documentation — le-label.org (website) »** dans la page **« Documentation »** de l'espace Notion « Le Label » (9 pages filles) : https://app.notion.com/p/42800a619ad38174ac41f368ab89b3c4 Règle : aucun token n'y est écrit en clair.
 
 Site vitrine du **Le Label Records** (label indépendant, Nîmes). React + Vite + SCSS, design brutaliste maison (grille stricte `.col-*`, rouge `#db0000`, noir/blanc, typographie Archivo auto-hébergée, logo contour-rouge). Le site est pensé **écoconception** (aucune image raster, aucun traceur, 1 police woff2 inlinée en data URI, ~100 Ko au total) et **accessible** (landmarks sémantiques, lien « Aller au contenu », `aria-current` sur la nav, focus visible, `prefers-reduced-motion` respecté, contrastes AA).
 
