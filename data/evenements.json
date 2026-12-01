@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-10-16",
+    "title": "Teknotrokids - Release Party",
+    "lieu": "Rue Ruffi - Expo de Ouf",
+    "ville": "Nîmes",
+    "type": "concert",
+    "link": null
+  },
+  {
     "date": "2026-10-30",
     "title": "Montevideo",
     "lieu": "Supersonic",
@@ -49,7 +57,7 @@
   },
   {
     "date": null,
-    "title": "Fest’Hoche 2027 — co-organisation du Off du TINALS avec DYNAMO et Musight Club",
+    "title": "Fest’Hoche 2027 — co-organisation avec DYNAMO et Musight Club",
     "lieu": "Nîmes",
     "ville": "Nîmes",
     "type": "festival",
