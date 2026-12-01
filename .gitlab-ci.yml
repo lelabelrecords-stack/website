@@ -74,8 +74,11 @@ audit:
 budget:
   stage: validate
   image: $NODE_IMAGE
+  rules:
+    - if: '$CI_PIPELINE_SOURCE != "schedule"'
   needs:
-    - build
+    - job: build
+      optional: true   # sur une pipeline schedule, build n'existe pas (when: never)
   script:
     - node scripts/budget.mjs
 
@@ -83,7 +86,8 @@ validate:
   stage: validate
   image: $NODE_IMAGE
   needs:
-    - build
+    - job: build
+      optional: true
   rules:
     - if: $CI_COMMIT_BRANCH == $PRODUCTION_BRANCH && $CI_PIPELINE_SOURCE != "schedule"
   script:
@@ -123,7 +127,8 @@ lighthouse:
   stage: perf
   image: $NODE_IMAGE_FULL
   needs:
-    - build
+    - job: build
+      optional: true
   rules:
     - if: $CI_COMMIT_BRANCH == $PRODUCTION_BRANCH && $CI_PIPELINE_SOURCE != "schedule"
   script:
