@@ -339,15 +339,16 @@ export default function DesignSystem() {
           ))}
         </div>
         <PropsTable rows={[
-          ['person', 'objet', 'entrée de data/vcards.json : slug, first, last, fn, title, email, tel, telE164 — photo servie sur /vcard/<slug>.jpg, vCard sur /vcard/<slug>.vcf']
+          ['person', 'objet', 'entrée de data/vcards.json : slug, first, last, fn, title, email, tel, telE164, url, qr — photo /vcard/<slug>.jpg, vCard /vcard/<slug>.vcf, QR /vcard/<slug>-qr.svg']
         ]} />
         <p className="__row textsize-small">
           Carte de visite digitale du label : contour 1px, photo carrée, nom en display, rôle, verbatim, contacts (email, tél, adresse, émission Le Label² sur Rayvox / Raje Radio / Radio Alliance+).
           CTA unique « Ajouter à mes contacts » = téléchargement du .vcf statique servi sur <code>/vcard/</code> (UTF-8 via <code>_headers</code>, <code>PHOTO</code> embarquée en base64 brut RFC 6350).
           Les pages statiques <code>/vcard/</code> (index + 2 cartes, copiées depuis le dépôt <code>vcard</code>) reprennent la même mise en page en HTML autonome.
+          Chaque carte embarque aussi son <strong>QR code</strong> rouge #DB0000 (<code>/vcard/&lt;slug&gt;-qr.svg</code>) pointant vers <code>https://le-label.org/vcard/&lt;slug&gt;</code>.
         </p>
         <Regles
-          faire="une carte par personne, CTA unique « Ajouter à mes contacts » pointant vers /vcard/<slug>.vcf."
+          faire="une carte par personne, CTA unique « Ajouter à mes contacts » vers /vcard/<slug>.vcf, plus le QR code /vcard/<slug>-qr.svg (rouge #DB0000) vers le-label.org/vcard/<slug>."
           eviter={'pas de second bouton « télécharger » (doublon), pas de lien de pied de carte, pas de génération côté client (le .vcf statique embarque déjà la photo).'}
         />
         <Code>{'<BusinessCard person={vcards.people[0]} />\n<BusinessCard person={vcards.people[1]} />'}</Code>

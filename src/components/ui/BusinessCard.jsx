@@ -49,6 +49,18 @@ export default function BusinessCard({ person, className = '' }) {
       <Button href={`/vcard/${person.slug}.vcf`} download={`${person.slug}.vcf`} className="bcard__cta">
         Ajouter à mes contacts
       </Button>
+      {person.qr && (
+        <div className="bcard__qr">
+          <img
+            src={person.qr}
+            alt={`QR code vers la carte de ${person.fn} : ${person.url ?? `/vcard/${person.slug}`}`}
+            width="112"
+            height="112"
+            loading="lazy"
+          />
+          {person.url && <p className="bcard__qr-cap">QR code — {person.url}</p>}
+        </div>
+      )}
     </article>
   )
 }

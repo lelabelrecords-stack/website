@@ -9,7 +9,9 @@
       "title": "Co-fondateur",
       "email": "lelabel@le-label.org",
       "tel": "06 20 50 14 07",
-      "telE164": "+33620501407"
+      "telE164": "+33620501407",
+      "url": "https://le-label.org/vcard/christophe-bonnici",
+      "qr": "/vcard/christophe-bonnici-qr.svg"
     },
     {
       "slug": "roxane-gire",
@@ -19,7 +21,9 @@
       "title": "Co-fondatrice",
       "email": "lelabel@le-label.org",
       "tel": "06 99 04 47 01",
-      "telE164": "+33699044701"
+      "telE164": "+33699044701",
+      "url": "https://le-label.org/vcard/roxane-gire",
+      "qr": "/vcard/roxane-gire-qr.svg"
     }
   ]
 }

@@ -99,6 +99,13 @@ validate:
     - test -f "$BUILD_OUTPUT_DIR/vcard/index.html"
     - test -f "$BUILD_OUTPUT_DIR/vcard/christophe-bonnici.vcf"
     - test -f "$BUILD_OUTPUT_DIR/vcard/roxane-gire.vcf"
+    - test -f "$BUILD_OUTPUT_DIR/vcard/christophe-bonnici-qr.svg"
+    - test -f "$BUILD_OUTPUT_DIR/vcard/roxane-gire-qr.svg"
+    - test -f "$BUILD_OUTPUT_DIR/vcard/christophe-bonnici-qr.png"
+    - test -f "$BUILD_OUTPUT_DIR/vcard/roxane-gire-qr.png"
+    - test -f "$BUILD_OUTPUT_DIR/vcard/qr-manifest.json"
+    - test -f "$BUILD_OUTPUT_DIR/assets/apple-touch-icon.png"
+    - test -f "$BUILD_OUTPUT_DIR/vcard/assets/apple-touch-icon.png"
     - 'echo "dist/ OK - deploiement natif Cloudflare Pages (projet $CF_PAGES_PROJECT_NAME, branche $PRODUCTION_BRANCH, output $BUILD_OUTPUT_DIR)."'
 
 sync-tests:

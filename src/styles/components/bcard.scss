@@ -101,3 +101,27 @@
   margin-top: 20px;
   width: 100%;
 }
+
+.bcard__qr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 12px;
+  border: $bw solid var(--accent);
+
+  img {
+    width: 112px;
+    height: 112px;
+    display: block;
+    flex: none;
+  }
+}
+
+.bcard__qr-cap {
+  margin: 0;
+  font-size: $fs-small;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
