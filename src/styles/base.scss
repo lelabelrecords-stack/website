@@ -65,8 +65,10 @@ a:hover {
 }
 
 // Lien externe : marqueur ↗ automatique (règle DS globale, aussi sur .button externe)
+// \FE0E = variation selector "texte" : glyphe monochrome forcé, jamais le rendu emoji
+// couleur (Noto Color Emoji sur Android) qui casse la mise en page, notamment en responsive
 a[target='_blank']::after {
-  content: '\2197';
+  content: '\2197\FE0E';
   font-size: 0.85em;
   margin-left: 0.15em;
 }

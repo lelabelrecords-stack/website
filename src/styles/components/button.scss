@@ -21,6 +21,7 @@
   right: 0.3rem;
   margin-left: 0;
   font-size: 0.7em;
+  line-height: 1; // métrique stable : la flèche reste dans le coin même si la police de secours change
 }
 
 .button:hover,
