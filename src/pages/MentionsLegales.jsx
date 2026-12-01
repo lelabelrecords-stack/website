@@ -48,18 +48,33 @@ export default function MentionsLegales() {
       <section aria-labelledby="ml-donnees" className="_row">
         <h2 id="ml-donnees">Données personnelles &amp; confidentialité</h2>
         <ul className="_row">
-          <ListItem>Aucun cookie, aucun traceur, aucune mesure d'audience.</ListItem>
           <ListItem>
-            Le choix de couleur du site (rouge/gris) est stocké uniquement dans le
-            <code>localStorage</code> de votre navigateur, jamais transmis.
+            Aucun cookie, aucune mesure d'audience, aucune publicité : aucun bandeau de
+            consentement n'est affiché, car le site n'utilise aucun traceur soumis à
+            consentement (art. 82 de la loi Informatique et Libertés).
+          </ListItem>
+          <ListItem>
+            Le choix de couleur du site (rouge/gris) est stocké uniquement dans le{' '}
+            <code>localStorage</code> de votre navigateur — jamais transmis, conservé
+            jusqu'à suppression manuelle (outils de développement → stockage).
+          </ListItem>
+          <ListItem>
+            L'hébergement Cloudflare peut poser un cookie de sécurité <code>__cf_bm</code>{' '}
+            (strictement nécessaire à la protection anti-bot, exempt de consentement).
+          </ListItem>
+          <ListItem>
+            Newsletter (envoi via Brevo) : si vous vous inscrivez, des statistiques
+            d'ouverture et de clics sont mesurées avec votre consentement ; désinscription
+            en un clic dans chaque email.
           </ListItem>
           <ListItem>
             Les emails envoyés via les liens « mailto » partent de votre propre client mail ;
             aucune donnée n'est collectée par le site.
           </ListItem>
           <ListItem>
-            Pour exercer vos droits (accès, rectification, suppression), écrivez à{' '}
-            <a href={`mailto:${config.email}`}>{config.email}</a>.
+            Pour exercer vos droits (accès, rectification, effacement), écrivez à{' '}
+            <a href={`mailto:${config.email}`}>{config.email}</a>. Vous pouvez aussi saisir
+            la CNIL (www.cnil.fr).
           </ListItem>
         </ul>
       </section>
