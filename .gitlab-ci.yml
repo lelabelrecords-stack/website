@@ -34,7 +34,7 @@ build:
 # Le push GitHub déclenche deploy.yml (miroir GitLab) → pipeline normale → build + déploiement Pages.
 notion-sync:
   stage: build
-  image: $NODE_IMAGE
+  image: $NODE_IMAGE_FULL  # bookworm inclut git (diff/commit/push) — alpine non (job plantait en exit 127)
   rules:
     - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $PRODUCTION_BRANCH'
     - if: '$CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $PRODUCTION_BRANCH'
