@@ -74,6 +74,15 @@ Vérification : [Actions GitHub](https://github.com/lelabelrecords-stack/website
 
 Filet automatique : cron GitLab 30 min + resync à chaque build. Si le hook fuit/est perdu : le recéer (dashboard Deploy hooks ou `POST …/deploy_hooks`) et mettre à jour la doc privée.
 
+## Sécurité & déploiement — état au 2026-12-02 (post-audit)
+
+- **Dépôt public nettoyé** : historique réécrit, 100 % des commits signés `Le Label Bot <bot@le-label.org>` (auteur + committer) ; plus aucune branche/tag de l'ancien outil, ni adresse perso, ni URL de hook dans tout l'historique (scan complet dépôt + historique).
+- **GitHub** : `main` protégée (force-push et suppression interdits, admins inclus) ; secret scanning + push protection actifs ; 2FA activée. Secrets exposés un temps dans une conversation : révoqués/rotatés côté fournisseurs (Notion, Cloudflare, Brevo).
+- **En-têtes prod vérifiées en ligne** : CSP strict (`frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, `upgrade-insecure-requests`), HSTS 1 an includeSubDomains, `X-Frame-Options: DENY`, `nosniff`, referrer/permissions-policy, http→https 301, `security.txt` valide (renouveler avant 2027-12-31).
+- **DNS** : DNSSEC actif (DS publié, flag AD=true), SPF/DMARC/MX vérifiés ; DMARC → `p=quarantine` dans 2–4 semaines si rapports RUA propres. **Zone Cloudflare** : Security level + Bot Fight Mode ON.
+- **Déploiement** : push `main` → miroir GitHub→GitLab (Actions) → CI GitLab → build Cloudflare Pages (resync Notion si `NOTION_TOKEN` posé) → le-label.org. Chemins d'urgence : encadré 🚨 ci-dessus. Cron GitLab 30 min (job `notion-sync`, image bookworm = git inclus) : resync + push `chore(cms): sync…` sur GitHub UNIQUEMENT si dérive et `GITHUB_SYNC_TOKEN` présent.
+- **Doc privée détaillée** (runbook, noms/scopes des secrets sans valeurs, procédures de rotation) : Notion, espace « Le Label » → Documentation → « 📚 Documentation — le-label.org (website) ».
+
 **Validation (bloquante)** : `scripts/sync-notion.mjs` échoue (exit 1, aucun fichier écrit → le build CI échoue) si une ligne est invalide : champ requis manquant, date non ISO `AAAA-MM-JJ`, URL non http(s), slug hors `^[a-z0-9-]+$` ou dupliqué, type d'événement hors `concert|festival|release|tournee`, cover hors `red|black`, relation vers un artiste inconnu, État inconnu. Le mapping Notion → JSON est documenté en tête du script et sur la page CMS dans Notion. Tests du mapping **sans token** (fixtures + `node --test`) : `npm run test:sync` (job CI `sync-tests`, image Node 20, zéro dépendance ajoutée — transport REST en `fetch` natif).
 
 En secours / édition technique directe, tout le contenu reste dans `data/` — éditer les JSON, commit, push sur `main`, le site se met à jour automatiquement :
