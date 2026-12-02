@@ -67,6 +67,13 @@ Vérification : [Actions GitHub](https://github.com/lelabelrecords-stack/website
 - **Manuel** : `NOTION_TOKEN=secret_… npm run sync:notion` en local, job `notion-sync` en manuel dans l'UI GitLab, ou `npm run sync:notion -- --check` pour détecter une dérive sans rien écrire (exit 1).
 - **À chaque build** : le job CI `build` et la commande de build Pages resyncrent avant `vite build` quand `NOTION_TOKEN` est présent.
 
+**🚨 En prod, sync immédiat (au choix selon le besoin) :**
+1. **Site live tout de suite, sans commit** (~1–2 min) : `curl -X POST https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/<hook_id>` — le build Pages resync (`NOTION_TOKEN` présent côté Pages) puis redéploie. L'URL du hook est **secrète** : dashboard (projet Pages `website` → Settings → Builds & deployments → Deploy hooks), doc Notion privée « 07 Runbook », et à conserver dans le gestionnaire de mots de passe. Note : le sync a lieu dans l'environnement de build uniquement — la dérive sera commitée sur `main` au prochain cron/push (aucune divergence en prod, tout build resync).
+2. **Sync + commit + déploiement complet** : GitLab → CI/CD → Pipelines → **Run pipeline** (`main`) → Play sur le job manuel `notion-sync` (sync, commit `chore(cms): sync…`, push GitHub via `GITHUB_SYNC_TOKEN` → miroir → Pages). Ou Schedules → « … » → **Play**.
+3. **Depuis un poste avec le token Notion** : `NOTION_TOKEN=… npm run sync:notion && npm run test:sync && npm run build && npm run test:budget`, puis commit `data/` et push sur `main`.
+
+Filet automatique : cron GitLab 30 min + resync à chaque build. Si le hook fuit/est perdu : le recéer (dashboard Deploy hooks ou `POST …/deploy_hooks`) et mettre à jour la doc privée.
+
 **Validation (bloquante)** : `scripts/sync-notion.mjs` échoue (exit 1, aucun fichier écrit → le build CI échoue) si une ligne est invalide : champ requis manquant, date non ISO `AAAA-MM-JJ`, URL non http(s), slug hors `^[a-z0-9-]+$` ou dupliqué, type d'événement hors `concert|festival|release|tournee`, cover hors `red|black`, relation vers un artiste inconnu, État inconnu. Le mapping Notion → JSON est documenté en tête du script et sur la page CMS dans Notion. Tests du mapping **sans token** (fixtures + `node --test`) : `npm run test:sync` (job CI `sync-tests`, image Node 20, zéro dépendance ajoutée — transport REST en `fetch` natif).
 
 En secours / édition technique directe, tout le contenu reste dans `data/` — éditer les JSON, commit, push sur `main`, le site se met à jour automatiquement :
