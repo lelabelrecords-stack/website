@@ -3,8 +3,8 @@
  * sync-notion.mjs — Notion (source de vérité éditoriale) → data/*.json
  *
  * Option A (retenue) : le site reste 100 % statique. Ce script régénère les
- * fichiers data/*.json AVANT le build (job CI `build`, cron GitLab, Pages,
- * ou en local). Aucun nouveau paquet : transport REST direct (fetch natif,
+ * fichiers data/*.json AVANT le build (job CI `build`, job manuel `notion-sync`
+ * GitLab, Pages, ou en local). Aucun nouveau paquet : transport REST direct (fetch natif,
  * Node ≥ 18), donc compatible avec l'image node:20-alpine de la CI.
  *
  * Usage :

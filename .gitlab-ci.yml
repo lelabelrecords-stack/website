@@ -15,7 +15,8 @@ build:
   stage: build
   image: $NODE_IMAGE
   rules:
-    # le cron (schedule) ne lance que le job notion-sync ci-dessous
+    # aucun job automatique sur les pipelines schedule (quota CI compte gratuit) :
+    # le sync Notion ne se lance plus que manuellement (job notion-sync ci-dessous)
     - if: '$CI_PIPELINE_SOURCE == "schedule"'
       when: never
     - when: on_success
@@ -29,14 +30,14 @@ build:
     paths:
       - $BUILD_OUTPUT_DIR/
 
-# Filet de sécurité du cron GitLab (schedule toutes les 30 min sur main) :
+# Sync Notion manuel uniquement (bouton Play dans GitLab, pipeline lancée à la main) :
+# plus de schedule automatique, pour préserver les quotas CI du compte gratuit GitLab.
 # resync Notion → data/*.json, et pousse sur GitHub (source) UNIQUEMENT si data/ change.
 # Le push GitHub déclenche deploy.yml (miroir GitLab) → pipeline normale → build + déploiement Pages.
 notion-sync:
   stage: build
   image: $NODE_IMAGE_FULL  # bookworm inclut git (diff/commit/push) — alpine non (job plantait en exit 127)
   rules:
-    - if: '$CI_PIPELINE_SOURCE == "schedule" && $CI_COMMIT_BRANCH == $PRODUCTION_BRANCH'
     - if: '$CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_BRANCH == $PRODUCTION_BRANCH'
       when: manual
       allow_failure: true

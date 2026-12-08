@@ -9,8 +9,10 @@ name: Ops — CMS Notion (setup GitLab)
 #        GITHUB_SYNC_TOKEN = PAT fine-grained GitHub, dépôt lelabelrecords-stack/website,
 #                            permission « Contents: Read and write » (pour le push du cron)
 #   2. Actions → « Ops — CMS Notion (setup GitLab) » → Run workflow (branche main).
-#   Le workflow crée/met à jour les variables CI GitLab (masked + protected) et le
-#   schedule toutes les 30 min sur `main`. Idempotent, dry-run possible.
+#   Le workflow crée/met à jour les variables CI GitLab (masked + protected) et
+#   supprime les schedules existants sur `main` : le sync Notion est manuel
+#   (job `notion-sync` à lancer à la main dans GitLab) pour préserver les quotas
+#   CI du compte gratuit. Idempotent, dry-run possible.
 #   Aucune valeur de secret n'est jamais imprimée dans les logs.
 
 on:
@@ -76,40 +78,28 @@ jobs:
           export K=NOTION_TOKEN V="$NOTION_TOKEN"; set_var NOTION_TOKEN "$NOTION_TOKEN"
           export K=GITHUB_SYNC_TOKEN V="$GITHUB_SYNC_TOKEN"; set_var GITHUB_SYNC_TOKEN "$GITHUB_SYNC_TOKEN"
 
-      - name: Schedule GitLab toutes les 30 min sur main (idempotent)
+      - name: Supprimer les schedules GitLab sur main (sync Notion manuel uniquement)
         env:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
           PROJECT_ID: ${{ steps.project.outputs.id }}
           DRY: ${{ inputs.dry_run }}
         run: |
           LIST=$(curl -s --header "PRIVATE-TOKEN: $GITLAB_TOKEN" "$GITLAB_API/projects/$PROJECT_ID/pipeline_schedules?per_page=100")
-          IDS=$(echo "$LIST" | python3 -c "import sys,json; d=json.load(sys.stdin); a=[s for s in d if s.get('ref') in ('main','refs/heads/main') and s.get('active')]; a.sort(key=lambda s: s.get('created_at') or ''); print(' '.join(str(s['id']) for s in a))" 2>/dev/null || echo "")
+          IDS=$(echo "$LIST" | python3 -c "import sys,json; d=json.load(sys.stdin); a=[s for s in d if s.get('ref') in ('main','refs/heads/main')]; print(' '.join(str(s['id']) for s in a))" 2>/dev/null || echo "")
           NB=$(echo $IDS | wc -w)
-          echo "schedules actifs sur main: $NB ($IDS)"
-          if [ "$NB" -gt 1 ]; then
-            KEEP=$(echo $IDS | awk '{print $NF}')
-            if [ "$DRY" = "true" ]; then
-              echo "[dry-run] garderait le plus récent (id $KEEP), supprimerait: $(echo $IDS | awk '{for(i=1;i<NF;i++) printf "%s ",$i}')"
-            else
-              for ID in $IDS; do
-                if [ "$ID" != "$KEEP" ]; then
-                  CODE=$(curl -s -o /dev/null -w "%{http_code}" --header "PRIVATE-TOKEN: $GITLAB_TOKEN" -X DELETE "$GITLAB_API/projects/$PROJECT_ID/pipeline_schedules/$ID")
-                  echo "schedule doublon $ID supprimé (HTTP $CODE)"
-                fi
-              done
-              echo "un seul schedule actif conservé: id $KEEP"
-            fi
-          fi
-          if [ "$NB" -gt 0 ]; then echo "déjà en place — rien à créer"; exit 0; fi
-          if [ "$DRY" = "true" ]; then echo "[dry-run] POST pipeline_schedules {ref: main, cron: */30 * * * *, cron_timezone: Europe/Paris, active: true}"; exit 0; fi
-          curl -s --header "PRIVATE-TOKEN: $GITLAB_TOKEN" -H "Content-Type: application/json" -X POST \
-            --data '{"description":"notion-sync — resync Notion → data/*.json toutes les 30 min","ref":"main","cron":"*/30 * * * *","cron_timezone":"Europe/Paris","active":true}' \
-            "$GITLAB_API/projects/$PROJECT_ID/pipeline_schedules" \
-            | python3 -c "import sys,json; d=json.load(sys.stdin); print('schedule créé: id', d.get('id'), '| cron', d.get('cron'), '| ref', d.get('ref'), '| active', d.get('active'))"
+          echo "schedules sur main: $NB ($IDS)"
+          if [ "$NB" -eq 0 ]; then echo "aucun schedule sur main — rien à supprimer"; exit 0; fi
+          if [ "$DRY" = "true" ]; then echo "[dry-run] supprimerait les schedules: $IDS"; exit 0; fi
+          for ID in $IDS; do
+            CODE=$(curl -s -o /dev/null -w "%{http_code}" --header "PRIVATE-TOKEN: $GITLAB_TOKEN" -X DELETE "$GITLAB_API/projects/$PROJECT_ID/pipeline_schedules/$ID")
+            echo "schedule $ID supprimé (HTTP $CODE)"
+          done
+          echo "plus aucun schedule sur main : le sync Notion se lance à la demande (job notion-sync, bouton Play)"
 
       - name: Récap — étapes restantes manuelles
         run: |
-          echo "✅ GitLab configuré (variables + schedule 30 min sur main)."
+          echo "✅ GitLab configuré (variables masked+protected, schedules sur main supprimés)."
+          echo "Sync Notion à la demande : GitLab → CI/CD → Pipelines → Run pipeline (main) → Play sur le job manuel notion-sync."
           echo "Reste à faire à la main :"
           echo "  1. Notion : créer la connexion interne « website-sync » (lecture seule) et partager la page « CMS — le-label.org » avec (les 9 bases en héritent)."
           echo "  2. Cloudflare Pages (projet website) : env var NOTION_TOKEN (Production + Preview) PUIS build command :"
