@@ -1,0 +1,44 @@
+name: notion-sync (manuel)
+
+# Sync Notion → data/*.json à la demande, sans consommer de compute minutes
+# GitLab (lancer sur la branche main) :
+#   Actions → « notion-sync (manuel) » → Run workflow.
+# Si data/ change : commit « chore(cms): sync Notion vers data/*.json » + push
+# sur main → pipeline CI → déploiement Cloudflare Pages.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  notion-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Resync Notion → data/*.json
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: |
+          if [ -z "$NOTION_TOKEN" ]; then echo "NOTION_TOKEN absent : notion-sync ignoré (secret Actions à renseigner)"; exit 0; fi
+          npm run sync:notion
+      - name: Commit + push si data/ a changé
+        run: |
+          if git diff --quiet -- data/; then
+            echo "Aucun changement Notion — rien à pousser, pas de redéploiement."
+          else
+            git config user.email "bot@le-label.org"
+            git config user.name "le-label-bot"
+            git add data/
+            git commit -m "chore(cms): sync Notion vers data/*.json"
+            git push
+            echo "Sync poussé sur main → CI → déploiement Pages."
+          fi

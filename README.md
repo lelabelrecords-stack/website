@@ -7,35 +7,32 @@ Site vitrine du **Le Label Records** (label indépendant, Nîmes). React + Vite 
 ## Process de déploiement automatique
 
 ```
-GitHub  lelabelrecords-stack/website   (code source, branche main)
-   ↓ push sur main → GitHub Actions (.github/workflows/deploy.yml) — miroir
-GitLab  le-label-records-group/website (miroir + déclencheur)
-   ↓ push sur main → pipeline GitLab (.gitlab-ci.yml : build + validate)
-   ↓ push sur main → build natif Cloudflare Pages (projet "website" connecté au repo GitLab)
+GitHub  lelabelrecords-stack/website   (code source + CI, branche main — dépôt public : runners Actions gratuits et illimités)
+   ↓ push sur main → GitHub Actions (.github/workflows/ci.yml : build + audit + budget + validate + tests + lighthouse)
+   ↓ push sur main → build natif Cloudflare Pages (projet "website" connecté au repo GitHub)
 Cloudflare Pages  https://le-label.org  (domaine perso ; URL par défaut du projet : https://website-1zw.pages.dev)
 ```
 
 Dès qu'un commit est poussé sur `main` sur GitHub :
 
-1. GitHub Actions pousse le code sur GitLab (`le-label-records-group/website`) — secret `GITLAB_TOKEN`.
-2. La pipeline GitLab build le site (`npm ci && npm run build` → `dist/`, job `build`) puis valide le `dist/` (job `validate`).
-3. Le projet Cloudflare Pages `website` (connecté à ce repo GitLab, branche `main`) lance son **build natif** : `npm run build`, puis Pages déploie automatiquement le **build output directory** (`dist`) → déploiement sur https://le-label.org (domaine perso configuré sur le projet Pages ; https://website-1zw.pages.dev reste l'URL par défaut). **Ne pas mettre de « Deploy command » wrangler** dans les réglages de build (voir pièges) ; `wrangler.jsonc` contient `pages_build_output_dir: "dist"` pour les déploiements wrangler manuels.
+1. La pipeline GitHub Actions (`ci.yml`) build le site (`npm ci && npm run build` → `dist/`, job `build`), valide le `dist/` (job `validate`) et lance audit / budget / tests / lighthouse.
+2. Le projet Cloudflare Pages `website` (connecté à ce repo GitHub, branche `main`) lance son **build natif** : `npm run build`, puis Pages déploie automatiquement le **build output directory** (`dist`) → déploiement sur https://le-label.org (domaine perso configuré sur le projet Pages ; https://website-1zw.pages.dev reste l'URL par défaut). **Ne pas mettre de « Deploy command » wrangler** dans les réglages de build (voir pièges) ; `wrangler.jsonc` contient `pages_build_output_dir: "dist"` pour les déploiements wrangler manuels.
 
-Vérification : [Actions GitHub](https://github.com/lelabelrecords-stack/website/actions) · [Pipelines GitLab](https://gitlab.com/le-label-records-group/website/-/pipelines).
+Vérification : [Actions GitHub](https://github.com/lelabelrecords-stack/website/actions).
 
 ## Secrets à configurer (une seule fois)
 
 **Sur GitHub** — [settings/secrets/actions](https://github.com/lelabelrecords-stack/website/settings/secrets/actions) :
 
-- `GITLAB_TOKEN` : personal access token GitLab (scopes `api` + `write_repository`), créé sur [gitlab.com/-/profile/personal_access_tokens](https://gitlab.com/-/profile/personal_access_tokens).
+- `NOTION_TOKEN` : token de la connexion interne Notion « website-sync » (build + sync manuel).
 
-**Sur GitLab** — [Settings → CI/CD → Variables](https://gitlab.com/le-label-records-group/website/-/settings/ci_cd) : plus besoin de variables Cloudflare depuis le passage au build natif (elles utilisent le « build token » Cloudflare du projet). `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` et `CF_PAGES_PROJECT_NAME` peuvent être supprimées. (La CI les utilisait auparavant pour un déploiement via `wrangler pages deploy` — chemin conservé en secours, voir « Pièges connus ».)
+**Sur GitLab** : plus rien à configurer — plus de CI GitLab (quota compute minutes épuisé, migration vers GitHub Actions).
 
-**Sur GitLab** — [Settings → Repository](https://gitlab.com/le-label-records-group/website/-/settings/repository) : retirer la protection de la branche `main` (ou autoriser le force push) sinon le miroir échoue.
+**Sur GitLab** : plus de miroir — le workflow `deploy.yml` a été supprimé.
 
 ## Modifier le contenu
 
-**Source de vérité éditoriale : Notion.** Le CMS vit dans l'espace Notion « Le Label » → page **« CMS — le-label.org »** (9 bases : Config, Liens sociaux, Radio — Antenne, Radio — Épisodes, Artistes, Presse, Sorties, Événements, News). Workflow : on édite dans Notion, on passe l'**État** à « Publié », et `scripts/sync-notion.mjs` (tourné en CI avant le build, ou en local avec `npm run sync:notion`) régénère les `data/*.json` — le site se met à jour au déploiement suivant. Les lignes « Brouillon » partent dans `data/drafts.json` (non embarquées), « Masqué » = embarquées avec `hidden: true`. Les IDs des bases sont dans `notion.databases.json` (non secret) ; le token de l'intégration interne Notion est dans la variable CI masquée `NOTION_TOKEN` (jamais commité). Voir aussi la doc sur la page CMS dans Notion.
+**Source de vérité éditoriale : Notion.** Le CMS vit dans l'espace Notion « Le Label » → page **« CMS — le-label.org »** (9 bases : Config, Liens sociaux, Radio — Antenne, Radio — Épisodes, Artistes, Presse, Sorties, Événements, News). Workflow : on édite dans Notion, on passe l'**État** à « Publié », et `scripts/sync-notion.mjs` (tourné en CI avant le build, ou en local avec `npm run sync:notion`) régénère les `data/*.json` — le site se met à jour au déploiement suivant. Les lignes « Brouillon » partent dans `data/drafts.json` (non embarquées), « Masqué » = embarquées avec `hidden: true`. Les IDs des bases sont dans `notion.databases.json` (non secret) ; le token de l'intégration interne Notion est dans le secret GitHub `NOTION_TOKEN` (jamais commité). Voir aussi la doc sur la page CMS dans Notion.
 
 **Mise en place (une seule fois)** :
 1. **Notion** (UI seule — l'API Notion ne permet pas de créer une connexion : pas de `POST /integrations`). Chemin exact (UI 2026) :
@@ -46,8 +43,8 @@ Vérification : [Actions GitHub](https://github.com/lelabelrecords-stack/website
    - Partager : ouvrir la page **« 🗂️ CMS — le-label.org »** → menu **•••** en haut à droite de la page → **Connexions** → ajouter « website-sync ». **Une seule page à partager** : les 9 bases en héritent. (Alternative : section « Développeur » de la barre latérale → la connexion → onglet « Content access ».)
    - Variante sans partage : **personal access token** — section « Développeur » de la barre latérale → « Personal access tokens » → New token → capacité « Notion API » → le token agit comme toi, aucune page à partager (mais il hérite de tous tes droits, moins « least privilege »).
    - Note : sur Free/Plus, seuls les **owners** du workspace peuvent créer une connexion — sinon passer par le PAT.
-2. **Secrets GitHub** (Settings → Secrets and variables → Actions → New repository secret) : `NOTION_TOKEN` = le token Notion ; `GITHUB_SYNC_TOKEN` = PAT fine-grained GitHub (dépôt `lelabelrecords-stack/website`, permission « Contents : Read and write ») pour le push du cron.
-3. **GitLab en un clic** : Actions → workflow **« Ops — CMS Notion (setup GitLab) »** → Run workflow (branche `main`, dry-run possible). Il crée/met à jour côté GitLab, via le secret `GITLAB_TOKEN` (scope `api` requis) : les variables CI `NOTION_TOKEN` et `GITHUB_SYNC_TOKEN` (masked + protected) et le **schedule toutes les 30 min sur `main`** (idempotent). Équivalent manuel avec `glab` (PAT GitLab scope `api`) : créer les variables `NOTION_TOKEN` / `GITHUB_SYNC_TOKEN` avec `masked=true protected=true` sur le projet `le-label-records-group/website`, puis le schedule `ref=main`, `cron=*/30 * * * *`, `cron_timezone=Europe/Paris`. `main` doit rester **protégée** côté GitLab pour qu'un schedule sur `main` reçoive les variables protégées.
+2. **Secrets GitHub** (Settings → Secrets and variables → Actions → New repository secret) : `NOTION_TOKEN` = le token Notion (le sync manuel pousse via le `GITHUB_TOKEN` du workflow, plus besoin de PAT).
+3. **Rien côté GitLab** : la CI tourne sur GitHub Actions (`.github/workflows/ci.yml` — dépôt public, runners gratuits et illimités). Le sync Notion se lance **à la demande** via le workflow manuel **`notion-sync`** (Actions → Run workflow, branche `main`).
    - **Cloudflare Pages** (projet `website` → Settings → Environment variables, Production + Preview) : `NOTION_TOKEN`, si le sync tourne aussi au build Pages (étape 4).
 4. **Cloudflare Pages** (projet `website`, dashboard → Settings → Build & deployments) — **d'abord** poser la variable d'env `NOTION_TOKEN` (Production + Preview, type Secret), **puis** la commande de build :
    ```
@@ -58,21 +55,21 @@ Vérification : [Actions GitHub](https://github.com/lelabelrecords-stack/website
    - build command : `PATCH /client/v4/accounts/<account_id>/pages/projects/website` body `{"build_config": {"build_command": "<commande ci-dessus>", "destination_dir": <valeur actuelle conservée>, "root_dir": <idem>}}` → HTTP 200 (vérifié le 2026-11-30)
    - env var secrète : dashboard (Settings → Environment variables, Production + Preview, type Secret), ou API via `PATCH` du projet avec `deployment_configs.{production,preview}.environment_variables.NOTION_TOKEN = {"type":"secret_text","value":"ntn_…"}` (valeur write-only)
    - deploy hook : `POST /client/v4/accounts/<account_id>/pages/projects/website/deploy_hooks` body `{"name":"notion","branch":"main"}` → `hook_id` ; URL de déclenchement (secrète, POST sans auth) : `https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/<hook_id>`
-5. **Deploy hook « notion »** : créé par API le 2026-11-30 (branche `main`). L'URL de déclenchement est **secrète** et ne doit jamais être committée : format `https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/<hook_id>` — on la retrouve dans le dashboard (projet Pages → Settings → Builds & deployments → Deploy hooks) ; `curl -X POST <url>` = rebuild manuel immédiat ; supprimer/recréer le hook si l'URL fuite. L'URL d'origine a fuité dans un commit public le 2026-11-30 → hook recréé depuis. ⚠️ **Ne pas brancher le webhook API Notion dessus** : les webhooks Notion 2026 font un handshake (`verification_token` POSTé à l'URL puis à recopier dans l'UI) que ce hook ne peut pas honorer. Le **cron GitLab 30 min** reste le déclencheur de synchro ; pour de l'instantané, voir automation Notion « Send webhook » ou mini-Worker relais.
-6. ~~GitLab schedules~~ → fait par le workflow « Ops — CMS Notion (setup GitLab) » (étape 3).
+5. **Deploy hook « notion »** : créé par API le 2026-11-30 (branche `main`). L'URL de déclenchement est **secrète** et ne doit jamais être committée : format `https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/<hook_id>` — on la retrouve dans le dashboard (projet Pages → Settings → Builds & deployments → Deploy hooks) ; `curl -X POST <url>` = rebuild manuel immédiat ; supprimer/recréer le hook si l'URL fuite. L'URL d'origine a fuité dans un commit public le 2026-11-30 → hook recréé depuis. ⚠️ **Ne pas brancher le webhook API Notion dessus** : les webhooks Notion 2026 font un handshake (`verification_token` POSTé à l'URL puis à recopier dans l'UI) que ce hook ne peut pas honorer. La synchro se déclenche **à la demande** (workflow `notion-sync` sur GitHub Actions) ; pour de l'instantané, voir automation Notion « Send webhook » ou mini-Worker relais.
+6. ~~GitLab~~ → plus de CI GitLab : CI sur GitHub Actions, sync manuel uniquement (étape 3).
 
 **Déclencheurs du sync** (le site reste 100 % statique : le sync ne fait que régénérer `data/*.json` avant le build) :
-- **Cron GitLab toutes les 30 min** (job `notion-sync`) : resync, puis push sur GitHub `main` via `GITHUB_SYNC_TOKEN` **uniquement si `data/` a changé** → miroir `deploy.yml` → pipeline normale → build (resync idempotent) → déploiement Pages. Aucun changement = aucun redéploiement (économie de minutes CI) ; sans `GITHUB_SYNC_TOKEN`, la dérive est seulement loguée (le prochain build resyncera de toute façon).
+- **Manuel à la demande** (workflow `notion-sync` sur GitHub Actions, branche `main`) : resync, puis commit + push sur `main` **uniquement si `data/` a changé** → CI `ci.yml` → build (resync idempotent) → déploiement Pages. Aucun changement = aucun redéploiement.
 - **Webhook Notion → deploy hook Pages** (étape 5) : publication quasi instantanée.
-- **Manuel** : `NOTION_TOKEN=secret_… npm run sync:notion` en local, job `notion-sync` en manuel dans l'UI GitLab, ou `npm run sync:notion -- --check` pour détecter une dérive sans rien écrire (exit 1).
+- **Manuel** : `NOTION_TOKEN=secret_… npm run sync:notion` en local, workflow `notion-sync` en manuel sur GitHub Actions, ou `npm run sync:notion -- --check` pour détecter une dérive sans rien écrire (exit 1).
 - **À chaque build** : le job CI `build` et la commande de build Pages resyncrent avant `vite build` quand `NOTION_TOKEN` est présent.
 
 **🚨 En prod, sync immédiat (au choix selon le besoin) :**
-1. **Site live tout de suite, sans commit** (~1–2 min) : `curl -X POST https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/<hook_id>` — le build Pages resync (`NOTION_TOKEN` présent côté Pages) puis redéploie. L'URL du hook est **secrète** : dashboard (projet Pages `website` → Settings → Builds & deployments → Deploy hooks), doc Notion privée « 07 Runbook », et à conserver dans le gestionnaire de mots de passe. Note : le sync a lieu dans l'environnement de build uniquement — la dérive sera commitée sur `main` au prochain cron/push (aucune divergence en prod, tout build resync).
-2. **Sync + commit + déploiement complet** : GitLab → CI/CD → Pipelines → **Run pipeline** (`main`) → Play sur le job manuel `notion-sync` (sync, commit `chore(cms): sync…`, push GitHub via `GITHUB_SYNC_TOKEN` → miroir → Pages). Ou Schedules → « … » → **Play**.
+1. **Site live tout de suite, sans commit** (~1–2 min) : `curl -X POST https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/<hook_id>` — le build Pages resync (`NOTION_TOKEN` présent côté Pages) puis redéploie. L'URL du hook est **secrète** : dashboard (projet Pages `website` → Settings → Builds & deployments → Deploy hooks), doc Notion privée « 07 Runbook », et à conserver dans le gestionnaire de mots de passe. Note : le sync a lieu dans l'environnement de build uniquement — la dérive sera commitée sur `main` au prochain sync manuel/push (aucune divergence en prod, tout build resync).
+2. **Sync + commit + déploiement complet** : GitHub → Actions → **notion-sync (manuel)** → Run workflow (`main`) (sync, commit `chore(cms): sync…`, push → Pages). 
 3. **Depuis un poste avec le token Notion** : `NOTION_TOKEN=… npm run sync:notion && npm run test:sync && npm run build && npm run test:budget`, puis commit `data/` et push sur `main`.
 
-Filet automatique : cron GitLab 30 min + resync à chaque build. Si le hook fuit/est perdu : le recéer (dashboard Deploy hooks ou `POST …/deploy_hooks`) et mettre à jour la doc privée.
+Filet automatique : resync à chaque build (sync avec commit sur `main` manuel, via le workflow `notion-sync`). Si le hook fuit/est perdu : le recéer (dashboard Deploy hooks ou `POST …/deploy_hooks`) et mettre à jour la doc privée.
 
 ## Sécurité & déploiement — état au 2026-12-02 (post-audit)
 
@@ -80,7 +77,7 @@ Filet automatique : cron GitLab 30 min + resync à chaque build. Si le hook fuit
 - **GitHub** : `main` protégée (force-push et suppression interdits, admins inclus) ; secret scanning + push protection actifs ; 2FA activée. Secrets exposés un temps dans une conversation : révoqués/rotatés côté fournisseurs (Notion, Cloudflare, Brevo).
 - **En-têtes prod vérifiées en ligne** : CSP strict (`frame-ancestors 'none'`, `base-uri 'self'`, `form-action 'self'`, `upgrade-insecure-requests`), HSTS 1 an includeSubDomains, `X-Frame-Options: DENY`, `nosniff`, referrer/permissions-policy, http→https 301, `security.txt` valide (renouveler avant 2027-12-31).
 - **DNS** : DNSSEC actif (DS publié, flag AD=true), SPF/DMARC/MX vérifiés ; DMARC → `p=quarantine` dans 2–4 semaines si rapports RUA propres. **Zone Cloudflare** : Security level + Bot Fight Mode ON.
-- **Déploiement** : push `main` → miroir GitHub→GitLab (Actions) → CI GitLab → build Cloudflare Pages (resync Notion si `NOTION_TOKEN` posé) → le-label.org. Chemins d'urgence : encadré 🚨 ci-dessus. Cron GitLab 30 min (job `notion-sync`, image bookworm = git inclus) : resync + push `chore(cms): sync…` sur GitHub UNIQUEMENT si dérive et `GITHUB_SYNC_TOKEN` présent.
+- **Déploiement** : push `main` → CI GitHub Actions (`ci.yml`) → build Cloudflare Pages (resync Notion si `NOTION_TOKEN` posé) → le-label.org. Chemins d'urgence : encadré 🚨 ci-dessus. Sync Notion à la demande : workflow `notion-sync` (GitHub Actions) : resync + commit/push `chore(cms): sync…` UNIQUEMENT si dérive.
 - **Doc privée détaillée** (runbook, noms/scopes des secrets sans valeurs, procédures de rotation) : Notion, espace « Le Label » → Documentation → « 📚 Documentation — le-label.org (website) ».
 
 **Validation (bloquante)** : `scripts/sync-notion.mjs` échoue (exit 1, aucun fichier écrit → le build CI échoue) si une ligne est invalide : champ requis manquant, date non ISO `AAAA-MM-JJ`, URL non http(s), slug hors `^[a-z0-9-]+$` ou dupliqué, type d'événement hors `concert|festival|release|tournee`, cover hors `red|black`, relation vers un artiste inconnu, État inconnu. Le mapping Notion → JSON est documenté en tête du script et sur la page CMS dans Notion. Tests du mapping **sans token** (fixtures + `node --test`) : `npm run test:sync` (job CI `sync-tests`, image Node 20, zéro dépendance ajoutée — transport REST en `fetch` natif).
@@ -125,7 +122,6 @@ Il n'est pas embarqué dans le build de production (ni dans robots.txt/sitemap).
 ## CI, qualité & sécurité
 
 - **GitHub Actions** : `deploy.yml` (miroir GitLab) + `storybook-pages.yml` (DS Storybook → GitHub Pages, noindex).
-- **GitLab CI** (`.gitlab-ci.yml`, branche `main`) : `build` (resync Notion → `data/*.json` avant le build si `NOTION_TOKEN` est posé, garde-fou sinon) + `notion-sync` (pipeline schedule toutes les 30 min : resync + push GitHub si `data/` change) + `sync-tests` (mapping Notion testé sur fixtures, sans token) → `audit` (npm audit bloquant, 0 vulnérabilité grâce aux overrides glob/minimatch) → `budget` (`scripts/budget.mjs` : JS ≤ 100 Ko gzip, CSS ≤ 45 Ko, dist ≤ 512 Ko) → `validate` (fichiers attendus dans dist/) → `ds-tests` (Storybook addon-vitest : navigateur playwright headless, inclut le play test de Tab) → `lighthouse` (binaire Chromium téléchargé par Playwright, lancé en direct avec `--remote-debugging-port=0` + Lighthouse connecté via `flags.port` — `scripts/lighthouse-run.mjs` ; budgets `lighthouse-budget.json` : 0 font externe, 0 third-party, poids total ≤ 600 Ko).
 - **Écoconception auditée (EcoIndex / RWEB)** : RWEB_0031 via `public/print.css` (`<link media="print">` dans `index.html` : chrome et images masqués, noir sur blanc) ; RWEB_0076 via brotli edge Cloudflare sur tout le texte + police inlinée en data URI (0 requête font) avec garde-fou CI « 0 fichier font dans `dist/` » (`scripts/budget.mjs`). Contrat documenté dans le DS (Storybook → Fondations → Écoconception, ou `/design-system` en dev). Note : EcoIndex met en cache son rapport par URL — re-scanner avec un paramètre anti-cache (`?eco=2`).
 - **Sécurité** : `public/.well-known/security.txt` (RFC 9116), CSP/HSTS/nosniff dans `_headers`, `npm audit` en CI, Dependabot (`.github/dependabot.yml`, hebdo).
 - **Protection de `main`** (à activer côté dashboard GitHub : Settings → Branches → Add rule sur `main` : « Do not allow force pushes » + « Require a pull request before merging » si vous passez en PR ; sinon gardez le push direct mais cochez au minimum l'interdiction du force-push). Templates : `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/`.
@@ -152,8 +148,9 @@ Il n'est pas embarqué dans le build de production (ni dans robots.txt/sitemap).
 │   ├─ data.js                  # chargement des JSON + formatage des dates (fr-FR)
 │   └─ styles/main.scss         # design system (tokens, grille, spacers, a11y)
 ├── wrangler.jsonc                 # config Worker/assets pour `npx wrangler deploy` (build natif Cloudflare)
-├── .github/workflows/deploy.yml # miroir GitHub → GitLab
-└── .gitlab-ci.yml               # build + validate (le déploiement est fait par Cloudflare)
+├── .github/workflows/ci.yml # CI (build + audit + budget + validate + tests + lighthouse)
+├── .github/workflows/notion-sync.yml # sync Notion manuel à la demande
+└── .github/workflows/ci.yml          # CI (déploiement fait par Cloudflare Pages, build natif)
 ```
 
 Pages : `/`, `/artistes`, `/sorties`, `/evenements`, `/news`, `/radio`, `/a-propos`, `/contact`.

@@ -1,0 +1,144 @@
+name: CI
+
+# CI sur GitHub Actions : le dépôt est public, les runners GitHub-hosted sont
+# donc gratuits et illimités (plus de quota GitLab à ménager).
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      # CMS Notion : resync data/*.json avant le build si le secret est posé
+      # (sinon build depuis les data/ committés — les forks restent buildables)
+      - name: Sync Notion avant build
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: |
+          if [ -n "$NOTION_TOKEN" ]; then npm run sync:notion; else echo "NOTION_TOKEN absent : sync Notion ignoré, build depuis data/ committés"; fi
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      # bloquant : aucune vulnérabilité dans les dépendances de production
+      - run: npm audit --omit=dev --audit-level=low
+      # informatif : audit complet (dev inclus)
+      - run: npm audit || true
+
+  sync-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run test:sync  # mapping Notion → data/*.json testé sur fixtures, sans token
+
+  budget:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - run: npm ci --no-audit --no-fund
+      - run: node scripts/budget.mjs
+
+  validate:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Fichiers attendus dans dist/
+        run: |
+          for f in index.html favicon.svg _redirects .well-known/security.txt assets/og-image.png \
+                   vcard/index.html vcard/christophe-bonnici.vcf vcard/roxane-gire.vcf \
+                   vcard/christophe-bonnici-qr.svg vcard/roxane-gire-qr.svg \
+                   vcard/christophe-bonnici-qr.png vcard/roxane-gire-qr.png vcard/qr-manifest.json \
+                   assets/apple-touch-icon.png vcard/assets/apple-touch-icon.png; do
+            test -f "dist/$f" || { echo "manquant: dist/$f"; exit 1; }
+          done
+          echo "dist/ OK - déploiement natif Cloudflare Pages (projet website, branche main, output dist/)."
+
+  ds-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"  # vitest 5 + navigateur exigent Node >= 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install-deps chromium > /dev/null
+      - run: npx playwright install chromium
+      - run: |
+          BIN="$(find "$HOME/.cache/ms-playwright" -type f -name 'chrome*' | head -1)"
+          if ldd "$BIN" 2>/dev/null | grep -q 'not found'; then echo "libs manquantes:"; ldd "$BIN" | grep 'not found'; exit 1; fi
+      - run: npm run test:storybook
+
+  lighthouse:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install-deps chromium > /dev/null
+      - run: npx playwright install chromium
+      - run: |
+          BIN="$(find "$HOME/.cache/ms-playwright" -type f -name 'chrome*' | head -1)"
+          if ldd "$BIN" 2>/dev/null | grep -q 'not found'; then echo "libs manquantes:"; ldd "$BIN" | grep 'not found'; exit 1; fi
+      - run: npm run test:lh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lh-report
+          path: lh-report.json
