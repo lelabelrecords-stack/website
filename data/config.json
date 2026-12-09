@@ -1,10 +1,10 @@
 {
   "label_name": "Le Label Records",
-  "baseline": "Label indépendant — Nîmes, France",
-  "description": "𝖴𝖾 𝗋𝖾𝖼𝗈𝗋𝖽𝗌 𝗂𝗌 𝖺 𝗌𝗍𝖺𝗍𝖾𝗆𝖾𝗇𝗍 𝗈𝖿 𝗍𝗁𝖾 𝗐𝖾 𝗌𝖺𝗒: 𝗐𝖾 𝗅𝗈𝗏𝖾 𝗆𝗎𝗌𝗂𝖼 𝖺𝗇𝖽 𝗌𝗈𝗆𝖾𝗍𝗂𝗆𝖾𝗌 𝗐𝖾 𝗁𝖺𝗍𝖾 𝗆𝗎𝗌𝗂𝖼.",
+  "baseline": "Label ind\u00e9pendant \u2014 N\u00eemes, France",
+  "description": "Records Label in N\u00eemes \u2014 label ind\u00e9pendant et association : production, concerts, \u00e9v\u00e9nements, musiques \u00e9lectroniques. \u00ab La musique n'est pas simplement une histoire de sons, c'est avant tout une aventure profond\u00e9ment humaine. \u00bb",
   "email": "lelabel@le-label.org",
   "demo_submission_email": "lelabel@le-label.org",
-  "address": "8 rue Nationale, 30000 Nîmes, France",
+  "address": "8 rue Nationale, 30000 N\u00eemes, France",
   "design_system_url": "https://lelabelrecords-stack.github.io/website/",
   "social": {
     "linktree": "https://linktr.ee/le.label",
@@ -13,17 +13,17 @@
     "soundcloud": "https://soundcloud.com/le.label/"
   },
   "radio": {
-    "name": "Le Label²",
-    "tagline": "Un label indépendant, une heure, les morceaux qui le définissent. Une production du Label avec Roxanne et Christophe.",
+    "name": "Le Label\u00b2",
+    "tagline": "Un label ind\u00e9pendant, une heure, les morceaux qui le d\u00e9finissent. Une production du Label avec Roxanne et Christophe.",
     "slots": [
       {
         "label": "Radio Alliance +",
-        "detail": "jeudi 19h · 103.2 FM Nîmes + DAB+",
+        "detail": "jeudi 19h \u00b7 103.2 FM N\u00eemes + DAB+",
         "link": "https://radioallianceplus.fr/show/le-label-au-carre/"
       },
       {
         "label": "Raje Radio",
-        "detail": "mardi 20h · 102.5 FM Nîmes / 90.3 FM Avignon",
+        "detail": "mardi 20h \u00b7 102.5 FM N\u00eemes / 90.3 FM Avignon",
         "link": "https://raje.fr/programmes/le-label2"
       },
       {
@@ -42,19 +42,19 @@
       {
         "n": 2,
         "label": "Sounds of Subterrania",
-        "place": "Hambourg — fondé en 1998 à Cassel",
+        "place": "Hambourg \u2014 fond\u00e9 en 1998 \u00e0 Cassel",
         "link": "https://www.rayvox.org/podcastFilter?e=70&t=&l=1"
       },
       {
         "n": 3,
-        "label": "Chrüsümïsi Records",
-        "place": "Suisse alémanique — « méli-mélo »",
+        "label": "Chr\u00fcs\u00fcm\u00efsi Records",
+        "place": "Suisse al\u00e9manique \u2014 \u00ab m\u00e9li-m\u00e9lo \u00bb",
         "link": "https://www.rayvox.org/podcastFilter?e=70&t=&l=1"
       },
       {
         "n": 4,
         "label": "Beast Records",
-        "place": "Rennes — fondé en 2003",
+        "place": "Rennes \u2014 fond\u00e9 en 2003",
         "link": "https://www.rayvox.org/podcastFilter?e=70&t=&l=1"
       }
     ]
