@@ -3,7 +3,7 @@
     "date": "2026-10-16",
     "title": "Teknotrokids - Release Party",
     "lieu": "Rue Ruffi - Expo de Ouf",
-    "ville": "Nîmes",
+    "ville": "N\u00eemes",
     "type": "concert",
     "link": null
   },
@@ -35,7 +35,7 @@
     "date": "2026-11-07",
     "title": "Montevideo",
     "lieu": "Tumulte Club",
-    "ville": "Angoulême",
+    "ville": "Angoul\u00eame",
     "type": "concert",
     "link": null
   },
@@ -48,27 +48,27 @@
     "link": null
   },
   {
-    "date": null,
-    "title": "Belles Journées 2027 — co-organisation du Off du TINALS avec FEMAG",
-    "lieu": "Nîmes",
-    "ville": "Nîmes",
-    "type": "festival",
-    "link": null
-  },
-  {
-    "date": null,
-    "title": "Fest’Hoche 2027 — co-organisation avec DYNAMO et Musight Club",
-    "lieu": "Nîmes",
-    "ville": "Nîmes",
-    "type": "festival",
-    "link": null
-  },
-  {
-    "date": null,
-    "title": "Release Party de KØRROBOR",
-    "lieu": "Nîmes",
-    "ville": "Nîmes",
+    "date": "2027-03-13",
+    "title": "Release Party de K\u00d8RROBOR",
+    "lieu": "Le Spot - N\u00eemes",
+    "ville": "N\u00eemes",
     "type": "release",
     "link": "https://korrobor.bandcamp.com"
+  },
+  {
+    "date": null,
+    "title": "Belles Journ\u00e9es 2027 \u2014 co-organisation du Off du TINALS avec FEMAG",
+    "lieu": "N\u00eemes",
+    "ville": "N\u00eemes",
+    "type": "festival",
+    "link": null
+  },
+  {
+    "date": null,
+    "title": "Fest\u2019Hoche 2027 \u2014 co-organisation avec DYNAMO et Musight Club",
+    "lieu": "N\u00eemes",
+    "ville": "N\u00eemes",
+    "type": "festival",
+    "link": null
   }
 ]
