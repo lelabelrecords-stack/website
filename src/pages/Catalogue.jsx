@@ -87,16 +87,41 @@ export default function Catalogue() {
                   ))}
                 </ul>
                 {rel.length > 0 && (
-                  <div className="flex-container _row">
-                    {/* largeur dynamique : la ligne est toujours pleine, plus de blanc à droite */}
+                  <ul className="_row release-mini-list">
                     {rel.map((r) => (
-                      <ReleaseCard
-                        key={r.id}
-                        release={r}
-                        cols={rel.length >= 3 ? 'col-33 col-100-sp' : 'col-50 col-100-sp'}
-                      />
+                      <li key={r.id} className="release-mini">
+                        <a
+                          className="hover-image release-mini-cover"
+                          href={r.links?.bandcamp || r.links?.listen || r.links?.clip}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${r.artist} — ${r.title} : écouter`}
+                        >
+                          <span className="image-container is-product cover--red is-dithered">
+                            <span className="image-label">{r.artist}</span>
+                          </span>
+                        </a>
+                        <div className="release-mini-body">
+                          <p className="release-title"><strong>{r.title}</strong> / {r.artist}</p>
+                          <p className="textsize-small">
+                            {r.type} — {formatDate(r.date) || 'à venir'}
+                          </p>
+                          {r.note && <p className="textsize-small">{r.note}</p>}
+                          <ul className="release-links">
+                            {(r.links?.preview || r.links?.listen) && (
+                              <li><Button href={r.links.preview || r.links.listen} target="_blank" rel="noopener noreferrer">Écouter</Button></li>
+                            )}
+                            {r.links?.clip && (
+                              <li><Button href={r.links.clip} target="_blank" rel="noopener noreferrer">Clip</Button></li>
+                            )}
+                            {r.links?.bandcamp && (
+                              <li><Button href={r.links.bandcamp} target="_blank" rel="noopener noreferrer">Bandcamp</Button></li>
+                            )}
+                          </ul>
+                        </div>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 )}
                 {a.presse && a.presse.length > 0 && (
                   <div className="flex-container _row presse">
