@@ -18,7 +18,7 @@ export default function LeLabel() {
       </section>
 
       <section aria-labelledby="lelabel-ligne" className="_row">
-        <h3 id="lelabel-ligne">Accompagnement</h3>
+        <h2 id="lelabel-ligne">Accompagnement</h2>
         <p className="_row">
           On accompagne chaque groupe de près et sur la durée, avec des humains : un interlocuteur
           direct, des temps de travail commun pour préparer les sorties et la scène, des concerts
@@ -28,7 +28,7 @@ export default function LeLabel() {
       </section>
 
       <section aria-labelledby="lelabel-presse" className="_row">
-        <h3 id="lelabel-presse">Espace pro / presse</h3>
+        <h2 id="lelabel-presse">Espace pro / presse</h2>
         <p className="_row">
           Programmateurs, journalistes : retrouvez biographies, fiches techniques et contacts de
           booking sur notre page dédiée.
@@ -39,7 +39,7 @@ export default function LeLabel() {
       </section>
 
       <section aria-labelledby="lelabel-contact" className="_row">
-        <h3 id="lelabel-contact">Contact</h3>
+        <h2 id="lelabel-contact">Contact</h2>
         <p className="_row">
           <Button href={`mailto:${config.email}`}>Écrire au label</Button>{' '}
           <Button

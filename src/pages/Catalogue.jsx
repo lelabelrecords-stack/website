@@ -60,7 +60,7 @@ export default function Catalogue() {
             const rel = releasesOf(a)
             const concerts = concertsOf(a)
             return (
-              <section key={a.id} aria-labelledby={`artiste-${a.id}`} className="_row">
+              <section key={a.id} aria-labelledby={`artiste-${a.id}`} className="_row catalogue-artist">
                 <div className="flex-container _row">
                   <div className="col-50 col-100-sp">
                     <h3 id={`artiste-${a.id}`}>{a.name}</h3>

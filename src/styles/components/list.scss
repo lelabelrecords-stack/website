@@ -59,3 +59,16 @@
   flex-direction: column;
   height: 100%;
 }
+
+// --- Catalogue : bloc artiste encadré, séparé du filet 1px plein accent ---
+.catalogue-artist {
+  border-top: $bw solid var(--accent);
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.catalogue-artist h3 {
+  font-family: $font-black;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
