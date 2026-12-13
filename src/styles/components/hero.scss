@@ -107,6 +107,7 @@
 .hero-title--logo .hero-logo {
   flex: none;
   width: auto;
-  height: auto;
+  height: 100%;
+  min-height: 100%;
   align-self: stretch;
 }
