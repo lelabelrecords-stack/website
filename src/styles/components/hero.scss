@@ -101,8 +101,8 @@
 .hero-title--logo {
   display: flex;
   align-items: stretch;
-  justify-content: space-between; // étalé sur toute la largeur
-  gap: 0.15em;
+  justify-content: flex-start; // logo ferré contre le texte
+  gap: 0.12em;
   width: 100%;
 }
 

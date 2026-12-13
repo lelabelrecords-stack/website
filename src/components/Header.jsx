@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 
 // 4 piliers de la nouvelle architecture de l'information
 const LINKS = [
@@ -11,6 +11,8 @@ const LINKS = [
 ]
 
 export default function Header() {
+  const location = useLocation()
+  const isHome = location.pathname === '/'
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [theme, setTheme] = useState(() =>
@@ -76,8 +78,8 @@ export default function Header() {
   }
 
   return (
-    <header id="header" className={scrolled ? 'is-scrolled' : undefined}>
-      {scrolled && (
+    <header id="header" className={[scrolled ? 'is-scrolled' : '', !isHome ? 'has-fixed-brand' : ''].join(' ').trim() || undefined}>
+      {(scrolled || !isHome) && (
         <Link to="/" className="header-brand" aria-label="Le Label Records — retour à l'accueil">
           <span className="logo-svg header-logo" aria-hidden="true"></span>
           <span className="header-brand-name">Le Label Records</span>

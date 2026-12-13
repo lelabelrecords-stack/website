@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { usePageMeta, useJsonLd } from '../seo.js'
 import { artistes, sorties, evenements, upcomingEvents, formatDate, byDateDesc } from '../data.js'
 import ReleaseMini from '../components/ReleaseMini.jsx'
+import ReleaseCard from '../components/ReleaseCard.jsx'
 import Hero from '../components/ui/Hero.jsx'
 import Lead from '../components/ui/Lead.jsx'
 import Tab from '../components/ui/Tab.jsx'
@@ -110,13 +111,11 @@ export default function Catalogue() {
           })}
         </div>
       ) : (
-        <ul className="flex-container _row release-mini-grid" id="catalogue-panel" role="tabpanel" aria-label="Vue chronologique">
+        <div className="flex-container _row" id="catalogue-panel" role="tabpanel" aria-label="Vue chronologique">
           {sorted.map((s) => (
-            <div key={s.id} className="col-33 col-100-sp">
-              <ReleaseMini release={s} />
-            </div>
+            <ReleaseCard key={s.id} release={s} cols="col-33 col-50-sp" />
           ))}
-        </ul>
+        </div>
       )}
     </>
   )

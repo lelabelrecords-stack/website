@@ -97,7 +97,8 @@
   flex: none;
 }
 
-#header.is-scrolled .header-brand {
+#header.is-scrolled .header-brand,
+#header.has-fixed-brand .header-brand {
   display: inline-flex;
 }
 
