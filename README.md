@@ -16,7 +16,7 @@ Cloudflare Pages  https://le-label.org  (domaine perso ; URL par défaut du proj
 Dès qu'un commit est poussé sur `main` sur GitHub :
 
 1. La pipeline GitHub Actions (`ci.yml`) build le site (`npm ci && npm run build` → `dist/`, job `build`), valide le `dist/` (job `validate`) et lance audit / budget / tests / lighthouse.
-2. Le projet Cloudflare Pages `website` (connecté à ce repo GitHub, branche `main`) lance son **build natif** : `npm run build`, puis Pages déploie automatiquement le **build output directory** (`dist`) → déploiement sur https://le-label.org (domaine perso configuré sur le projet Pages ; https://website-1zw.pages.dev reste l'URL par défaut). **Ne pas mettre de « Deploy command » wrangler** dans les réglages de build (voir pièges) ; `wrangler.jsonc` contient `pages_build_output_dir: "dist"` pour les déploiements wrangler manuels.
+2. Le projet Cloudflare Pages `website` (**connecté au repo GitHub `lelabelrecords-stack/website`, branche `main`** — dashboard → Workers & Pages → `website` → Settings → Builds & deployments → Connect to Git ; build command : `npm ci && { if [ -n "$NOTION_TOKEN" ]; then npm run sync:notion; else echo "sync Notion ignoré (pas de NOTION_TOKEN)"; fi; } && npm run build`, output `dist`, deploy command **vide**) lance son **build natif** : `npm run build`, puis Pages déploie automatiquement le **build output directory** (`dist`) → déploiement sur https://le-label.org (domaine perso configuré sur le projet Pages ; https://website-1zw.pages.dev reste l'URL par défaut). **Ne pas mettre de « Deploy command » wrangler** dans les réglages de build (voir pièges) ; `wrangler.jsonc` contient `pages_build_output_dir: "dist"` pour les déploiements wrangler manuels.
 
 Vérification : [Actions GitHub](https://github.com/lelabelrecords-stack/website/actions).
 
@@ -121,7 +121,7 @@ Il n'est pas embarqué dans le build de production (ni dans robots.txt/sitemap).
 
 ## CI, qualité & sécurité
 
-- **GitHub Actions** : `deploy.yml` (miroir GitLab) + `storybook-pages.yml` (DS Storybook → GitHub Pages, noindex).
+- **GitHub Actions** : `ci.yml` (CI sur push/PR `main`) + `notion-sync.yml` (sync Notion manuel) + `storybook-pages.yml` (DS Storybook → GitHub Pages, noindex).
 - **Écoconception auditée (EcoIndex / RWEB)** : RWEB_0031 via `public/print.css` (`<link media="print">` dans `index.html` : chrome et images masqués, noir sur blanc) ; RWEB_0076 via brotli edge Cloudflare sur tout le texte + police inlinée en data URI (0 requête font) avec garde-fou CI « 0 fichier font dans `dist/` » (`scripts/budget.mjs`). Contrat documenté dans le DS (Storybook → Fondations → Écoconception, ou `/design-system` en dev). Note : EcoIndex met en cache son rapport par URL — re-scanner avec un paramètre anti-cache (`?eco=2`).
 - **Sécurité** : `public/.well-known/security.txt` (RFC 9116), CSP/HSTS/nosniff dans `_headers`, `npm audit` en CI, Dependabot (`.github/dependabot.yml`, hebdo).
 - **Protection de `main`** (à activer côté dashboard GitHub : Settings → Branches → Add rule sur `main` : « Do not allow force pushes » + « Require a pull request before merging » si vous passez en PR ; sinon gardez le push direct mais cochez au minimum l'interdiction du force-push). Templates : `.github/PULL_REQUEST_TEMPLATE.md`, `.github/ISSUE_TEMPLATE/`.
