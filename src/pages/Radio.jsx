@@ -12,7 +12,7 @@ export default function Radio() {
 
   return (
     <>
-      <Hero title={radio.name} />
+      <Hero compact title={radio.name} />
       <Lead className="_row">{radio.tagline}</Lead>
 
       <section aria-labelledby="radio-slots" className="_row">

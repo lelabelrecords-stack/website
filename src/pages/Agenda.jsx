@@ -79,7 +79,7 @@ export default function Agenda() {
 
   return (
     <>
-      <Hero title="Agenda & Actus" />
+      <Hero compact title="Agenda & Actus" />
       <Lead className="_row">Dates de concerts, sorties à venir et vie du label, par ordre chronologique.</Lead>
 
       <div className="tabs _row" role="tablist" aria-label="Filtrer l'agenda">

@@ -9,7 +9,7 @@ export default function LeLabel() {
   usePageMeta('Le Label — Le Label Records', 'Le Label Records, label indépendant à Nîmes : ligne éditoriale, accompagnement des artistes, contact et espace presse.')
   return (
     <>
-      <Hero title="Le Label" />
+      <Hero compact title="Le Label" />
 
       <section aria-labelledby="lelabel-qui" className="_row">
         <h2 id="lelabel-qui">Qui sommes-nous</h2>

@@ -10,7 +10,7 @@ export default function Presse() {
   usePageMeta('Espace pro & presse — Le Label Records', 'Dossier de presse du Le Label Records : biographies des artistes, contacts booking et presse, ressources pour programmateurs et journalistes.')
   return (
     <>
-      <Hero title="Espace pro & presse" />
+      <Hero compact title="Espace pro & presse" />
       <Lead className="_row">
         Ressources pour les programmateurs de salles et les journalistes : biographies,
         contacts de booking et extraits de presse.

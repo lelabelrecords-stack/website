@@ -12,7 +12,7 @@ export default function MentionsLegales() {
 
   return (
     <>
-      <Hero title="Mentions légales" />
+      <Hero compact title="Mentions légales" />
 
       <section aria-labelledby="ml-editeur" className="_row">
         <h2 id="ml-editeur">Éditeur du site</h2>

@@ -7,7 +7,7 @@ export default function NotFound() {
   usePageMeta('Page introuvable — Le Label Records', "Cette page n'existe pas. Retour à l'accueil du Le Label Records.")
   return (
     <>
-      <Hero title="Page introuvable" />
+      <Hero compact title="Page introuvable" />
       <Lead className="_row">Cette page n'existe pas (ou plus).</Lead>
       <p className="_row"><Button to="/">Retour à l'accueil</Button></p>
     </>

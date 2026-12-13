@@ -118,3 +118,12 @@
     margin-left: 2rem;
   }
 }
+
+// --- Hero compact des pages internes : moins de vide en haut, titre taille h2 ---
+.hero--compact {
+  padding-top: 1.25rem;
+}
+
+.hero-title--page {
+  font-size: $fs-h2;
+}

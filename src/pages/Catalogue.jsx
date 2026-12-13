@@ -42,7 +42,7 @@ export default function Catalogue() {
 
   return (
     <>
-      <Hero title="Catalogue" />
+      <Hero compact title="Catalogue" />
       <Lead className="_row">Artistes et sorties du label, aussi sur Bandcamp.</Lead>
 
       <div className="tabs _row" role="tablist" aria-label="Mode d'affichage du catalogue">
