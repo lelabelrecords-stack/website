@@ -151,3 +151,8 @@
   padding-top: 0;
   padding-bottom: 0;
 }
+
+// --- Carte de sortie : plus d'air entre la pochette et le bloc texte ---
+.release > div {
+  padding-top: 1rem;
+}
