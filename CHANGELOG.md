@@ -1,4 +1,15 @@
 # Changelog
+## Refonte IA/UX — 2026-12-13
+
+- Navigation en 4 piliers : Catalogue, Agenda & Actus, Le Label², Le Label (redirections 301 des anciennes URLs)
+- Header allégé : logo + 4 entrées + « Passer en mono » (adresse/e-mail déplacés en footer et page Le Label)
+- Catalogue : fusion Artistes + Sorties, basculeur « par artiste / chronologique », fiches avec sorties, dates et liens
+- Agenda & Actus : événements + news fusionnés, filtres Tous / Concerts / Sorties & actus / Radio
+- Home : hero + dernière sortie en visuel, 3 dernières sorties, fil agenda/actus, bloc radio avec lecteur dernier épisode
+- Lecteur audio léger (chargement au clic, preload=none) sur cartes de sortie et épisodes ; support `lien_preview` (extrait 30 s) côté sync Notion
+- Pochettes tramées bichromie (dithering SVG inline, 0 image lourde) ; marquee supprimé
+- CTA explicites (« Lire l'actu … »), coquille « Clip &1er Single » corrigée (Notion + data)
+- Nouvelle page Espace pro / presse (/presse), lien en pied de page ; sitemap et _redirects mis à jour
 
 Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sémantique.
 

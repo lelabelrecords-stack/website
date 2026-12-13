@@ -1,24 +1,28 @@
 import { useState } from 'react'
 import { config, artistes, news, sorties, evenements, formatDate, upcomingEvents, eventLinkLabel } from '../data.js'
 import ReleaseCard from '../components/ReleaseCard.jsx'
+import AudioPlayer from '../components/AudioPlayer.jsx'
 import Hero from '../components/ui/Hero.jsx'
-import Marquee from '../components/ui/Marquee.jsx'
+import Cover from '../components/ui/Cover.jsx'
 import Tab from '../components/ui/Tab.jsx'
 import Label from '../components/ui/Label.jsx'
 import Button from '../components/ui/Button.jsx'
 import ListItem from '../components/ui/ListItem.jsx'
 
-const TAB_LABELS = {
-  toutes: 'Toutes',
-  actus: 'Actus',
-  concert: 'Concerts',
-  release: 'Releases',
-  tournee: 'Tournées',
-  festival: 'Festivals'
-}
+const isRadioItem = (n) =>
+  /label\u00b2|\u00e9pisode|radio/i.test(`${n.title} ${n.text}`) || /rayvox|raje|radioalliance/i.test(n.link || '')
+
+const FILTERS = [
+  { id: 'tous', label: 'Tous' },
+  { id: 'concerts', label: 'Concerts' },
+  { id: 'actus', label: 'Sorties & actus' },
+  { id: 'radio', label: 'Radio' }
+]
 
 export default function Home() {
-  const [tab, setTab] = useState('actus')
+  const [filter, setFilter] = useState('tous')
+
+  // Fil d'actus fusionné : news + prochains événements, chrono décroissant
   const feed = [
     ...news.map((n) => ({ kind: 'news', date: n.date, item: n })),
     ...upcomingEvents(evenements).map((e) => ({ kind: 'event', date: e.date, item: e }))
@@ -26,7 +30,12 @@ export default function Home() {
     ...f,
     cta: !f.item.link
       ? null
-      : { href: f.item.link, label: f.kind === 'news' ? 'En savoir plus' : eventLinkLabel(f.item) }
+      : {
+          href: f.item.link,
+          label: f.kind === 'news'
+            ? `Lire l'actu \u00ab ${f.item.title} \u00bb`
+            : eventLinkLabel(f.item)
+        }
   })).sort((a, b) => {
     if (!a.date && !b.date) return 0
     if (!a.date) return 1
@@ -34,19 +43,12 @@ export default function Home() {
     return b.date.localeCompare(a.date)
   })
 
-  // Onglets = uniquement les catégories qui ont au moins un élément (jamais d'onglet/panneau vide)
-  const tabs = ['actus', ...[...new Set(evenements.map((e) => e.type))], 'toutes'].filter((t) =>
-    t === 'toutes' || feed.some((f) => (t === 'actus' ? f.kind === 'news' : f.kind === 'event' && f.item.type === t))
-  )
-  const activeTab = tabs.includes(tab) ? tab : 'toutes'
-  const filtered = feed.filter((f) =>
-    activeTab === 'toutes' ? true : activeTab === 'actus' ? f.kind === 'news' : f.kind === 'event' && f.item.type === activeTab
-  )
-
-  const marqueeText = [
-    ...artistes.map((a) => a.name),
-    ...[...sorties].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map((s) => `${s.artist} — ${s.title}`)
-  ].join(' · ')
+  const filtered = feed.filter((f) => {
+    if (filter === 'tous') return true
+    if (filter === 'concerts') return f.kind === 'event'
+    if (filter === 'radio') return f.kind === 'news' && isRadioItem(f.item)
+    return f.kind === 'news' && !isRadioItem(f.item)
+  })
 
   const sortedReleases = [...sorties].sort((a, b) => {
     if (!a.date && !b.date) return 0
@@ -54,37 +56,61 @@ export default function Home() {
     if (!b.date) return -1
     return b.date.localeCompare(a.date)
   })
+  const lastRelease = sortedReleases[0]
   const lastEpisode = [...config.radio.episodes].sort((a, b) => b.n - a.n)[0]
 
   return (
     <>
-      <Hero
-        title={<>Le Label<br />Records</>}
-        sub={config.baseline}
-        actions={(
-          <>
-            <Button to="/sorties">Voir les sorties</Button>
-            {lastEpisode?.link && (
-              <Button href={lastEpisode.link} target="_blank" rel="noopener noreferrer">
-                Écouter le dernier épisode
-              </Button>
+      {/* 1. Hero : titre, localisation, 2 CTA + visuel de la dernière sortie */}
+      <div className="flex-container _row home-hero">
+        <div className="col-66 col-100-sp">
+          <Hero
+            title={<>Le Label<br />Records</>}
+            sub={config.baseline}
+            actions={(
+              <>
+                <Button to="/catalogue">Écouter le catalogue</Button>
+                <Button to="/radio">Dernière émission radio</Button>
+              </>
             )}
-          </>
+          />
+        </div>
+        {lastRelease && (
+          <div className="col-33 col-100-sp home-hero-cover">
+            <Cover
+              label={lastRelease.artist}
+              href={lastRelease.links?.bandcamp || lastRelease.links?.listen}
+              ariaLabel={`Dernière sortie : ${lastRelease.title} de ${lastRelease.artist}`}
+            />
+            <p className="textsize-small">
+              Dernière sortie : <strong>{lastRelease.title}</strong> / {lastRelease.artist}
+            </p>
+          </div>
         )}
-      />
+      </div>
 
-      <Marquee text={marqueeText} />
+      {/* 2. Sorties récentes */}
+      <section aria-labelledby="home-sorties" className="_row">
+        <h2 id="home-sorties">Sorties récentes</h2>
+        <div className="flex-container _row">
+          {sortedReleases.slice(0, 3).map((s) => (
+            <ReleaseCard key={s.id} release={s} />
+          ))}
+        </div>
+        <p className="_row"><Button to="/catalogue">Tout le catalogue</Button></p>
+      </section>
 
-      <section aria-labelledby="home-news" className="_row">
-        <h2 id="home-news">News / Actualités</h2>
-        <div className="tabs _row" role="tablist" aria-label="Catégories d'actualités">
-          {tabs.map((t) => (
-            <Tab key={t} selected={activeTab === t} controls="news-feed" onClick={() => setTab(t)}>
-              {TAB_LABELS[t] || t}
+      {/* 3. Agenda & Actualités fusionnés */}
+      <section aria-labelledby="home-agenda" className="_row">
+        <h2 id="home-agenda">Agenda & Actus</h2>
+        <div className="tabs _row" role="tablist" aria-label="Filtrer le fil">
+          {FILTERS.map((f) => (
+            <Tab key={f.id} selected={filter === f.id} controls="home-feed" onClick={() => setFilter(f.id)}>
+              {f.label}
             </Tab>
           ))}
         </div>
-        <ul className="flex-container _row" id="news-feed" role="tabpanel" aria-label="Actualités filtrées">
+        <ul className="flex-container _row" id="home-feed" role="tabpanel" aria-label="Agenda et actualités">
           {filtered.map(({ kind, date, item, cta }) => (
             <ListItem className="col-33 col-100-sp" key={`${kind}-${item.title}-${date || 'tba'}`}>
               <p className="list-date">
@@ -100,18 +126,10 @@ export default function Home() {
             </ListItem>
           ))}
         </ul>
+        <p className="_row"><Button to="/agenda">Tout l'agenda</Button></p>
       </section>
 
-      <section aria-labelledby="home-sorties" className="_row">
-        <h2 id="home-sorties">Sorties</h2>
-        <div className="flex-container _row">
-          {sortedReleases.slice(0, 3).map((s) => (
-            <ReleaseCard key={s.id} release={s} />
-          ))}
-        </div>
-        <p className="_row"><Button to="/sorties">Toutes les sorties</Button></p>
-      </section>
-
+      {/* 4. Radio : antennes + lecteur sur le dernier épisode */}
       <section aria-labelledby="home-radio" className="_row">
         <h2 id="home-radio">{config.radio.name} — à la radio</h2>
         <p className="_row textsize-regular-lh-small">{config.radio.tagline}</p>
@@ -121,11 +139,27 @@ export default function Home() {
               <h3><strong>{slot.label}</strong></h3>
               <p className="__row textsize-regular-lh-small">{slot.detail}</p>
               <p className="__row">
-                <Button href={slot.link} target="_blank" rel="noopener noreferrer">Écouter</Button>
+                <Button href={slot.link} target="_blank" rel="noopener noreferrer">
+                  Écouter sur {slot.label}
+                </Button>
               </p>
             </ListItem>
           ))}
         </ul>
+        {lastEpisode && (
+          <div className="_row home-last-episode">
+            <h3>Dernier épisode : #{lastEpisode.n} — {lastEpisode.label}</h3>
+            <p className="__row textsize-regular-lh-small">{lastEpisode.place}</p>
+            <p className="__row">
+              <AudioPlayer
+                src={lastEpisode.link}
+                label={`épisode #${lastEpisode.n} ${lastEpisode.label}`}
+                externalLabel={`Écouter l'épisode #${lastEpisode.n} — ${lastEpisode.label}`}
+                href={lastEpisode.link}
+              />
+            </p>
+          </div>
+        )}
         <p className="_row"><Button to="/radio">Tous les épisodes</Button></p>
       </section>
     </>

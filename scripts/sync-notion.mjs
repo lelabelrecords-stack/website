@@ -135,11 +135,11 @@ export function mapSortie(row, artisteById, errors) {
   const cover = sel(row, 'cover')
   if (!COVERS.includes(cover)) errors.push(`${label}: « cover » doit être ${COVERS.join('|')} (reçu « ${cover} »)`)
   const links = {}
-  for (const [prop, key] of [['lien_listen', 'listen'], ['lien_clip', 'clip'], ['lien_bandcamp', 'bandcamp']]) {
+  for (const [prop, key] of [['lien_listen', 'listen'], ['lien_clip', 'clip'], ['lien_bandcamp', 'bandcamp'], ['lien_preview', 'preview']]) {
     const v = checkUrl(url(row, prop), label, prop, errors)
     if (v) links[key] = v
   }
-  if (!Object.keys(links).length) errors.push(`${label}: au moins un lien requis (lien_listen/lien_clip/lien_bandcamp)`)
+  if (!Object.keys(links).length) errors.push(`${label}: au moins un lien requis (lien_listen/lien_clip/lien_bandcamp ; lien_preview optionnel = extrait audio 30 s)`)
   const note = txt(row, 'note')
   const obj = { id: slug, title, artist, date, type, cover, links }
   if (note) obj.note = note

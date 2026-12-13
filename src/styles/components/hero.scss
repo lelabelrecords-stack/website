@@ -72,3 +72,27 @@
     animation: none;
   }
 }
+
+// --- Home : hero + visuel de la dernière sortie côte à côte ---
+.home-hero {
+  align-items: flex-start;
+}
+
+.home-hero-cover {
+  max-width: 320px;
+}
+
+// --- Lecteur audio léger ---
+.audio-player {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.audio-player audio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}

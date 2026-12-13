@@ -1,20 +1,17 @@
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import Logo from './components/ui/Logo.jsx'
 import Home from './pages/Home.jsx'
-import Artistes from './pages/Artistes.jsx'
-import Sorties from './pages/Sorties.jsx'
-import Evenements from './pages/Evenements.jsx'
-import News from './pages/News.jsx'
+import Catalogue from './pages/Catalogue.jsx'
+import Agenda from './pages/Agenda.jsx'
 import Radio from './pages/Radio.jsx'
-import APropos from './pages/APropos.jsx'
-import Contact from './pages/Contact.jsx'
+import LeLabel from './pages/LeLabel.jsx'
+import Presse from './pages/Presse.jsx'
 import NotFound from './pages/NotFound.jsx'
 import MentionsLegales from './pages/MentionsLegales.jsx'
 import DesignSystem from './pages/DesignSystem.jsx'
-import { config } from './data.js'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -36,24 +33,24 @@ export default function App() {
       <ScrollToTop />
       <Header />
       <div id="main-container" className="flex-container is-flex-wrap-nowrap is-break-tablet">
-        <aside id="main-side" aria-label="Coordonnées du label">
+        <aside id="main-side" aria-label="Le Label Records">
           <Logo />
-          <p className="is-writing-mode-vertical is-writing-mode-break-tablet">
-            {config.label_name} — {config.address}
-            <br />
-            <a href={`mailto:${config.email}`}>{config.email}</a>
-          </p>
         </aside>
         <main id="main" tabIndex={-1}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/artistes" element={<Artistes />} />
-            <Route path="/sorties" element={<Sorties />} />
-            <Route path="/evenements" element={<Evenements />} />
-            <Route path="/news" element={<News />} />
+            <Route path="/catalogue" element={<Catalogue />} />
+            <Route path="/agenda" element={<Agenda />} />
             <Route path="/radio" element={<Radio />} />
-            <Route path="/a-propos" element={<APropos />} />
-            <Route path="/contact" element={<Contact />} />
+            <Route path="/le-label" element={<LeLabel />} />
+            <Route path="/presse" element={<Presse />} />
+            {/* Redirections : ancienne arborescence -> 4 piliers */}
+            <Route path="/artistes" element={<Navigate to="/catalogue" replace />} />
+            <Route path="/sorties" element={<Navigate to="/catalogue" replace />} />
+            <Route path="/evenements" element={<Navigate to="/agenda" replace />} />
+            <Route path="/news" element={<Navigate to="/agenda" replace />} />
+            <Route path="/a-propos" element={<Navigate to="/le-label" replace />} />
+            <Route path="/contact" element={<Navigate to="/le-label" replace />} />
             {import.meta.env.DEV && <Route path="/design-system" element={<DesignSystem />} />}
           <Route path="/mentions-legales" element={<MentionsLegales />} />
           <Route path="*" element={<NotFound />} />

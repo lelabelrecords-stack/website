@@ -11,13 +11,11 @@ export default function Footer() {
           <nav aria-label="Navigation pied de page">
             <ul>
               <li><Link to="/">Accueil</Link></li>
-              <li><Link to="/artistes">Artistes</Link></li>
-              <li><Link to="/sorties">Sorties</Link></li>
-              <li><Link to="/evenements">Événements</Link></li>
-              <li><Link to="/news">News</Link></li>
+              <li><Link to="/catalogue">Catalogue</Link></li>
+              <li><Link to="/agenda">Agenda &amp; Actus</Link></li>
               <li><Link to="/radio">Le Label²</Link></li>
-              <li><Link to="/a-propos">À propos</Link></li>
-              <li><Link to="/contact">Contact</Link></li>
+              <li><Link to="/le-label">Le Label</Link></li>
+              <li><Link to="/presse">Espace pro / presse</Link></li>
               <li><Link to="/mentions-legales">Mentions légales</Link></li>
             </ul>
           </nav>

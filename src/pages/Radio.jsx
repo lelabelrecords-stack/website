@@ -4,6 +4,7 @@ import Hero from '../components/ui/Hero.jsx'
 import Lead from '../components/ui/Lead.jsx'
 import ListItem from '../components/ui/ListItem.jsx'
 import Button from '../components/ui/Button.jsx'
+import AudioPlayer from '../components/AudioPlayer.jsx'
 
 export default function Radio() {
   usePageMeta('Le Label² — Le Label Records', "L'émission radio du Le Label Records : un label indépendant, une heure, les morceaux qui le définissent. Sur Rayvox, Raje et Radio Alliance +.")
@@ -39,7 +40,12 @@ export default function Radio() {
               <p className="__row textsize-regular-lh-small">{ep.place}</p>
               {ep.link && (
                 <p className="__row textsize-small">
-                  <Button href={ep.link} target="_blank" rel="noopener noreferrer">Écouter l'épisode</Button>
+                  <AudioPlayer
+                    src={ep.link}
+                    label={`épisode #${ep.n} ${ep.label}`}
+                    externalLabel={`Écouter l'épisode #${ep.n} — ${ep.label}`}
+                    href={ep.link}
+                  />
                 </p>
               )}
             </ListItem>

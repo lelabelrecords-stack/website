@@ -1,6 +1,7 @@
-export default function Cover({ label, href, ariaLabel }) {
+// Pochette 100 % vectorielle / tramée (dithering bichromie) : aucun fichier image lourd.
+export default function Cover({ label, href, ariaLabel, dithered = true }) {
   const visual = (
-    <div className="image-container is-product cover--red">
+    <div className={`image-container is-product cover--red${dithered ? ' is-dithered' : ''}`}>
       <span className="image-label">{label}</span>
     </div>
   )

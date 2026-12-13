@@ -1,25 +1,40 @@
-import { formatDate } from '../data.js'
+import { artistes, formatDate } from '../data.js'
+import AudioPlayer from './AudioPlayer.jsx'
 import Cover from './ui/Cover.jsx'
 import Button from './ui/Button.jsx'
+import Label from './ui/Label.jsx'
 
 export default function ReleaseCard({ release }) {
   const { title, artist, date, type, note, links } = release
   const mainLink = links.listen || links.bandcamp || links.clip
+  const artistObj = artistes.find((a) => a.name === artist)
+  // Extrait audio 30 s si dispo (lien_preview), sinon lien d'écoute / Bandcamp
+  const previewSrc = links.preview || links.listen
 
   return (
     <article className="col-25 col-33-pc-small col-50-sp release">
       <Cover
         label={artist}
         href={mainLink}
-        ariaLabel={`${artist} — ${title} : écouter`}
+        ariaLabel={`${artist} \u2014 ${title} : \u00e9couter`}
       />
       <div className="__row textsize-regular-lh-small">
         <p className="____row release-title"><strong>{title}</strong> / {artist}</p>
-        <p className="____row textsize-small">{type} · {formatDate(date) || 'À venir'}</p>
+        <p className="____row textsize-small">
+          {type} \u00b7 {formatDate(date) || '\u00c0 venir'}
+          {artistObj?.genre && <> \u00b7 <Label>{artistObj.genre}</Label></>}
+        </p>
         {note && <p className="____row">{note}</p>}
         <ul className="____row release-links">
-          {links.listen && (
-            <li><Button href={links.listen} target="_blank" rel="noopener noreferrer">Écouter</Button></li>
+          {previewSrc && (
+            <li>
+              <AudioPlayer
+                src={previewSrc}
+                label={`${title} (extrait)`}
+                externalLabel={`\u00c9couter ${title} \u2014 ${artist}`}
+                href={mainLink}
+              />
+            </li>
           )}
           {links.clip && (
             <li><Button href={links.clip} target="_blank" rel="noopener noreferrer">Clip</Button></li>
