@@ -10,6 +10,9 @@ export default function ReleaseCard({ release, cols = 'col-25 col-33-pc-small co
   const artistObj = artistes.find((a) => a.name === artist)
   // Extrait audio 30 s si dispo (lien_preview), sinon lien d'écoute / Bandcamp
   const previewSrc = links.preview || links.listen
+  // CTA harmonisés : sortie à venir -> « Précommander », sortie dispo -> « Écouter »
+  const isUpcoming = date && new Date(`${date}T12:00:00`) > new Date()
+  const bandcampLabel = isUpcoming ? 'Précommander' : 'Écouter sur Bandcamp'
 
   return (
     <article className={`${cols} release`}>
@@ -40,7 +43,7 @@ export default function ReleaseCard({ release, cols = 'col-25 col-33-pc-small co
             <li><Button href={links.clip} target="_blank" rel="noopener noreferrer">Clip</Button></li>
           )}
           {links.bandcamp && (
-            <li><Button href={links.bandcamp} target="_blank" rel="noopener noreferrer">Bandcamp</Button></li>
+            <li><Button href={links.bandcamp} target="_blank" rel="noopener noreferrer">{bandcampLabel}</Button></li>
           )}
         </ul>
       </div>

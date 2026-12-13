@@ -101,6 +101,31 @@ export default function Home() {
         <p className="_row"><Button to="/catalogue">Tout le catalogue</Button></p>
       </section>
 
+      {/* 2bis. Prochains concerts — encart billetterie */}
+      {upcomingEvents(evenements).filter((e) => e.type === 'concert' || e.type === 'release').length > 0 && (
+        <section aria-labelledby="home-concerts" className="_row">
+          <h2 id="home-concerts">Prochains concerts</h2>
+          <ul className="flex-container _row feed-list">
+            {upcomingEvents(evenements)
+              .filter((e) => e.type === 'concert' || e.type === 'release')
+              .slice(0, 3)
+              .map((e) => (
+                <ListItem className="col-33 col-100-sp" key={`concert-${e.title}-${e.date || 'tba'}`}>
+                  <p className="list-date">
+                    {formatDate(e.date) || 'À venir'} — <Label>{e.type}</Label>{' '}
+                    {e.link && (
+                      <Button href={e.link} target="_blank" rel="noopener noreferrer">{eventLinkLabel(e)}</Button>
+                    )}
+                  </p>
+                  <h3 className="___row">{e.title}</h3>
+                  <p className="___row textsize-regular-lh-small">{e.lieu}, {e.ville}</p>
+                </ListItem>
+              ))}
+          </ul>
+          <p className="_row"><Button to="/agenda">Tout l'agenda</Button></p>
+        </section>
+      )}
+
       {/* 3. Agenda & Actualités fusionnés */}
       <section aria-labelledby="home-agenda" className="_row">
         <h2 id="home-agenda">Agenda & Actus</h2>
