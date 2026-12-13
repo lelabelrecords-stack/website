@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { usePageMeta, useJsonLd } from '../seo.js'
 import { artistes, sorties, evenements, upcomingEvents, formatDate, byDateDesc } from '../data.js'
-import ReleaseCard from '../components/ReleaseCard.jsx'
 import ReleaseMini from '../components/ReleaseMini.jsx'
 import Hero from '../components/ui/Hero.jsx'
 import Lead from '../components/ui/Lead.jsx'
