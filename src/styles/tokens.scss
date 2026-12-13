@@ -36,24 +36,24 @@ $cols: 10 14 15 16 20 25 30 33 35 40 45 50 55 60 65 66 70 75 80 85 90 95 100;
 
 // Échelle d'espacement vertical (rem, base 12px) — génère les classes .row … ._____row
 $spaces: (
-  'row': 4.16667rem,
-  '_row': 2.08333rem,
-  '__row': 1.04167rem,
-  '___row': 0.69444rem,
-  '____row': 0.52083rem,
-  '_____row': 0.41667rem
+  'row': 2.5rem,
+  '_row': 1.25rem,
+  '__row': 0.75rem,
+  '___row': 0.5rem,
+  '____row': 0.375rem,
+  '_____row': 0.25rem
 );
 
 // Échelle typographique
 $fs-small: 0.83333rem;
 $fs-regular: 1rem;
-$fs-lead: clamp(1.5rem, 3.2vw, 2.5rem);
-$fs-h2: clamp(1.5rem, 3.2vw, 2.5rem);
-$fs-h3: 1.25rem;
-$fs-hero: clamp(3.5rem, 14vw, 12rem);
-$fs-marquee: 1.25rem;
-$fs-card-title: 1.25rem;
-$fs-image-label: clamp(1rem, 2.2vw, 1.75rem);
+$fs-lead: clamp(1.25rem, 2.6vw, 2rem);
+$fs-h2: clamp(1.25rem, 2.6vw, 2rem);
+$fs-h3: 1.125rem;
+$fs-hero: clamp(3rem, 10vw, 8.5rem);
+$fs-marquee: 1.125rem;
+$fs-card-title: 1.125rem;
+$fs-image-label: clamp(0.9rem, 1.8vw, 1.4rem);
 
 $lh-regular: 1.66667rem;
 $lh-small: 1.25rem;
