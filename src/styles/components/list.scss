@@ -72,3 +72,8 @@
   text-transform: uppercase;
   letter-spacing: -0.02em;
 }
+
+// Bio artiste en pleine largeur lisible
+.catalogue-bio {
+  max-width: 60ch;
+}

@@ -61,37 +61,31 @@ export default function Catalogue() {
             const concerts = concertsOf(a)
             return (
               <section key={a.id} aria-labelledby={`artiste-${a.id}`} className="_row catalogue-artist">
-                <div className="flex-container _row">
-                  <div className="col-50 col-100-sp">
-                    <h3 id={`artiste-${a.id}`}>{a.name}</h3>
-                    <p className="__row">
-                      <Label>{a.genre}</Label>{' '}
-                      <Label>{a.ville}</Label>
-                    </p>
-                  </div>
-                  <div className="col-50 col-100-sp">
-                    <p>{a.bio}</p>
-                    {rel.length > 0 && (
-                      <p className="__row textsize-small">
-                        Sorties : {rel.map((r) => r.title).join(', ')}
-                      </p>
-                    )}
-                    {concerts.length > 0 && (
-                      <p className="__row textsize-small">
-                        Prochaines dates : {concerts.map((c) => `${formatDate(c.date) || 'à venir'} — ${c.lieu}, ${c.ville}`).join(' · ')}
-                      </p>
-                    )}
-                    <ul className="__row release-links">
-                      {Object.entries(a.links).map(([key, url]) => (
-                        <li key={key}>
-                          <Button href={url} target="_blank" rel="noopener noreferrer">
-                            {key === 'artiste' ? 'Page artiste' : key.charAt(0).toUpperCase() + key.slice(1)}
-                          </Button>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+                <h3 id={`artiste-${a.id}`}>{a.name}</h3>
+                <p className="__row">
+                  <Label>{a.genre}</Label>{' '}
+                  <Label>{a.ville}</Label>
+                </p>
+                <p className="_row catalogue-bio">{a.bio}</p>
+                {rel.length > 0 && (
+                  <p className="__row textsize-small">
+                    Sorties : {rel.map((r) => r.title).join(', ')}
+                  </p>
+                )}
+                {concerts.length > 0 && (
+                  <p className="__row textsize-small">
+                    Prochaines dates : {concerts.map((c) => `${formatDate(c.date) || 'à venir'} — ${c.lieu}, ${c.ville}`).join(' · ')}
+                  </p>
+                )}
+                <ul className="__row release-links">
+                  {Object.entries(a.links).map(([key, url]) => (
+                    <li key={key}>
+                      <Button href={url} target="_blank" rel="noopener noreferrer">
+                        {key === 'artiste' ? 'Page artiste' : key.charAt(0).toUpperCase() + key.slice(1)}
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
                 {rel.length > 0 && (
                   <div className="flex-container _row">
                     {rel.map((r) => <ReleaseCard key={r.id} release={r} cols="col-33 col-100-sp" />)}

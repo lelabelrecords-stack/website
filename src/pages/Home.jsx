@@ -172,7 +172,11 @@ export default function Home() {
           votre boîte mail. Zéro traceur, zéro algorithme.
         </p>
         <p className="_row">
-          <Button href={`mailto:${config.email}?subject=${encodeURIComponent('Inscription newsletter — Le Label Records')}`}>
+          <Button
+            href="https://4de07f2e.sibforms.com/serve/MUIFAIJqV06stRBmib-i1cg5ojoQK2Isbcj0MVqNkh_y3v30u9KO4T5LRp5M4GBb8rsdVDY0SsiLNGiVcKR-6J_WqKY0pHVMK_vXLC5dKscf_99zY5jy4KR6Vif04caiil-k7K8i-_7y5aGTwelHo0hyiJ2OJ4bQn3LD6rJD65kUIu8Lq9MFC4Xk3JKDedsFJBWEd3paajD14Hz9wQ=="
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             S'inscrire à la newsletter
           </Button>
         </p>

@@ -21,8 +21,8 @@ export default function ReleaseCard({ release, cols = 'col-25 col-33-pc-small co
       <div className="__row textsize-regular-lh-small">
         <p className="____row release-title"><strong>{title}</strong> / {artist}</p>
         <p className="____row textsize-small">
-          {type} \u00b7 {formatDate(date) || '\u00c0 venir'}
-          {artistObj?.genre && <> \u00b7 <Label>{artistObj.genre}</Label></>}
+          {[type, formatDate(date) || 'À venir'].filter(Boolean).join(' — ')}
+          {artistObj?.genre && <> — <Label>{artistObj.genre}</Label></>}
         </p>
         {note && <p className="____row">{note}</p>}
         <ul className="____row release-links">
