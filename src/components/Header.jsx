@@ -27,9 +27,8 @@ export default function Header() {
       if (ticking) return
       ticking = true
       requestAnimationFrame(() => {
-        const header = document.getElementById('header')
-        const limit = header ? header.offsetHeight : 200
-        setScrolled(window.scrollY > limit)
+        // seuil fixe : ne lit aucune métrique de layout (évite le FOUC / "layout forcé avant chargement")
+        setScrolled(window.scrollY > 120)
         ticking = false
       })
     }
