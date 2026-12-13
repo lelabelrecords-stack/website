@@ -4,7 +4,7 @@ import Cover from './ui/Cover.jsx'
 import Button from './ui/Button.jsx'
 import Label from './ui/Label.jsx'
 
-export default function ReleaseCard({ release }) {
+export default function ReleaseCard({ release, cols = 'col-25 col-33-pc-small col-50-sp' }) {
   const { title, artist, date, type, note, links } = release
   const mainLink = links.listen || links.bandcamp || links.clip
   const artistObj = artistes.find((a) => a.name === artist)
@@ -12,7 +12,7 @@ export default function ReleaseCard({ release }) {
   const previewSrc = links.preview || links.listen
 
   return (
-    <article className="col-25 col-33-pc-small col-50-sp release">
+    <article className={`${cols} release`}>
       <Cover
         label={artist}
         href={mainLink}

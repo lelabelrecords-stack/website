@@ -94,7 +94,7 @@ export default function Catalogue() {
                 </div>
                 {rel.length > 0 && (
                   <div className="flex-container _row">
-                    {rel.map((r) => <ReleaseCard key={r.id} release={r} />)}
+                    {rel.map((r) => <ReleaseCard key={r.id} release={r} cols="col-50 col-100-sp" />)}
                   </div>
                 )}
                 {a.presse && a.presse.length > 0 && (

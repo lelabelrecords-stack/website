@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom'
 
 // 4 piliers de la nouvelle architecture de l'information
 const LINKS = [
+  { to: '/', label: 'Accueil', end: true },
   { to: '/catalogue', label: 'Catalogue' },
   { to: '/agenda', label: 'Agenda & Actus' },
   { to: '/radio', label: 'Le Label²' },
@@ -92,7 +93,7 @@ export default function Header() {
         <ul id="site-nav-list">
           {LINKS.map((l) => (
             <li key={l.to}>
-              <NavLink to={l.to} onClick={() => setOpen(false)} className="button">
+              <NavLink to={l.to} end={l.end} onClick={() => setOpen(false)} className="button">
                 {l.label}
               </NavLink>
             </li>

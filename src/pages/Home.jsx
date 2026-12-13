@@ -94,7 +94,7 @@ export default function Home() {
         <h2 id="home-sorties">Sorties récentes</h2>
         <div className="flex-container _row">
           {sortedReleases.slice(0, 3).map((s) => (
-            <ReleaseCard key={s.id} release={s} />
+            <ReleaseCard key={s.id} release={s} cols="col-33 col-50-sp" />
           ))}
         </div>
         <p className="_row"><Button to="/catalogue">Tout le catalogue</Button></p>
