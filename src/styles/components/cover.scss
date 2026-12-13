@@ -96,3 +96,8 @@
   color: var(--on-accent);
   outline: solid $bw var(--on-accent);
 }
+
+// --- Cartes de sortie : pochette carrée (1:1) au lieu de 2:3 -> blocs moins hauts ---
+.release .image-container.is-product {
+  padding-bottom: 100%;
+}
