@@ -62,14 +62,14 @@ export default function Catalogue() {
             return (
               <section key={a.id} aria-labelledby={`artiste-${a.id}`} className="_row">
                 <div className="flex-container _row">
-                  <div className="col-33 col-50-tablet col-100-sp">
+                  <div className="col-50 col-100-sp">
                     <h3 id={`artiste-${a.id}`}>{a.name}</h3>
                     <p className="__row">
                       <Label>{a.genre}</Label>{' '}
                       <Label>{a.ville}</Label>
                     </p>
                   </div>
-                  <div className="col-66 col-50-tablet col-100-sp">
+                  <div className="col-50 col-100-sp">
                     <p>{a.bio}</p>
                     {rel.length > 0 && (
                       <p className="__row textsize-small">
@@ -94,7 +94,7 @@ export default function Catalogue() {
                 </div>
                 {rel.length > 0 && (
                   <div className="flex-container _row">
-                    {rel.map((r) => <ReleaseCard key={r.id} release={r} cols="col-50 col-100-sp" />)}
+                    {rel.map((r) => <ReleaseCard key={r.id} release={r} cols="col-33 col-100-sp" />)}
                   </div>
                 )}
                 {a.presse && a.presse.length > 0 && (

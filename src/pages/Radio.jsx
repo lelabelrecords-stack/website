@@ -16,7 +16,7 @@ export default function Radio() {
       <Lead className="_row">{radio.tagline}</Lead>
 
       <section aria-labelledby="radio-slots" className="_row">
-        <h3 id="radio-slots">À l'antenne</h3>
+        <h2 id="radio-slots">À l'antenne</h2>
         <ul className="flex-container _row">
           {radio.slots.map((slot) => (
             <ListItem key={slot.label} className="col-33 col-100-sp">
@@ -31,7 +31,7 @@ export default function Radio() {
       </section>
 
       <section aria-labelledby="radio-episodes" className="_row">
-        <h3 id="radio-episodes">Épisodes</h3>
+        <h2 id="radio-episodes">Épisodes</h2>
         <ul className="flex-container _row">
           {radio.episodes.map((ep) => (
             <ListItem key={ep.n} className="col-33 col-100-sp">
