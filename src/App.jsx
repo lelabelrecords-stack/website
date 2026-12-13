@@ -2,7 +2,6 @@ import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
-import Logo from './components/ui/Logo.jsx'
 import Home from './pages/Home.jsx'
 import Catalogue from './pages/Catalogue.jsx'
 import Agenda from './pages/Agenda.jsx'
@@ -12,7 +11,6 @@ import Presse from './pages/Presse.jsx'
 import NotFound from './pages/NotFound.jsx'
 import MentionsLegales from './pages/MentionsLegales.jsx'
 import DesignSystem from './pages/DesignSystem.jsx'
-import { config } from './data.js'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
@@ -33,13 +31,7 @@ export default function App() {
       <a className="skip-link" href="#main">Aller au contenu</a>
       <ScrollToTop />
       <Header />
-      <div id="main-container" className="flex-container is-flex-wrap-nowrap is-break-tablet">
-        <aside id="main-side" aria-label="Le Label Records">
-          <p className="side-mention is-writing-mode-vertical is-writing-mode-break-tablet">
-            {config.baseline}
-          </p>
-          <Logo />
-        </aside>
+      <div id="main-container">
         <main id="main" tabIndex={-1}>
           <Routes>
             <Route path="/" element={<Home />} />

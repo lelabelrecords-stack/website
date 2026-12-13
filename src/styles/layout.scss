@@ -62,46 +62,19 @@
   }
 }
 
-// Colonne latérale verticale + zone principale
+// Zone principale : pleine largeur (la colonne latérale logo+mention a été retirée le 2026-12-13)
 
 #main-container {
-  margin: 3.33333rem 4.16667rem 0 3.33333rem;
-}
-
-#main-side {
-  position: relative;
-  z-index: 12;
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-  width: 8.33333rem;
-  white-space: nowrap;
+  margin: 3.33333rem 4.16667rem 0;
 }
 
 #main {
-  margin-left: 4.16667rem;
-  width: calc(100% - 12.5rem);
-}
-
-.is-writing-mode-vertical {
-  writing-mode: vertical-rl;
-  display: inline-block;
+  width: 100%;
 }
 
 @media (max-width: $pc-small) {
   #main-container {
     margin: 3.33333rem 4.16667rem 0 2.5rem;
-  }
-
-  #main-side {
-    width: 5.83333rem;
-  }
-
-  #main {
-    margin-left: 2.91667rem;
-    width: calc(100% - 8.75rem);
   }
 }
 
@@ -109,38 +82,10 @@
   #main-container {
     margin: 2.5rem 2.5rem 0;
   }
-
-  #main-side {
-    flex-direction: row;
-    align-items: center;
-    gap: 1rem;
-    width: 100%;
-    white-space: normal;
-    padding-bottom: 1.5rem;
-  }
-
-  .is-writing-mode-vertical.is-writing-mode-break-tablet {
-    writing-mode: horizontal-tb;
-  }
-
-  #main {
-    width: auto;
-    margin-left: 0;
-  }
 }
 
 @media (max-width: $sp) {
   #main-container {
     margin: 2.08333rem 2.08333rem 0;
   }
-}
-
-// Mention du label au-dessus du logo (colonne latérale verticale)
-.side-mention {
-  margin: 0;
-  font-size: $fs-small;
-  line-height: 1.4;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
 }

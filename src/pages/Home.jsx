@@ -4,6 +4,7 @@ import ReleaseCard from '../components/ReleaseCard.jsx'
 import AudioPlayer from '../components/AudioPlayer.jsx'
 import Hero from '../components/ui/Hero.jsx'
 import Cover from '../components/ui/Cover.jsx'
+import Logo from '../components/ui/Logo.jsx'
 import Tab from '../components/ui/Tab.jsx'
 import Label from '../components/ui/Label.jsx'
 import Button from '../components/ui/Button.jsx'
@@ -65,7 +66,8 @@ export default function Home() {
       <div className="flex-container _row home-hero">
         <div className="col-66 col-100-sp">
           <Hero
-            title={<>Le Label<br />Records</>}
+            withLogo
+            title={<><Logo className="hero-logo" /><span>Le Label<br />Records</span></>}
             sub={config.baseline}
             actions={(
               <>
