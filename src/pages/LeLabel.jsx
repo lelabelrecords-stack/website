@@ -48,13 +48,13 @@ export default function LeLabel() {
             Envoyer une démo
           </Button>
         </p>
-        <p className="__row textsize-small">{config.email} · démos : {config.demo_submission_email}</p>
-        <p className="__row textsize-small">
-          Envoyez un lien d'écoute (Bandcamp, SoundCloud, Drive…), pas de pièce jointe :
-          c'est plus écolo et plus rapide à écouter.
-        </p>
-        <p className="__row">{config.address}</p>
-        <ul className="__row release-links">
+        <ul className="_row lelabel-list">
+          <li>{config.email} · démos : {config.demo_submission_email}</li>
+          <li>
+            Envoyez un lien d'écoute (Bandcamp, SoundCloud, Drive…), pas de pièce jointe :
+            c'est plus écolo et plus rapide à écouter.
+          </li>
+          <li>{config.address}</li>
           {Object.entries(config.social).map(([key, url]) => (
             <li key={key}>
               <a href={url} target="_blank" rel="noopener noreferrer">
