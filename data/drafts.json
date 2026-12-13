@@ -1,63 +1,16 @@
 {
-  "_note": "Brouillons non signés — non embarqués dans le build (réintégrer dans les fichiers actifs après signature).",
-  "artistes": [
-    {
-      "id": "unsort",
-      "name": "Unsort",
-      "ville": "Nîmes",
-      "bio": "1er EP « Un cœur gravé » (Iso, ex-Radical Kitten) — co-production Hidden Bay, Araki, Numavi. Tournée release hiver/printemps 2027.",
-      "links": {
-        "bandcamp": "https://lelabelrecords.bandcamp.com/"
-      },
-      "sorties": []
-    }
-  ],
-  "sorties": [
-    {
-      "id": "unsort-ep",
-      "title": "Un cœur gravé",
-      "artist": "Unsort",
-      "date": "2027-01-15",
-      "type": "EP",
-      "cover": "red",
-      "links": {
-        "bandcamp": "https://lelabelrecords.bandcamp.com/"
-      },
-      "note": "1er EP d'Unsort (Iso, ex-Radical Kitten) — co-production Hidden Bay, Araki, Numavi. Tournée release hiver/printemps 2027."
-    }
-  ],
+  "_note": "Brouillons non sign\u00e9s \u2014 non embarqu\u00e9s dans le build (r\u00e9int\u00e9grer dans les fichiers actifs apr\u00e8s signature).",
+  "artistes": [],
+  "sorties": [],
   "evenements": [
     {
-      "date": "2027-02-04",
-      "title": "Unsort — Tournée release",
-      "lieu": "À confirmer",
-      "ville": "Saint-Girons",
-      "type": "concert",
-      "link": null
-    },
-    {
-      "date": "2027-01-15",
-      "title": "Unsort — Release « Un cœur gravé »",
-      "lieu": "Bar du Midi (co-plateau Alien Tears, envisagé)",
-      "ville": "Nîmes",
-      "type": "release",
-      "link": null
-    },
-    {
       "date": null,
-      "title": "KØRROBOR — Tour Occitanie (4-5 dates)",
-      "lieu": "À construire",
+      "title": "K\u00d8RROBOR \u2014 Tour Occitanie (4-5 dates)",
+      "lieu": "\u00c0 construire",
       "ville": "Occitanie",
       "type": "tournee",
       "link": null
     }
   ],
-  "news": [
-    {
-      "date": "2027-01-15",
-      "title": "Unsort — EP « Un cœur gravé » le 15 janvier 2027",
-      "text": "Co-Production",
-      "link": null
-    }
-  ]
+  "news": []
 }
