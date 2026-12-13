@@ -88,7 +88,14 @@ export default function Catalogue() {
                 </ul>
                 {rel.length > 0 && (
                   <div className="flex-container _row">
-                    {rel.map((r) => <ReleaseCard key={r.id} release={r} cols="col-33 col-100-sp" />)}
+                    {/* largeur dynamique : la ligne est toujours pleine, plus de blanc à droite */}
+                    {rel.map((r) => (
+                      <ReleaseCard
+                        key={r.id}
+                        release={r}
+                        cols={rel.length >= 3 ? 'col-33 col-100-sp' : 'col-50 col-100-sp'}
+                      />
+                    ))}
                   </div>
                 )}
                 {a.presse && a.presse.length > 0 && (
