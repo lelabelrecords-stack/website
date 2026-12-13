@@ -108,7 +108,7 @@ export default function Catalogue() {
       ) : (
         <ul className="flex-container _row release-mini-grid" id="catalogue-panel" role="tabpanel" aria-label="Vue chronologique">
           {sorted.map((s) => (
-            <div key={s.id} className="col-50 col-100-sp">
+            <div key={s.id} className="col-33 col-100-sp">
               <ReleaseMini release={s} />
             </div>
           ))}
