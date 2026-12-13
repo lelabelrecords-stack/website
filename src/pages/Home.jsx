@@ -162,6 +162,20 @@ export default function Home() {
         )}
         <p className="_row"><Button to="/radio">Tous les épisodes</Button></p>
       </section>
+
+      {/* 5. Newsletter minimaliste, sans traceur : simple lien e-mail */}
+      <section aria-labelledby="home-newsletter" className="_row">
+        <h2 id="home-newsletter">Newsletter</h2>
+        <p className="_row textsize-regular-lh-small">
+          Sorties, dates de concerts et épisodes Le Label², une fois par mois, directement dans
+          votre boîte mail. Zéro traceur, zéro algorithme.
+        </p>
+        <p className="_row">
+          <Button href={`mailto:${config.email}?subject=${encodeURIComponent('Inscription newsletter — Le Label Records')}`}>
+            S'inscrire à la newsletter
+          </Button>
+        </p>
+      </section>
     </>
   )
 }
