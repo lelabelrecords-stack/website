@@ -3,6 +3,7 @@ import { config, artistes, news, sorties, evenements, formatDate, upcomingEvents
 import ReleaseCard from '../components/ReleaseCard.jsx'
 import AudioPlayer from '../components/AudioPlayer.jsx'
 import Hero from '../components/ui/Hero.jsx'
+import Marquee from '../components/ui/Marquee.jsx'
 import Cover from '../components/ui/Cover.jsx'
 import Logo from '../components/ui/Logo.jsx'
 import Tab from '../components/ui/Tab.jsx'
@@ -51,6 +52,11 @@ export default function Home() {
     return f.kind === 'news' && !isRadioItem(f.item)
   })
 
+  const marqueeText = [
+    ...artistes.map((a) => a.name),
+    ...[...sorties].sort((a, b) => (b.date || '').localeCompare(a.date || '')).map((sr) => `${sr.artist} — ${sr.title}`)
+  ].join(' · ')
+
   const sortedReleases = [...sorties].sort((a, b) => {
     if (!a.date && !b.date) return 0
     if (!a.date) return 1
@@ -89,6 +95,9 @@ export default function Home() {
           </div>
         )}
       </div>
+
+      {/* Bandeau défilant 100 % CSS, sous le hero (désactivé si prefers-reduced-motion) */}
+      <Marquee text={marqueeText} />
 
       {/* 2. Sorties récentes */}
       <section aria-labelledby="home-sorties" className="_row">
