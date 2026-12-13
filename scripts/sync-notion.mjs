@@ -120,7 +120,9 @@ export function mapSortie(row, artisteById, errors) {
   const ids = relIds(row, 'artiste')
   let artist = null
   let artisteId = null
-  if (!ids.length) errors.push(`${label}: relation « artiste » requise`)
+  // un brouillon sans artiste ne bloque pas le build (il part dans drafts.json)
+  const isDraft = sel(row, 'État') === 'Brouillon'
+  if (!ids.length) { if (!isDraft) errors.push(`${label}: relation « artiste » requise`) }
   else {
     artisteId = ids[0]
     const a = artisteById.get(artisteId)
