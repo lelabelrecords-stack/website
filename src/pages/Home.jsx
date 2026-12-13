@@ -4,7 +4,6 @@ import ReleaseCard from '../components/ReleaseCard.jsx'
 import AudioPlayer from '../components/AudioPlayer.jsx'
 import Hero from '../components/ui/Hero.jsx'
 import Marquee from '../components/ui/Marquee.jsx'
-import Cover from '../components/ui/Cover.jsx'
 import Logo from '../components/ui/Logo.jsx'
 import Tab from '../components/ui/Tab.jsx'
 import Label from '../components/ui/Label.jsx'
@@ -69,32 +68,16 @@ export default function Home() {
   return (
     <>
       {/* 1. Hero : titre, localisation, 2 CTA + visuel de la dernière sortie */}
-      <div className="flex-container _row home-hero">
-        <div className="col-66 col-100-sp">
-          <Hero
-            withLogo
-            title={<><Logo className="hero-logo" /><span>Le Label<br />Records</span></>}
-            actions={(
-              <>
-                <Button to="/catalogue">Écouter le catalogue</Button>
-                <Button to="/radio">Dernière émission radio</Button>
-              </>
-            )}
-          />
-        </div>
-        {lastRelease && (
-          <div className="col-33 col-100-sp home-hero-cover">
-            <Cover
-              label={lastRelease.artist}
-              href={lastRelease.links?.bandcamp || lastRelease.links?.listen}
-              ariaLabel={`Dernière sortie : ${lastRelease.title} de ${lastRelease.artist}`}
-            />
-            <p className="textsize-small">
-              Dernière sortie : <strong>{lastRelease.title}</strong> / {lastRelease.artist}
-            </p>
-          </div>
+      <Hero
+        withLogo
+        title={<><Logo className="hero-logo" /><span>Le Label<br />Records</span></>}
+        actions={(
+          <>
+            <Button to="/catalogue">Écouter le catalogue</Button>
+            <Button to="/radio">Dernière émission radio</Button>
+          </>
         )}
-      </div>
+      />
 
       {/* Bandeau défilant 100 % CSS, sous le hero (désactivé si prefers-reduced-motion) */}
       <Marquee text={marqueeText} />
