@@ -110,7 +110,7 @@ export default function Home() {
             </Tab>
           ))}
         </div>
-        <ul className="flex-container _row" id="home-feed" role="tabpanel" aria-label="Agenda et actualités">
+        <ul className="flex-container _row feed-list" id="home-feed" role="tabpanel" aria-label="Agenda et actualités">
           {filtered.map(({ kind, date, item, cta }) => (
             <ListItem className="col-33 col-100-sp" key={`${kind}-${item.title}-${date || 'tba'}`}>
               <p className="list-date">

@@ -51,3 +51,11 @@
   margin-top: 0.5rem;
   font-style: normal;
 }
+
+// Fils (home + agenda) : colonnes de hauteur identique, structure homogène
+// (méta date+catégorie+CTA en ligne, puis titre, puis texte)
+.feed-list > .list-item {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}

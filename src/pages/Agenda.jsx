@@ -61,21 +61,19 @@ export default function Agenda() {
   })
 
   const renderItem = ({ kind, date, item }) => (
-    <ListItem className="col-50 col-100-sp" key={`${kind}-${item.title}-${date || 'tba'}`}>
+    <ListItem className="col-33 col-100-sp" key={`${kind}-${item.title}-${date || 'tba'}`}>
       <p className="list-date">
-        {formatDate(date) || 'À venir'} — <Label>{kind === 'news' ? 'Actu' : item.type}</Label>
+        {formatDate(date) || 'À venir'} — <Label>{kind === 'news' ? 'Actu' : item.type}</Label>{' '}
+        {item.link && (
+          <Button href={item.link} target="_blank" rel="noopener noreferrer">
+            {kind === 'news' ? `Lire l'actu « ${item.title} »` : eventLinkLabel(item)}
+          </Button>
+        )}
       </p>
       <h3 className="__row">{item.title}</h3>
       <p className="__row textsize-regular-lh-small">
         {kind === 'news' ? item.text : `${item.lieu}, ${item.ville}`}
       </p>
-      {item.link && (
-        <p className="__row textsize-small">
-          <Button href={item.link} target="_blank" rel="noopener noreferrer">
-            {kind === 'news' ? `Lire l'actu « ${item.title} »` : eventLinkLabel(item)}
-          </Button>
-        </p>
-      )}
     </ListItem>
   )
 
@@ -91,7 +89,7 @@ export default function Agenda() {
           </Tab>
         ))}
       </div>
-      <ul className="flex-container _row" id="agenda-feed" role="tabpanel" aria-label="Agenda et actualités filtrés">
+      <ul className="flex-container _row feed-list" id="agenda-feed" role="tabpanel" aria-label="Agenda et actualités filtrés">
         {filtered.map(renderItem)}
       </ul>
 
@@ -100,7 +98,7 @@ export default function Agenda() {
           <h2 className="_row">Passés</h2>
           <ul className="flex-container _row">
             {past.map((e) => (
-              <ListItem className="col-50 col-100-sp" key={`past-${e.title}-${e.date || 'tba'}`}>
+              <ListItem className="col-33 col-100-sp" key={`past-${e.title}-${e.date || 'tba'}`}>
                 <p className="list-date">{formatDate(e.date)}</p>
                 <h3 className="__row">{e.title}</h3>
                 <p className="__row textsize-regular-lh-small">{e.lieu}, {e.ville} — <Label>{e.type}</Label></p>
