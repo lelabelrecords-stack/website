@@ -87,8 +87,12 @@ export default function Catalogue() {
                   ))}
                 </ul>
                 {rel.length > 0 && (
-                  <ul className="_row release-mini-list">
-                    {rel.map((r) => <ReleaseMini key={r.id} release={r} />)}
+                  <ul className="flex-container _row release-mini-grid">
+                    {rel.map((r) => (
+                      <div key={r.id} className="col-33 col-100-sp">
+                        <ReleaseMini release={r} />
+                      </div>
+                    ))}
                   </ul>
                 )}
                 {a.presse && a.presse.length > 0 && (

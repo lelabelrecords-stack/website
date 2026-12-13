@@ -114,10 +114,10 @@
 .header-brand-name {
   font-family: $font-black;
   font-weight: 900;
-  font-size: $fs-small;
-  line-height: 1;
+  font-size: 1.05rem;
+  line-height: 1; // hauteur inchangée
   text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.18em; // plus étalé
   white-space: nowrap;
 }
 
