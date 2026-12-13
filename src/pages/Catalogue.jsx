@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { usePageMeta, useJsonLd } from '../seo.js'
 import { artistes, sorties, evenements, upcomingEvents, formatDate, byDateDesc } from '../data.js'
 import ReleaseCard from '../components/ReleaseCard.jsx'
+import ReleaseMini from '../components/ReleaseMini.jsx'
 import Hero from '../components/ui/Hero.jsx'
 import Lead from '../components/ui/Lead.jsx'
 import Tab from '../components/ui/Tab.jsx'
@@ -88,39 +89,7 @@ export default function Catalogue() {
                 </ul>
                 {rel.length > 0 && (
                   <ul className="_row release-mini-list">
-                    {rel.map((r) => (
-                      <li key={r.id} className="release-mini">
-                        <a
-                          className="hover-image release-mini-cover"
-                          href={r.links?.bandcamp || r.links?.listen || r.links?.clip}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${r.artist} — ${r.title} : écouter`}
-                        >
-                          <span className="image-container is-product cover--red is-dithered">
-                            <span className="image-label">{r.artist}</span>
-                          </span>
-                        </a>
-                        <div className="release-mini-body">
-                          <p className="release-title"><strong>{r.title}</strong> / {r.artist}</p>
-                          <p className="textsize-small">
-                            {r.type} — {formatDate(r.date) || 'à venir'}
-                          </p>
-                          {r.note && <p className="textsize-small">{r.note}</p>}
-                          <ul className="release-links">
-                            {(r.links?.preview || r.links?.listen) && (
-                              <li><Button href={r.links.preview || r.links.listen} target="_blank" rel="noopener noreferrer">Écouter</Button></li>
-                            )}
-                            {r.links?.clip && (
-                              <li><Button href={r.links.clip} target="_blank" rel="noopener noreferrer">Clip</Button></li>
-                            )}
-                            {r.links?.bandcamp && (
-                              <li><Button href={r.links.bandcamp} target="_blank" rel="noopener noreferrer">Bandcamp</Button></li>
-                            )}
-                          </ul>
-                        </div>
-                      </li>
-                    ))}
+                    {rel.map((r) => <ReleaseMini key={r.id} release={r} />)}
                   </ul>
                 )}
                 {a.presse && a.presse.length > 0 && (
@@ -138,11 +107,13 @@ export default function Catalogue() {
           })}
         </div>
       ) : (
-        <div className="flex-container _row" id="catalogue-panel" role="tabpanel" aria-label="Vue chronologique">
+        <ul className="flex-container _row release-mini-grid" id="catalogue-panel" role="tabpanel" aria-label="Vue chronologique">
           {sorted.map((s) => (
-            <ReleaseCard key={s.id} release={s} />
+            <div key={s.id} className="col-50 col-100-sp">
+              <ReleaseMini release={s} />
+            </div>
           ))}
-        </div>
+        </ul>
       )}
     </>
   )
