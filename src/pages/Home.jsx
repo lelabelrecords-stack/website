@@ -68,7 +68,6 @@ export default function Home() {
           <Hero
             withLogo
             title={<><Logo className="hero-logo" /><span>Le Label<br />Records</span></>}
-            sub={config.baseline}
             actions={(
               <>
                 <Button to="/catalogue">Écouter le catalogue</Button>

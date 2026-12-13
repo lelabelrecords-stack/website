@@ -28,7 +28,7 @@ export default function Header() {
       ticking = true
       requestAnimationFrame(() => {
         const header = document.getElementById('header')
-        const limit = header ? header.getBoundingClientRect().bottom + window.scrollY : 200
+        const limit = header ? header.offsetHeight : 200
         setScrolled(window.scrollY > limit)
         ticking = false
       })
