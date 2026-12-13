@@ -1,0 +1,36 @@
+name: Mirror to GitLab
+
+# Miroir GitHub -> GitLab sur push main uniquement : le push sur GitLab main
+# declenche le build NATIF Cloudflare Pages (projet "website"), qui ne consomme
+# AUCUNE compute minute GitLab (seuls les jobs CI en consomment, et il n'y en a
+# plus : .gitlab-ci.yml est absent du depot). La CI de validation tourne sur
+# GitHub Actions (ci.yml), gratuite et illimitee (depot public).
+
+on:
+  push:
+    branches:
+      - main
+
+env:
+  GITLAB_HOST: "gitlab.com"
+  GITLAB_REPO: "le-label-records-group/website"
+  TARGET_BRANCH: "main"
+  FETCH_DEPTH: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout GitHub repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ env.FETCH_DEPTH }}
+      - name: Push to GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+        run: |
+          git remote add gitlab "https://oauth2:${GITLAB_TOKEN}@${GITLAB_HOST}/${GITLAB_REPO}.git"
+          git push --force gitlab HEAD:${TARGET_BRANCH}
