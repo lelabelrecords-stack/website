@@ -27,8 +27,8 @@ export default function Header() {
       if (ticking) return
       ticking = true
       requestAnimationFrame(() => {
-        const logo = document.querySelector('#main-side .logo-svg')
-        const limit = logo ? logo.getBoundingClientRect().bottom + window.scrollY : 200
+        const header = document.getElementById('header')
+        const limit = header ? header.getBoundingClientRect().bottom + window.scrollY : 200
         setScrolled(window.scrollY > limit)
         ticking = false
       })
