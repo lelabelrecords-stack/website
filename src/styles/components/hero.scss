@@ -206,3 +206,22 @@
     height: 56px;
   }
 }
+
+// --- Home minimale : hero en haut, icônes centrées au milieu de l'espace restant ---
+.home-min {
+  min-height: calc(100dvh - 6rem); // ~ header sticky
+  display: flex;
+  flex-direction: column;
+}
+
+.home-min .icons {
+  flex: 1;
+  display: flex;
+  align-items: center; // centré verticalement au milieu de la page
+  padding-block: 3rem; // espace entre le hero et la nav
+}
+
+.home-min .icons-list {
+  justify-content: center;
+  width: 100%;
+}
