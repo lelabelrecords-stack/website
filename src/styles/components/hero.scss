@@ -252,6 +252,7 @@
   display: flex;
   align-items: center; // centré verticalement au milieu de la page
   padding-block: 3rem; // espace entre le hero et la nav
+  transform: translateY(-30px); // rangée remontée de 30px
 }
 
 .home-min .icons-list {
