@@ -1,18 +1,19 @@
 @use '../tokens' as *;
 
+// Footer inversé (style MAD) : fond blanc, texte noir, liens/logo en accent
 #footer {
-  background-color: var(--accent);
-  color: var(--on-accent);
+  background-color: var(--bg);
+  color: var(--fg, inherit);
+  border-top: $bw solid var(--accent);
   margin-top: 2.08333rem;
   padding: 2.08333rem 3.33333rem 1.5rem;
 }
 
 #footer a {
-  color: var(--on-accent);
+  color: var(--accent);
 }
 
 #footer a:hover {
-  color: var(--on-accent);
   text-decoration: underline;
 }
 
@@ -41,7 +42,6 @@
 
 // --- Footer façon « card » MAD (couleurs du thème) ---
 .footer-card {
-  border-top: $bw solid var(--accent);
   padding-top: 2rem;
 }
 
