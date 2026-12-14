@@ -11,49 +11,50 @@ export default function Footer() {
   const cardRef = useRef(null)
   const drag = useRef(null) // { startX, startY, baseTx, baseTy, rect }
 
+  // Listeners sur window pendant le drag : sinon pointermove n'atteint plus la carte
+  // quand le pointer en sort. Seuil de 5px pour ne pas voler les clics sur les liens.
   const onPointerDown = (e) => {
     const card = cardRef.current
     if (!card || e.button !== 0) return
     const r = card.getBoundingClientRect()
     const m = card.style.transform.match(/translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/)
-    drag.current = {
+    const d = {
       startX: e.clientX,
       startY: e.clientY,
       baseTx: m ? parseFloat(m[1]) : 0,
       baseTy: m ? parseFloat(m[2]) : 0,
-      active: false, // devient true après 5px de déplacement (sinon c'est un clic sur un lien)
+      active: false,
       rect: { left: r.left, top: r.top, width: r.width, height: r.height }
     }
-  }
+    drag.current = d
 
-  const onPointerMove = (e) => {
-    const card = cardRef.current
-    const d = drag.current
-    if (!card || !d) return
-    if (!d.active) {
-      if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) < 5) return
-      d.active = true
-      card.setPointerCapture(e.pointerId)
-      card.classList.add('is-dragging')
+    const move = (ev) => {
+      if (!d.active) {
+        if (Math.hypot(ev.clientX - d.startX, ev.clientY - d.startY) < 5) return
+        d.active = true
+        card.classList.add('is-dragging')
+      }
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const tx = d.baseTx + (ev.clientX - d.startX)
+      const ty = d.baseTy + (ev.clientY - d.startY)
+      // clamp : la carte reste entièrement dans le viewport
+      const maxX = window.innerWidth - 8 - d.rect.width
+      const maxY = window.innerHeight - 8 - d.rect.height
+      const cx = Math.min(Math.max(d.rect.left + tx, 8), maxX) - d.rect.left
+      const cy = Math.min(Math.max(d.rect.top + ty, 8), maxY) - d.rect.top
+      const tilt = reduced ? 0 : Math.max(-6, Math.min(6, (ev.clientX - d.startX) * 0.06))
+      card.style.transform = `translate(${cx}px, ${cy}px) rotate(${tilt}deg)`
     }
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const tx = d.baseTx + (e.clientX - d.startX)
-    const ty = d.baseTy + (e.clientY - d.startY)
-    // clamp : la carte reste entièrement dans le viewport
-    const maxX = window.innerWidth - 8 - d.rect.width
-    const maxY = window.innerHeight - 8 - d.rect.height
-    const cx = Math.min(Math.max(d.rect.left + tx, 8), maxX) - d.rect.left
-    const cy = Math.min(Math.max(d.rect.top + ty, 8), maxY) - d.rect.top
-    const tilt = reduced ? 0 : Math.max(-6, Math.min(6, (e.clientX - d.startX) * 0.06))
-    card.style.transform = `translate(${cx}px, ${cy}px) rotate(${tilt}deg)`
-  }
-
-  const endDrag = (e) => {
-    const card = cardRef.current
-    if (!card || !drag.current) return
-    if (drag.current.active) card.releasePointerCapture?.(e.pointerId)
-    drag.current = null
-    card.classList.remove('is-dragging')
+    const up = () => {
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+      window.removeEventListener('pointercancel', up)
+      drag.current = null
+      card.classList.remove('is-dragging')
+    }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+    window.addEventListener('pointercancel', up)
   }
 
   const reset = () => {
@@ -67,9 +68,6 @@ export default function Footer() {
         ref={cardRef}
         className="footer-card"
         onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
         onDoubleClick={reset}
         title="Carte déplaçable — double-clic pour la recentrer"
       >
