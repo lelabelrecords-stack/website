@@ -100,7 +100,8 @@ export default function HomeIcons() {
         p.vx *= 0.992
         p.vy *= 0.992
         p.life -= p.decay
-        ctx.globalAlpha = Math.max(p.life, 0)
+        if (p.life <= 0) continue // jamais de rayon négatif dans arc()
+        ctx.globalAlpha = p.life
         ctx.fillStyle = p.color
         ctx.beginPath()
         ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2)
