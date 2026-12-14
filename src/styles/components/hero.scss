@@ -194,17 +194,19 @@
 }
 
 
+// padding toujours à la taille max (fond transparent au repos) + scale au hover :
+// comme c'est un transform, aucun décalage de layout des icônes voisines
 .icons-label {
-  padding: 0.15rem 0.45rem;
+  padding: 0.45rem 1rem;
   transition:
-    padding 0.3s ease,
+    transform 0.3s ease,
     background-color 0.3s ease,
     color 0.3s ease;
 }
 
 .icons-link:hover .icons-label,
 .icons-link:focus-visible .icons-label {
-  padding: 0.45rem 1rem;
+  transform: scale(1.18);
   background-color: var(--accent);
   color: var(--on-accent);
 }
@@ -215,7 +217,9 @@
     transition: none;
   }
   .icons-link:hover .icons-icon,
-  .icons-link:focus-visible .icons-icon {
+  .icons-link:focus-visible .icons-icon,
+  .icons-link:hover .icons-label,
+  .icons-link:focus-visible .icons-label {
     transform: none;
   }
 }
