@@ -40,22 +40,25 @@
   }
 }
 
-// --- Footer façon « card » MAD (couleurs du thème) ---
-// Layout 2 colonnes sur desktop : marque à gauche, infos à droite (moins haut, moins de vide)
+// --- Footer = card façon mad.ac (mobile card), couleurs du thème ---
+// Colonne unique : bloc média (logo) en haut, identité, grille 2 col, barre du bas en spread
 .footer-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 3rem;
-  align-items: start;
+  max-width: 40rem;
+  margin-inline: auto; // la card centrée, comme mad.ac
 }
 
-.footer-brand {
-  max-width: 26rem;
+.footer-media {
+  display: flex;
+  justify-content: center;
+  padding-block-end: 1.5rem;
 }
 
 .footer-logo {
-  width: 4rem;
-  margin-bottom: 0.5rem;
+  width: 7rem;
+}
+
+.footer-id {
+  padding-block-end: 1.5rem;
 }
 
 .footer-name {
@@ -80,19 +83,17 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
-  align-content: start;
+  padding-block-end: 1.5rem;
   font-size: $fs-small;
   line-height: $lh-small;
 }
 
 .footer-bottom {
-  grid-column: 1 / -1; // barre du bas sur toute la largeur, sous les 2 colonnes
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: space-between; // spread : liens à gauche, © à droite (comme mad.ac)
   gap: 1rem;
   border-top: $bw solid var(--accent);
-  margin-top: 1.5rem;
   padding-block: 0.75rem;
   font-size: $fs-small;
 }
@@ -106,9 +107,8 @@
 }
 
 @media (max-width: $sp) {
-  .footer-card {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+  .footer-logo {
+    width: 5rem;
   }
   .footer-grid {
     grid-template-columns: 1fr;

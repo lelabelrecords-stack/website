@@ -1,16 +1,21 @@
 import { Link } from 'react-router-dom'
 import { config } from '../data.js'
+import Logo from './ui/Logo.jsx'
 
-// Footer façon « card » MAD : visuel logo en haut, nom + baseline, grille 2 colonnes
-// (contact / adresse + réseaux), barre du bas (liens + ©)
+// Footer = card façon mad.ac (mobile card) :
+// bloc visuel logo en haut, nom + baseline + description, grille 2 colonnes
+// (contact | adresse + réseaux), barre du bas en spread (liens à gauche, © à droite)
 export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
     <footer id="footer">
       <div className="footer-card">
-        <div className="footer-brand">
-          <span className="logo-svg footer-logo" role="img" aria-label="Le Label Records"></span>
+        <div className="footer-media">
+          <Logo className="footer-logo" label="Le Label Records" />
+        </div>
+
+        <div className="footer-id">
           <p className="footer-name">{config.label_name}</p>
           <p className="footer-baseline">{config.baseline}</p>
           <p className="footer-desc textsize-small">{config.description}</p>

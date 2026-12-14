@@ -11,7 +11,7 @@ export default {
     docs: {
       description: {
         component:
-          'Footer « card » façon MAD, inversé (fond `var(--bg)`, liens et filet en `var(--accent)`) : layout 2 colonnes (marque à gauche, contact/adresse à droite), barre du bas sur toute la largeur (mentions légales, design system, © + note éco). Compact : ~186 px de haut sur desktop.'
+          'Footer = **card mobile façon mad.ac**, inversé (fond `var(--bg)`, liens/logo en `var(--accent)`) : bloc média logo centré en haut, nom + baseline + description, grille 2 colonnes (contact | adresse + réseaux), barre du bas en spread (liens à gauche, © + note éco à droite). Card centrée, max-width 40rem.'
       }
     }
   }
