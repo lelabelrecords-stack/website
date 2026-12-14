@@ -9,6 +9,12 @@
   padding: 0 1.25rem 2.5rem; // la carte flotte, pas collée aux bords
 }
 
+// Sur la home la carte est fixed : le conteneur footer ne réserve plus de place
+.footer--home {
+  margin-top: 0;
+  padding: 0;
+}
+
 #footer a {
   color: var(--accent);
 }
@@ -58,6 +64,22 @@
 .footer-card.is-dragging {
   cursor: grabbing;
   box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.18);
+}
+
+// Sur la home : la carte est visible DÈS LE CHARGEMENT, fixed à gauche,
+// légèrement plus bas que la rangée d'icônes (nav centrée ~ milieu de page)
+.footer-card--home {
+  position: fixed;
+  left: 2.5rem;
+  top: 62%;
+  margin: 0;
+  z-index: $z-header; // sous le header sticky, au-dessus du contenu
+}
+
+@media (max-width: $sp) {
+  .footer-card--home {
+    left: 1rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

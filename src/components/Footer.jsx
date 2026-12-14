@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { config } from '../data.js'
 import Logo from './ui/Logo.jsx'
 
@@ -8,6 +8,8 @@ import Logo from './ui/Logo.jsx'
 // double-clic pour revenir au centre. La carte reste où on la lâche (clampée au viewport).
 export default function Footer() {
   const year = new Date().getFullYear()
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
   const cardRef = useRef(null)
   const drag = useRef(null) // { startX, startY, baseTx, baseTy, rect }
 
@@ -66,10 +68,10 @@ export default function Footer() {
   }
 
   return (
-    <footer id="footer">
+    <footer id="footer" className={isHome ? 'footer--home' : ''}>
       <div
         ref={cardRef}
-        className="footer-card"
+        className={`footer-card${isHome ? ' footer-card--home' : ''}`}
         onPointerDown={onPointerDown}
         onDoubleClick={reset}
         title="Carte déplaçable — double-clic pour la recentrer"
