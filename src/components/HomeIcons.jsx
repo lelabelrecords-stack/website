@@ -106,18 +106,24 @@ export default function HomeIcons() {
       if (!particles.length) ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
     }
 
-    const onOver = (e) => {
+    // Le burst se répète tant que la souris reste sur l'icône (comme le radial de mad.ac)
+    window.__iconBurst = (el) => {
       if (reduced) return
-      const icon = e.target.closest('.icons-icon')
-      if (!icon || !navRef.current.contains(icon)) return
+      const icon = el.closest('.icons-icon')
+      if (!icon) return
       const r = icon.getBoundingClientRect()
       burst(r.left + r.width / 2, r.top + r.height / 2)
     }
-    navRef.current.addEventListener('mouseover', onOver)
+    window.__iconBurstStop = () => {
+      if (window.__iconBurstTimer) {
+        clearInterval(window.__iconBurstTimer)
+        window.__iconBurstTimer = null
+      }
+    }
 
     return () => {
       window.removeEventListener('resize', resize)
-      navRef.current?.removeEventListener('mouseover', onOver)
+      window.__iconBurstStop()
       if (raf) cancelAnimationFrame(raf)
     }
   }, [])
@@ -129,7 +135,15 @@ export default function HomeIcons() {
         <ul className="icons-list" role="list">
           {ITEMS.map((item) => (
             <li className="icons-item" key={item.to}>
-              <Link className="icons-link" to={item.to}>
+              <Link
+                className="icons-link"
+                to={item.to}
+                onMouseEnter={(e) => {
+                  window.__iconBurst(e.currentTarget)
+                  window.__iconBurstTimer = setInterval(() => window.__iconBurst(e.currentTarget), 420)
+                }}
+                onMouseLeave={() => window.__iconBurstStop()}
+              >
                 <span className="icons-icon">{ICONS[item.icon]}</span>
                 <span className="icons-label">{item.label}</span>
               </Link>
