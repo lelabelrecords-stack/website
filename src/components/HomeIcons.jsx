@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 
 // Icônes 80x80 en SVG inline, contour 1px currentColor (s'adapte au thème rouge/mono)
@@ -42,20 +43,100 @@ const ITEMS = [
   { to: '/le-label', icon: 'label', label: 'Le Label' }
 ]
 
-// Rangée d'icônes façon MAD (home) : icône 80px + label, hover = scale/rotate GPU
+// Rangée d'icônes façon MAD + burst radial de particules au hover (canvas vanilla, éphémère)
 export default function HomeIcons() {
+  const navRef = useRef(null)
+  const canvasRef = useRef(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const ctx = canvas.getContext('2d')
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let particles = []
+    let raf = null
+
+    const resize = () => {
+      canvas.width = window.innerWidth * devicePixelRatio
+      canvas.height = window.innerHeight * devicePixelRatio
+      ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0)
+    }
+    resize()
+    window.addEventListener('resize', resize)
+
+    const accent = () =>
+      getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#db0000'
+
+    const burst = (cx, cy) => {
+      const color = accent()
+      for (let i = 0; i < 70; i++) {
+        const angle = Math.random() * Math.PI * 2 // angles irréguliers
+        const speed = 0.6 + Math.random() * 5.2
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.6, // légère poussée vers le haut
+          life: 1,
+          decay: 0.012 + Math.random() * 0.02,
+          size: 1 + Math.random() * 2.4,
+          color
+        })
+      }
+      if (!raf) tick()
+    }
+
+    const tick = () => {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
+      particles = particles.filter((p) => p.life > 0)
+      for (const p of particles) {
+        p.x += p.vx
+        p.y += p.vy
+        p.vy += 0.05 // gravité douce
+        p.vx *= 0.985
+        p.vy *= 0.985
+        p.life -= p.decay
+        ctx.globalAlpha = Math.max(p.life, 0)
+        ctx.fillStyle = p.color
+        ctx.beginPath()
+        ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2)
+        ctx.fill()
+      }
+      ctx.globalAlpha = 1
+      raf = particles.length ? requestAnimationFrame(tick) : null
+      if (!particles.length) ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
+    }
+
+    const onOver = (e) => {
+      if (reduced) return
+      const icon = e.target.closest('.icons-icon')
+      if (!icon || !navRef.current.contains(icon)) return
+      const r = icon.getBoundingClientRect()
+      burst(r.left + r.width / 2, r.top + r.height / 2)
+    }
+    navRef.current.addEventListener('mouseover', onOver)
+
+    return () => {
+      window.removeEventListener('resize', resize)
+      navRef.current?.removeEventListener('mouseover', onOver)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
+
   return (
-    <nav className="icons" aria-label="Accès rapide">
-      <ul className="icons-list" role="list">
-        {ITEMS.map((item) => (
-          <li className="icons-item" key={item.to}>
-            <Link className="icons-link" to={item.to}>
-              <span className="icons-icon">{ICONS[item.icon]}</span>
-              <span className="icons-label">{item.label}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <>
+      <canvas ref={canvasRef} className="icons-burst" aria-hidden="true" />
+      <nav className="icons" aria-label="Accès rapide" ref={navRef}>
+        <ul className="icons-list" role="list">
+          {ITEMS.map((item) => (
+            <li className="icons-item" key={item.to}>
+              <Link className="icons-link" to={item.to}>
+                <span className="icons-icon">{ICONS[item.icon]}</span>
+                <span className="icons-label">{item.label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </>
   )
 }
