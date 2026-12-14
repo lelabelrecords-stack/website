@@ -67,7 +67,8 @@ export default function HomeIcons() {
 
     const burst = (el) => {
       if (reduced) return
-      const icon = el.closest('.icons-icon')
+      // .icons-icon est un ENFANT du lien : querySelector (closest remonte aux ancêtres et renverrait null)
+      const icon = el.querySelector('.icons-icon') || el.closest('.icons-icon')
       if (!icon) return
       const r = icon.getBoundingClientRect()
       const cx = r.left + r.width / 2
