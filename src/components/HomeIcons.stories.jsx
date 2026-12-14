@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
-import { MemoryRouter } from 'react-router-dom'
 import HomeIcons from './HomeIcons.jsx'
+
+// Note : PAS de MemoryRouter ici, .storybook/preview.js en fournit déjà un global
+// (un Router dans un Router = erreur react-router)
 
 export default {
   title: 'Le Label Records/Composants/HomeIcons',
@@ -8,11 +10,9 @@ export default {
   tags: ['autodocs'],
   decorators: [
     (Story) => (
-      <MemoryRouter>
-        <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Story />
-        </div>
-      </MemoryRouter>
+      <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Story />
+      </div>
     )
   ],
   parameters: {

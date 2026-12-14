@@ -1,17 +1,12 @@
-import { MemoryRouter } from 'react-router-dom'
 import Footer from './Footer.jsx'
+
+// Note : PAS de MemoryRouter ici, .storybook/preview.js en fournit déjà un global
+// (un Router dans un Router = erreur react-router)
 
 export default {
   title: 'Le Label Records/Composants/Footer',
   component: Footer,
   tags: ['autodocs'],
-  decorators: [
-    (Story) => (
-      <MemoryRouter>
-        <Story />
-      </MemoryRouter>
-    )
-  ],
   parameters: {
     docs: {
       description: {
