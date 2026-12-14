@@ -70,14 +70,14 @@ export default function HomeIcons() {
       const color = accent()
       for (let i = 0; i < 70; i++) {
         const angle = Math.random() * Math.PI * 2 // angles irréguliers
-        const speed = 0.6 + Math.random() * 5.2
+        const speed = 0.4 + Math.random() * 3.4 // plus lent
         particles.push({
           x: cx,
           y: cy,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.6, // légère poussée vers le haut
+          vy: Math.sin(angle) * speed - 0.4, // légère poussée vers le haut
           life: 1,
-          decay: 0.012 + Math.random() * 0.02,
+          decay: 0.004 + Math.random() * 0.008, // vie ~2x plus longue
           size: 1 + Math.random() * 2.4,
           color
         })
@@ -91,9 +91,9 @@ export default function HomeIcons() {
       for (const p of particles) {
         p.x += p.vx
         p.y += p.vy
-        p.vy += 0.05 // gravité douce
-        p.vx *= 0.985
-        p.vy *= 0.985
+        p.vy += 0.03 // gravité plus douce
+        p.vx *= 0.992
+        p.vy *= 0.992
         p.life -= p.decay
         ctx.globalAlpha = Math.max(p.life, 0)
         ctx.fillStyle = p.color
