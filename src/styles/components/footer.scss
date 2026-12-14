@@ -86,6 +86,7 @@
 }
 
 .footer-bottom {
+  grid-column: 1 / -1; // barre du bas sur toute la largeur, sous les 2 colonnes
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
