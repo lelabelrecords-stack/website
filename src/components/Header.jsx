@@ -81,12 +81,11 @@ export default function Header() {
 
   return (
     <header id="header" className={[scrolled ? 'is-scrolled' : '', !isHome ? 'has-fixed-brand' : ''].join(' ').trim() || undefined}>
-      {(scrolled || !isHome) && (
-        <Link to="/" className="header-brand" aria-label="Le Label Records — retour à l'accueil">
-          <span className="logo-svg header-logo" aria-hidden="true"></span>
-          <span className="header-brand-name">Le Label Records</span>
-        </Link>
-      )}
+      {/* Marque + titre toujours visibles, sur la même ligne que le fil d'ariane */}
+      <Link to="/" className="header-brand" aria-label="Le Label Records — retour à l'accueil">
+        <span className="logo-svg header-logo" aria-hidden="true"></span>
+        <span className="header-brand-name">Le Label Records</span>
+      </Link>
       {/* Fil d'ariane façon mad.ac : boutons icône 20px + label, page active en plein,
           visible sur desktop (caché sous $sp, où le menu plein écran suffit) */}
       <nav className="breadcrumb-nav" aria-label="Fil d'ariane">
