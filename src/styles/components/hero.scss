@@ -161,6 +161,12 @@
   letter-spacing: 0.08em;
 }
 
+// pas de soulignement au hover (la règle globale a:hover sinon gagne en spécificité)
+.icons-link:hover,
+.icons-link:focus-visible {
+  text-decoration: none;
+}
+
 .icons-icon {
   display: block;
   position: relative;
