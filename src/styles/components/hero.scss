@@ -129,3 +129,79 @@
 .hero-title--page {
   font-size: $fs-h2;
 }
+
+// --- Rangée d'icônes façon MAD sur la home (couleurs du thème via currentColor) ---
+.icons {
+  padding-block: 2rem;
+}
+
+.icons-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4.5rem;
+}
+
+.icons-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-decoration: none;
+  color: inherit;
+  font-family: $font-black;
+  font-weight: 900;
+  font-size: $fs-small;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.icons-icon {
+  display: block;
+  width: 80px;
+  height: 80px;
+  color: var(--accent); // suit le thème (rouge / mono)
+  transition: transform 0.25s ease; // transform = GPU, pas de recalcul de layout
+}
+
+.icons-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+// Animation au hover : l'icône grossit et tourne légèrement
+.icons-link:hover .icons-icon,
+.icons-link:focus-visible .icons-icon {
+  transform: scale(1.18) rotate(-8deg);
+}
+
+.icons-link:hover .icons-label,
+.icons-link:focus-visible .icons-label {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icons-icon {
+    transition: none;
+  }
+  .icons-link:hover .icons-icon,
+  .icons-link:focus-visible .icons-icon {
+    transform: none;
+  }
+}
+
+@media (max-width: $sp) {
+  .icons-list {
+    gap: 2rem;
+  }
+  .icons-icon {
+    width: 56px;
+    height: 56px;
+  }
+}

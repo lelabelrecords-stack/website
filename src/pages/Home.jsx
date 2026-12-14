@@ -4,6 +4,7 @@ import ReleaseCard from '../components/ReleaseCard.jsx'
 import AudioPlayer from '../components/AudioPlayer.jsx'
 import Hero from '../components/ui/Hero.jsx'
 import Marquee from '../components/ui/Marquee.jsx'
+import HomeIcons from '../components/HomeIcons.jsx'
 import Logo from '../components/ui/Logo.jsx'
 import Tab from '../components/ui/Tab.jsx'
 import Label from '../components/ui/Label.jsx'
@@ -81,6 +82,9 @@ export default function Home() {
 
       {/* Bandeau défilant 100 % CSS, sous le hero (désactivé si prefers-reduced-motion) */}
       <Marquee text={marqueeText} />
+
+      {/* Accès rapide façon MAD : 4 icônes = notre arborescence */}
+      <HomeIcons />
 
       {/* 2. Sorties récentes */}
       <section aria-labelledby="home-sorties" className="_row">
