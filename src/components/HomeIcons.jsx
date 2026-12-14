@@ -43,17 +43,19 @@ const ITEMS = [
   { to: '/le-label', icon: 'label', label: 'Le Label' }
 ]
 
-// Rangée d'icônes façon MAD + burst radial de particules au hover (canvas vanilla, éphémère)
+// Rangée d'icônes façon MAD + burst radial de particules au hover (canvas vanilla éphémère)
 export default function HomeIcons() {
-  const navRef = useRef(null)
   const canvasRef = useRef(null)
+  const fxRef = useRef(null) // { burst(el), stop() } posés par l'effect
 
   useEffect(() => {
     const canvas = canvasRef.current
+    if (!canvas) return
     const ctx = canvas.getContext('2d')
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let particles = []
     let raf = null
+    let timer = null
 
     const resize = () => {
       canvas.width = window.innerWidth * devicePixelRatio
@@ -63,21 +65,23 @@ export default function HomeIcons() {
     resize()
     window.addEventListener('resize', resize)
 
-    const accent = () =>
-      getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#db0000'
-
-    const burst = (cx, cy) => {
-      const color = accent()
+    const burst = (el) => {
+      if (reduced) return
+      const icon = el.closest('.icons-icon')
+      if (!icon) return
+      const r = icon.getBoundingClientRect()
+      const cx = r.left + r.width / 2
+      const cy = r.top + r.height / 2
+      const color = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#db0000'
       for (let i = 0; i < 70; i++) {
-        const angle = Math.random() * Math.PI * 2 // angles irréguliers
-        const speed = 0.4 + Math.random() * 3.4 // plus lent
+        const angle = Math.random() * Math.PI * 2
+        const speed = 0.4 + Math.random() * 3.4
         particles.push({
-          x: cx,
-          y: cy,
+          x: cx, y: cy,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.4, // légère poussée vers le haut
+          vy: Math.sin(angle) * speed - 0.4,
           life: 1,
-          decay: 0.004 + Math.random() * 0.008, // vie ~2x plus longue
+          decay: 0.004 + Math.random() * 0.008,
           size: 1 + Math.random() * 2.4,
           color
         })
@@ -91,7 +95,7 @@ export default function HomeIcons() {
       for (const p of particles) {
         p.x += p.vx
         p.y += p.vy
-        p.vy += 0.03 // gravité plus douce
+        p.vy += 0.03
         p.vx *= 0.992
         p.vy *= 0.992
         p.life -= p.decay
@@ -106,43 +110,54 @@ export default function HomeIcons() {
       if (!particles.length) ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
     }
 
-    // Le burst se répète tant que la souris reste sur l'icône (comme le radial de mad.ac)
-    window.__iconBurst = (el) => {
-      if (reduced) return
-      const icon = el.closest('.icons-icon')
-      if (!icon) return
-      const r = icon.getBoundingClientRect()
-      burst(r.left + r.width / 2, r.top + r.height / 2)
-    }
-    window.__iconBurstStop = () => {
-      if (window.__iconBurstTimer) {
-        clearInterval(window.__iconBurstTimer)
-        window.__iconBurstTimer = null
+    const stop = () => {
+      if (timer) {
+        clearInterval(timer)
+        timer = null
       }
     }
 
+    fxRef.current = { burst, stop }
+
     return () => {
       window.removeEventListener('resize', resize)
-      window.__iconBurstStop()
+      stop()
       if (raf) cancelAnimationFrame(raf)
+      fxRef.current = null
     }
   }, [])
+
+  const onEnter = (e) => {
+    const el = e.currentTarget // capturé maintenant (valide dans l'intervalle)
+    fxRef.current?.burst(el)
+    fxRef.current?.stop()
+    timerHack(el)
+  }
+  // intervalle de répétition posé ici pour garder `el` valide
+  const timerHack = (el) => {
+    if (fxRef.current?._timer) clearInterval(fxRef.current._timer)
+    fxRef.current._timer = setInterval(() => fxRef.current?.burst(el), 420)
+  }
+
+  const onLeave = () => {
+    if (fxRef.current?._timer) {
+      clearInterval(fxRef.current._timer)
+      fxRef.current._timer = null
+    }
+  }
 
   return (
     <>
       <canvas ref={canvasRef} className="icons-burst" aria-hidden="true" />
-      <nav className="icons" aria-label="Accès rapide" ref={navRef}>
+      <nav className="icons" aria-label="Accès rapide">
         <ul className="icons-list" role="list">
           {ITEMS.map((item) => (
             <li className="icons-item" key={item.to}>
               <Link
                 className="icons-link"
                 to={item.to}
-                onMouseEnter={(e) => {
-                  window.__iconBurst(e.currentTarget)
-                  window.__iconBurstTimer = setInterval(() => window.__iconBurst(e.currentTarget), 420)
-                }}
-                onMouseLeave={() => window.__iconBurstStop()}
+                onMouseEnter={onEnter}
+                onMouseLeave={onLeave}
               >
                 <span className="icons-icon">{ICONS[item.icon]}</span>
                 <span className="icons-label">{item.label}</span>
