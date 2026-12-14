@@ -60,7 +60,7 @@ const TOC = [
 ]
 
 export default function DesignSystem() {
-  usePageMeta('Design system — Le Label Records', 'Design system interne du site Le Label Records.')
+  usePageMeta('Design system — Le Label Records', 'Design system interne du site Le Label Records.', '/design-system')
   const [tab, setTab] = useState('actus')
 
   useEffect(() => {

@@ -38,7 +38,7 @@ export const Bienvenue = () => (
     <ul>
       <li className="list-item"><strong>Welcome</strong> — Bienvenue · Principes · Démarrer</li>
       <li className="list-item"><strong>Fondations</strong> — Couleur · Typographie · Grille · Espacement · Motion</li>
-      <li className="list-item"><strong>Composants</strong> — Button · Label · Tab · Cover · Logo · Hero · Lead · ListItem · Marquee (Docs + Contrôles + a11y)</li>
+      <li className="list-item"><strong>Composants</strong> — Button · Label · Tab · Cover · Logo · Hero · Lead · ListItem · Marquee · <strong>HomeIcons</strong> · <strong>Footer</strong> (Docs + Contrôles + a11y)</li>
       <li className="list-item"><strong>Patterns</strong> — Page Type · Fil Actus · Carte Produit</li>
     </ul>
     </div>
@@ -50,6 +50,7 @@ export const Principes = () => (
     <h2 className="hero-title" style={{ fontSize: 'clamp(2rem,6vw,4rem)' }}>Principes</h2>
     <ul className="_row">
       <ListItem><strong>Clarté</strong> — un seul h1 par page, texte en couleur d'accent, chaque élément a un rôle évident.</ListItem>
+      <ListItem><strong>Home façon studio</strong> (inspiration mad.ac) — wordmark massif + nav de 4 icônes ; au hover l'icône explose en particules (canvas, pixels du SVG échantillonnés), sans aucun décalage de layout.</ListItem>
       <ListItem><strong>Cohérence</strong> — tout passe par les tokens et les primitives ui/ ; aucune valeur en dur.</ListItem>
       <ListItem><strong>Hiérarchie</strong> — hero 900 géant, lead 900 fluide, corps 400, métadonnées small.</ListItem>
       <ListItem><strong>Accessibilité</strong> — WCAG AA : contraste mesuré, focus visible, clavier complet, ARIA, reduced-motion.</ListItem>

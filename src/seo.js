@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-export function usePageMeta(title, description) {
+export function usePageMeta(title, description, path = '/') {
   useEffect(() => {
     document.title = title
     const set = (sel, attr, value) => {
@@ -12,7 +12,11 @@ export function usePageMeta(title, description) {
     set('meta[property="og:description"]', 'content', description)
     set('meta[name="twitter:title"]', 'content', title)
     set('meta[name="twitter:description"]', 'content', description)
-  }, [title, description])
+    // canonical + og:url par route (SPA : sinon toutes les pages pointent sur /)
+    const url = 'https://le-label.org' + path
+    set('link[rel="canonical"]', 'href', url)
+    set('meta[property="og:url"]', 'content', url)
+  }, [title, description, path])
 }
 
 export function useJsonLd(obj) {

@@ -8,7 +8,7 @@ export default function MentionsLegales() {
   usePageMeta(
     'Mentions légales — Le Label Records',
     'Mentions légales du site le-label.org : éditeur, hébergement, données personnelles, propriété intellectuelle.'
-  )
+  , '/mentions-legales')
 
   return (
     <>

@@ -7,7 +7,7 @@ import Button from '../components/ui/Button.jsx'
 
 // Espace pro / presse : biographies, contacts booking, ressources téléchargeables
 export default function Presse() {
-  usePageMeta('Espace pro & presse — Le Label Records', 'Dossier de presse du Le Label Records : biographies des artistes, contacts booking et presse, ressources pour programmateurs et journalistes.')
+  usePageMeta('Espace pro & presse — Le Label Records', 'Dossier de presse du Le Label Records : biographies des artistes, contacts booking et presse, ressources pour programmateurs et journalistes.', '/presse')
   return (
     <>
       <Hero compact title="Espace pro & presse" />

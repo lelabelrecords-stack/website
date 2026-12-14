@@ -7,7 +7,7 @@ import Button from '../components/ui/Button.jsx'
 import AudioPlayer from '../components/AudioPlayer.jsx'
 
 export default function Radio() {
-  usePageMeta('Le Label² — Le Label Records', "L'émission radio du Le Label Records : un label indépendant, une heure, les morceaux qui le définissent. Sur Rayvox, Raje et Radio Alliance +.")
+  usePageMeta('Le Label² — Le Label Records', "L'émission radio du Le Label Records : un label indépendant, une heure, les morceaux qui le définissent. Sur Rayvox, Raje et Radio Alliance +.", '/radio')
   const { radio } = config
 
   return (

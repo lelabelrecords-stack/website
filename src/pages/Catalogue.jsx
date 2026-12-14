@@ -5,7 +5,7 @@ import Hero from '../components/ui/Hero.jsx'
 import Lead from '../components/ui/Lead.jsx'
 
 export default function Catalogue() {
-  usePageMeta('Catalogue — Le Label Records', 'Le catalogue du Le Label Records : artistes, singles, EP et LP de Montevideo, KØRROBOR et Teknotrokids, écoutables sur Bandcamp.')
+  usePageMeta('Catalogue — Le Label Records', 'Le catalogue du Le Label Records : artistes, singles, EP et LP de Montevideo, KØRROBOR et Teknotrokids, écoutables sur Bandcamp.', '/catalogue')
   const sorted = [...sorties].sort(byDateDesc)
 
   useJsonLd({

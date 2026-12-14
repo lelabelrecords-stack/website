@@ -6,7 +6,7 @@ import Button from '../components/ui/Button.jsx'
 
 // Pilier « Le Label » : à propos + contact + accès presse regroupés
 export default function LeLabel() {
-  usePageMeta('Le Label — Le Label Records', 'Le Label Records, label indépendant à Nîmes : ligne éditoriale, accompagnement des artistes, contact et espace presse.')
+  usePageMeta('Le Label — Le Label Records', 'Le Label Records, label indépendant à Nîmes : ligne éditoriale, accompagnement des artistes, contact et espace presse.', '/le-label')
   return (
     <>
       <Hero compact title="Le Label" />

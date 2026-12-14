@@ -19,7 +19,7 @@ const FILTERS = [
 ]
 
 export default function Agenda() {
-  usePageMeta('Agenda & Actus — Le Label Records', 'Concerts, festivals, sorties et actualités du Le Label Records à Nîmes et en Occitanie, par date.')
+  usePageMeta('Agenda & Actus — Le Label Records', 'Concerts, festivals, sorties et actualités du Le Label Records à Nîmes et en Occitanie, par date.', '/agenda')
   const [filter, setFilter] = useState('tous')
 
   const upcoming = upcomingEvents(evenements)
@@ -89,7 +89,9 @@ export default function Agenda() {
           </Tab>
         ))}
       </div>
-      <ul className="flex-container _row feed-list" id="agenda-feed" role="tabpanel" aria-label="Agenda et actualités filtrés">
+      {/* h2 masqué pour l'ordre des titres (H1 → H2 → H3 des items) ; pas de role="tabpanel" sur le <ul> (role interdit, casse la sémantique de liste) */}
+      <h2 className="visually-hidden">À venir</h2>
+      <ul className="flex-container _row feed-list" id="agenda-feed">
         {filtered.map(renderItem)}
       </ul>
 

@@ -4,7 +4,7 @@ import Lead from '../components/ui/Lead.jsx'
 import Button from '../components/ui/Button.jsx'
 
 export default function NotFound() {
-  usePageMeta('Page introuvable — Le Label Records', "Cette page n'existe pas. Retour à l'accueil du Le Label Records.")
+  usePageMeta('Page introuvable — Le Label Records', "Cette page n'existe pas. Retour à l'accueil du Le Label Records.", '/')
   return (
     <>
       <Hero compact title="Page introuvable" />
