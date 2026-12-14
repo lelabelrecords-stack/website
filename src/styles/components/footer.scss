@@ -38,3 +38,69 @@
     padding: 1.5rem 2.08333rem 1rem;
   }
 }
+
+// --- Footer façon « card » MAD (couleurs du thème) ---
+.footer-card {
+  border-top: $bw solid var(--accent);
+  padding-top: 2rem;
+}
+
+.footer-brand {
+  max-width: 40rem;
+}
+
+.footer-logo {
+  width: 6rem;
+  margin-bottom: 1rem;
+}
+
+.footer-name {
+  font-family: $font-black;
+  font-weight: 900;
+  font-size: $fs-h3;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.footer-baseline {
+  font-size: $fs-regular;
+  margin: 0.25rem 0;
+}
+
+.footer-desc {
+  margin-top: 0.5rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding-block: 1.5rem;
+  font-size: $fs-small;
+  line-height: $lh-small;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: $bw solid var(--accent);
+  padding-block: 1rem;
+  font-size: $fs-small;
+}
+
+.footer-bottom ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: $sp) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,51 +1,54 @@
 import { Link } from 'react-router-dom'
 import { config } from '../data.js'
 
+// Footer façon « card » MAD : visuel logo en haut, nom + baseline, grille 2 colonnes
+// (contact / adresse + réseaux), barre du bas (liens + ©)
 export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
     <footer id="footer">
-      <div className="flex-container">
-        <div className="col-50 col-100-sp footer-nav">
-          <nav aria-label="Navigation pied de page">
-            <ul>
-              <li><Link to="/">Accueil</Link></li>
-              <li><Link to="/catalogue">Catalogue</Link></li>
-              <li><Link to="/agenda">Agenda &amp; Actus</Link></li>
-              <li><Link to="/radio">Le Label²</Link></li>
-              <li><Link to="/le-label">Le Label</Link></li>
-              <li><Link to="/presse">Espace pro / presse</Link></li>
-              <li><Link to="/mentions-legales">Mentions légales</Link></li>
-            </ul>
-          </nav>
+      <div className="footer-card">
+        <div className="footer-brand">
+          <span className="logo-svg footer-logo" role="img" aria-label="Le Label Records"></span>
+          <p className="footer-name">{config.label_name}</p>
+          <p className="footer-baseline">{config.baseline}</p>
+          <p className="footer-desc textsize-small">{config.description}</p>
         </div>
-        <div className="col-50 col-100-sp footer-info">
-          <p><strong>{config.label_name}</strong> — {config.baseline}</p>
-          <p className="textsize-small">
-            {config.address} · <a href={`mailto:${config.email}`}>{config.email}</a>
-          </p>
-          <p className="textsize-small">
-            {Object.entries(config.social).map(([key, url], i) => (
-              <span key={key}>
-                {i > 0 && ' · '}
-                <a href={url} target="_blank" rel="noopener noreferrer">
-                  {key.charAt(0).toUpperCase() + key.slice(1)}
-                </a>
-              </span>
-            ))}
-            {' · '}
-            <a href={config.design_system_url} target="_blank" rel="noopener noreferrer">
-              Design system
-            </a>
-          </p>
+
+        <div className="footer-grid">
+          <div>
+            <p><strong>Contact général</strong></p>
+            <p><a href={`mailto:${config.email}`}>{config.email}</a></p>
+            <p><strong>Démos</strong></p>
+            <p><a href={`mailto:${config.demo_submission_email}`}>{config.demo_submission_email}</a></p>
+            <p><strong>Espace pro / presse</strong></p>
+            <p><Link to="/presse">Dossier de presse</Link></p>
+          </div>
+          <div>
+            <p><strong>Adresse</strong></p>
+            <p>{config.address}</p>
+            <p><strong>Réseaux</strong></p>
+            <p>
+              {Object.entries(config.social).map(([key, url], i) => (
+                <span key={key}>
+                  {i > 0 && <br />}
+                  <a href={url} target="_blank" rel="noopener noreferrer">
+                    {key.charAt(0).toUpperCase() + key.slice(1)}
+                  </a>
+                </span>
+              ))}
+            </p>
+          </div>
         </div>
-      </div>
-      <div className="row footer-bottom">
-        <p>
-          © {year} {config.label_name} — Site écoconçu : aucun traceur, aucune image lourde,
-          polices auto-hébergées.
-        </p>
+
+        <div className="footer-bottom">
+          <ul role="list">
+            <li><Link to="/mentions-legales">Mentions légales</Link></li>
+            <li><a href={config.design_system_url} target="_blank" rel="noopener noreferrer">Design system</a></li>
+          </ul>
+          <p>© {year} {config.label_name} — Site écoconçu : aucun traceur, aucune image lourde, polices auto-hébergées.</p>
+        </div>
       </div>
     </footer>
   )

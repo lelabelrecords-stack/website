@@ -101,9 +101,10 @@
 .hero-title--logo {
   display: flex;
   align-items: stretch;
-  justify-content: flex-start; // logo ferré contre le texte
+  justify-content: center; // wordmark centré sur la page
   gap: 0.12em;
   width: 100%;
+  text-align: center;
 }
 
 .hero-title--logo .hero-logo {
