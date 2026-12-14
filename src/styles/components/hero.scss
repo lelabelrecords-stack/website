@@ -144,7 +144,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 4.5rem;
+  gap: 6rem;
 }
 
 .icons-link {
@@ -164,8 +164,8 @@
 .icons-icon {
   display: block;
   position: relative;
-  width: 80px;
-  height: 80px;
+  width: 104px;
+  height: 104px;
   color: var(--accent); // suit le thème (rouge / mono)
   // transform + mask-size animés = GPU, pas de recalcul de layout
   transition:
@@ -188,14 +188,24 @@
 }
 
 
+.icons-label {
+  padding: 0.15rem 0.45rem;
+  transition:
+    padding 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
 .icons-link:hover .icons-label,
 .icons-link:focus-visible .icons-label {
+  padding: 0.45rem 1rem;
   background-color: var(--accent);
   color: var(--on-accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .icons-icon {
+  .icons-icon,
+  .icons-label {
     transition: none;
   }
   .icons-link:hover .icons-icon,
@@ -206,11 +216,11 @@
 
 @media (max-width: $sp) {
   .icons-list {
-    gap: 2rem;
+    gap: 2.5rem;
   }
   .icons-icon {
-    width: 56px;
-    height: 56px;
+    width: 68px;
+    height: 68px;
   }
 }
 
