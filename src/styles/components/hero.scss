@@ -174,20 +174,6 @@
     mask-size 0.35s ease;
 }
 
-// Nuage de poussières qui s'échappe au hover (couche ::after en points accent)
-.icons-icon::after {
-  content: '';
-  position: absolute;
-  inset: -20%;
-  background-color: var(--accent); // poussières couleur du thème
-  // masque de bruit organique (points aléatoires irréguliers — façon mad.ac)
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.55'%20numOctaves='3'%20seed='7'/%3E%3CfeColorMatrix%20values='0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%2011%20-6.5'/%3E%3C/filter%3E%3Crect%20width='160'%20height='160'%20filter='url(%2523n)'/%3E%3C/svg%3E");
-  -webkit-mask-size: 160px 160px;
-  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.55'%20numOctaves='3'%20seed='7'/%3E%3CfeColorMatrix%20values='0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%2011%20-6.5'/%3E%3C/filter%3E%3Crect%20width='160'%20height='160'%20filter='url(%2523n)'/%3E%3C/svg%3E");
-  mask-size: 160px 160px;
-  opacity: 0;
-  pointer-events: none;
-}
 
 .icons-icon svg {
   display: block;
@@ -195,66 +181,12 @@
   height: 100%;
 }
 
-// Animation au hover : l'icône se déforme, se dissout en points (masque animé)
-// et un nuage de poussières s'échappe vers le haut en s'estompant
+// Animation au hover : l'icône grossit et tourne légèrement (transform GPU)
 .icons-link:hover .icons-icon,
 .icons-link:focus-visible .icons-icon {
-  animation: icon-dissolve 0.5s ease forwards;
+  transform: scale(1.18) rotate(-8deg);
 }
 
-.icons-link:hover .icons-icon::after,
-.icons-link:focus-visible .icons-icon::after {
-  animation: dust-escape 0.65s ease-out forwards;
-}
-
-// Dissolution organique : masque de bruit de grand (plein) à très petit (poussière),
-// position du masque qui dérive -> points irréguliers, effet difforme
-@keyframes icon-dissolve {
-  from {
-    transform: scale(1) rotate(0deg);
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  60% {
-    transform: scale(1.3) rotate(-6deg);
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.55'%20numOctaves='3'%20seed='7'/%3E%3CfeColorMatrix%20values='0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%2011%20-6.5'/%3E%3C/filter%3E%3Crect%20width='160'%20height='160'%20filter='url(%2523n)'/%3E%3C/svg%3E");
-    -webkit-mask-size: 40px 40px;
-    -webkit-mask-position: 0 0;
-    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.55'%20numOctaves='3'%20seed='7'/%3E%3CfeColorMatrix%20values='0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%2011%20-6.5'/%3E%3C/filter%3E%3Crect%20width='160'%20height='160'%20filter='url(%2523n)'/%3E%3C/svg%3E");
-    mask-size: 40px 40px;
-    mask-position: 0 0;
-  }
-  to {
-    transform: scale(1.45) rotate(-12deg);
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.55'%20numOctaves='3'%20seed='7'/%3E%3CfeColorMatrix%20values='0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%2011%20-6.5'/%3E%3C/filter%3E%3Crect%20width='160'%20height='160'%20filter='url(%2523n)'/%3E%3C/svg%3E");
-    -webkit-mask-size: 9px 9px;
-    -webkit-mask-position: 7px 11px;
-    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.55'%20numOctaves='3'%20seed='7'/%3E%3CfeColorMatrix%20values='0%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%2011%20-6.5'/%3E%3C/filter%3E%3Crect%20width='160'%20height='160'%20filter='url(%2523n)'/%3E%3C/svg%3E");
-    mask-size: 9px 9px;
-    mask-position: 7px 11px;
-  }
-}
-
-// Poussières qui s'échappent de façon irrégulière (dérive du masque + expansion + fondu)
-@keyframes dust-escape {
-  0% {
-    opacity: 0.95;
-    transform: scale(0.4) translate(0, 6px);
-    -webkit-mask-position: 0 0;
-    mask-position: 0 0;
-  }
-  50% {
-    opacity: 0.8;
-    -webkit-mask-position: -18px 9px;
-    mask-position: -18px 9px;
-  }
-  100% {
-    opacity: 0;
-    transform: scale(2.8) translate(-6px, -18px);
-    -webkit-mask-position: 12px -22px;
-    mask-position: 12px -22px;
-  }
-}
 
 .icons-link:hover .icons-label,
 .icons-link:focus-visible .icons-label {
@@ -267,15 +199,8 @@
     transition: none;
   }
   .icons-link:hover .icons-icon,
-  .icons-link:focus-visible .icons-icon,
-  .icons-link:hover .icons-icon::after,
-  .icons-link:focus-visible .icons-icon::after {
-    animation: none;
+  .icons-link:focus-visible .icons-icon {
     transform: none;
-    -webkit-mask-image: none;
-    mask-image: none;
-    -webkit-mask-size: auto;
-    mask-size: auto;
   }
 }
 
