@@ -171,7 +171,8 @@
   transition:
     transform 0.35s ease,
     -webkit-mask-size 0.35s ease,
-    mask-size 0.35s ease;
+    mask-size 0.35s ease,
+    opacity 0.18s ease;
 }
 
 
@@ -185,6 +186,11 @@
 .icons-link:hover .icons-icon,
 .icons-link:focus-visible .icons-icon {
   transform: scale(1.18) rotate(-8deg);
+}
+
+// Pendant l'explosion en particules (classe posée par HomeIcons), l'icône elle-même disparaît
+.icons-link.is-bursting .icons-icon {
+  opacity: 0;
 }
 
 

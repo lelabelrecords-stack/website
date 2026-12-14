@@ -77,26 +77,74 @@ export default function HomeIcons() {
     resize()
     window.addEventListener('resize', resize)
 
-    const burst = (el) => {
+    // Échantillonne les pixels opaques du SVG de l'icône (rendu offscreen)
+    // et renvoie leurs positions en coordonnées viewport + la couleur résolue
+    const sampleIcon = (icon) => {
+      const svg = icon.querySelector('svg')
+      if (!svg) return Promise.resolve(null)
+      const rect = icon.getBoundingClientRect()
+      const size = Math.max(rect.width, rect.height) || 80
+      const scale = 2 // sur-échantillonnage pour des particules plus denses
+      const color = getComputedStyle(icon).color || '#db0000'
+      const clone = svg.cloneNode(true)
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+      clone.setAttribute('width', String(size * scale))
+      clone.setAttribute('height', String(size * scale))
+      clone.setAttribute('style', `color:${color}`) // currentColor résolue pour le rendu image
+      const url = URL.createObjectURL(new Blob([clone.outerHTML], { type: 'image/svg+xml;charset=utf-8' }))
+      return new Promise((resolve) => {
+        const img = new Image()
+        img.onload = () => {
+          URL.revokeObjectURL(url)
+          const off = document.createElement('canvas')
+          off.width = size * scale
+          off.height = size * scale
+          const octx = off.getContext('2d')
+          octx.drawImage(img, 0, 0)
+          const data = octx.getImageData(0, 0, off.width, off.height).data
+          const pts = []
+          const step = 3
+          for (let y = 0; y < off.height; y += step) {
+            for (let x = 0; x < off.width; x += step) {
+              if (data[(y * off.width + x) * 4 + 3] > 40) {
+                pts.push({ x: rect.left + x / scale, y: rect.top + y / scale })
+              }
+            }
+          }
+          resolve({ pts, color })
+        }
+        img.onerror = () => {
+          URL.revokeObjectURL(url)
+          resolve(null)
+        }
+        img.src = url
+      })
+    }
+
+    // L'icône "explose" : ses propres pixels deviennent des particules qui s'écartent
+    const burst = async (el) => {
       if (reduced) return
       // .icons-icon est un ENFANT du lien : querySelector (closest remonte aux ancêtres et renverrait null)
       const icon = el.querySelector('.icons-icon') || el.closest('.icons-icon')
       if (!icon) return
+      el.classList.add('is-bursting') // l'icône disparaît pendant l'explosion
+      const sampled = await sampleIcon(icon)
+      if (!sampled || !sampled.pts.length) return
       const r = icon.getBoundingClientRect()
       const cx = r.left + r.width / 2
       const cy = r.top + r.height / 2
-      const color = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#db0000'
-      for (let i = 0; i < 70; i++) {
-        const angle = Math.random() * Math.PI * 2
-        const speed = 0.4 + Math.random() * 3.4
+      for (const pt of sampled.pts) {
+        if (Math.random() < 0.55) continue // densité des particules
+        const angle = Math.atan2(pt.y - cy, pt.x - cx) + (Math.random() - 0.5) * 1.1
+        const speed = 0.25 + Math.random() * 2.4
         particles.push({
-          x: cx, y: cy,
+          x: pt.x, y: pt.y,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.4,
+          vy: Math.sin(angle) * speed - 0.25,
           life: 1,
           decay: 0.004 + Math.random() * 0.008,
-          size: 1 + Math.random() * 2.4,
-          color
+          size: 1 + Math.random() * 2.2,
+          color: sampled.color
         })
       }
       if (!raf) tick()
@@ -153,11 +201,12 @@ export default function HomeIcons() {
     fxRef.current._timer = setInterval(() => fxRef.current?.burst(el), 420)
   }
 
-  const onLeave = () => {
+  const onLeave = (e) => {
     if (fxRef.current?._timer) {
       clearInterval(fxRef.current._timer)
       fxRef.current._timer = null
     }
+    e.currentTarget.classList.remove('is-bursting') // l'icône réapparaît
   }
 
   return (
