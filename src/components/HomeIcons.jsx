@@ -91,11 +91,11 @@ export default function HomeIcons() {
       clone.setAttribute('width', String(size * scale))
       clone.setAttribute('height', String(size * scale))
       clone.setAttribute('style', `color:${color}`) // currentColor résolue pour le rendu image
-      const url = URL.createObjectURL(new Blob([clone.outerHTML], { type: 'image/svg+xml;charset=utf-8' }))
+      // data: (pas blob:) car la CSP est img-src 'self' data:
+      const url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(clone.outerHTML)
       return new Promise((resolve) => {
         const img = new Image()
         img.onload = () => {
-          URL.revokeObjectURL(url)
           const off = document.createElement('canvas')
           off.width = size * scale
           off.height = size * scale
@@ -113,10 +113,7 @@ export default function HomeIcons() {
           }
           resolve({ pts, color })
         }
-        img.onerror = () => {
-          URL.revokeObjectURL(url)
-          resolve(null)
-        }
+        img.onerror = () => resolve(null)
         img.src = url
       })
     }
