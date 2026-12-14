@@ -1,37 +1,49 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 
-// Icônes 80x80 en SVG inline, contour 1px currentColor (s'adapte au thème rouge/mono)
+// Icônes 80x80 en SVG inline, style minimaliste "création" façon mad.ac :
+// formes géométriques pleines en currentColor (s'adapte au thème rouge/mono)
 const ICONS = {
+  // Catalogue = vinyle plein avec trou central (fill-rule evenodd) + sillon
   catalogue: (
     <svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true">
-      <circle cx="40" cy="40" r="30" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="40" cy="40" r="18" fill="none" stroke="currentColor" strokeWidth="2" />
-      <circle cx="40" cy="40" r="4" fill="currentColor" />
+      <path
+        fill="currentColor"
+        fillRule="evenodd"
+        d="M40 8a32 32 0 1 1 0 64 32 32 0 0 1 0-64Zm0 24a8 8 0 1 0 0 16 8 8 0 0 0 0-16Z"
+      />
+      <circle cx="40" cy="40" r="20" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.45" />
     </svg>
   ),
+  // Agenda & Actus = étincelle / astérisque à 6 branches, caps rondes
   agenda: (
     <svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true">
-      <rect x="14" y="20" width="52" height="46" fill="none" stroke="currentColor" strokeWidth="2" />
-      <line x1="14" y1="34" x2="66" y2="34" stroke="currentColor" strokeWidth="2" />
-      <line x1="26" y1="12" x2="26" y2="26" stroke="currentColor" strokeWidth="2" />
-      <line x1="54" y1="12" x2="54" y2="26" stroke="currentColor" strokeWidth="2" />
-      <line x1="26" y1="46" x2="40" y2="46" stroke="currentColor" strokeWidth="2" />
-      <line x1="26" y1="56" x2="48" y2="56" stroke="currentColor" strokeWidth="2" />
+      <g stroke="currentColor" strokeWidth="6" strokeLinecap="round">
+        <line x1="18" y1="40" x2="62" y2="40" />
+        <line x1="29" y1="20.95" x2="51" y2="59.05" />
+        <line x1="29" y1="59.05" x2="51" y2="20.95" />
+      </g>
     </svg>
   ),
+  // Le Label² (radio) = point plein + deux ondes concentriques
   radio: (
     <svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true">
-      <circle cx="40" cy="52" r="5" fill="currentColor" />
-      <path d="M28 44 a17 17 0 0 1 24 0" fill="none" stroke="currentColor" strokeWidth="2" />
-      <path d="M20 36 a28 28 0 0 1 40 0" fill="none" stroke="currentColor" strokeWidth="2" />
-      <line x1="40" y1="57" x2="40" y2="70" stroke="currentColor" strokeWidth="2" />
+      <circle cx="40" cy="52" r="6" fill="currentColor" />
+      <path d="M27 43 a18.5 18.5 0 0 1 26 0" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+      <path d="M18 34 a30 30 0 0 1 44 0" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
     </svg>
   ),
+  // Le Label = étiquette (tag) à coin coupé avec trou
   label: (
     <svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true">
-      <rect x="14" y="14" width="52" height="52" fill="none" stroke="currentColor" strokeWidth="2" />
-      <path d="M30 24 v32 h22" fill="none" stroke="currentColor" strokeWidth="6" />
+      <path
+        d="M22 14h26l14 14v38H22Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="5"
+        strokeLinejoin="round"
+      />
+      <circle cx="40" cy="25" r="4" fill="currentColor" />
     </svg>
   )
 }
