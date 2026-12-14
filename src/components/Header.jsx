@@ -80,7 +80,7 @@ export default function Header() {
   }
 
   return (
-    <header id="header" className={[scrolled ? 'is-scrolled' : '', !isHome ? 'has-fixed-brand' : ''].join(' ').trim() || undefined}>
+    <header id="header" className={[scrolled ? 'is-scrolled' : '', isHome ? 'header--home' : ''].join(' ').trim() || undefined}>
       {/* Marque + titre toujours visibles, sur la même ligne que le fil d'ariane */}
       <Link to="/" className="header-brand" aria-label="Le Label Records — retour à l'accueil">
         <span className="logo-svg header-logo" aria-hidden="true"></span>

@@ -25,25 +25,29 @@
   display: none;
 }
 
+// Sur la home, pas de fil d'ariane (la home a sa propre nav icônes)
+.header--home .breadcrumb-nav {
+  display: none;
+}
+
 @media (min-width: 768px) {
   .breadcrumb-nav {
     display: block;
-    flex: 1 1 auto; // occupe tout l'espace entre la marque et les actions
+    flex: 1 1 auto;
+    text-align: left;
   }
-  // répartition équilibrée : chaque entrée a sa cellule, bouton centré
+  // ferré à gauche : les boutons prennent leur largeur de contenu (pas de retour à la ligne)
   .breadcrumb-nav ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    width: 100%;
+    justify-content: flex-start;
+    gap: 0.5rem;
   }
   .breadcrumb-nav li {
-    flex: 1 1 0;
-    display: flex;
-    justify-content: center;
+    flex: 0 0 auto;
   }
   .nav-btn {
     display: inline-flex;
@@ -53,7 +57,7 @@
     font-size: $fs-small;
     font-weight: 700;
     text-decoration: none;
-    white-space: nowrap;
+    white-space: nowrap; // jamais 2 lignes
   }
   .nav-btn-icon svg {
     display: block;
