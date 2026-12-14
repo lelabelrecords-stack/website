@@ -6,7 +6,7 @@
   color: var(--fg, inherit);
   border-top: $bw solid var(--accent);
   margin-top: 2.08333rem;
-  padding: 2.08333rem 3.33333rem 1.5rem;
+  padding: 1.25rem 3.33333rem 1rem;
 }
 
 #footer a {
@@ -41,17 +41,21 @@
 }
 
 // --- Footer façon « card » MAD (couleurs du thème) ---
+// Layout 2 colonnes sur desktop : marque à gauche, infos à droite (moins haut, moins de vide)
 .footer-card {
-  padding-top: 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
 }
 
 .footer-brand {
-  max-width: 40rem;
+  max-width: 26rem;
 }
 
 .footer-logo {
-  width: 6rem;
-  margin-bottom: 1rem;
+  width: 4rem;
+  margin-bottom: 0.5rem;
 }
 
 .footer-name {
@@ -65,18 +69,18 @@
 
 .footer-baseline {
   font-size: $fs-regular;
-  margin: 0.25rem 0;
+  margin: 0.15rem 0;
 }
 
 .footer-desc {
-  margin-top: 0.5rem;
+  margin-top: 0.35rem;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  padding-block: 1.5rem;
+  gap: 1.5rem;
+  align-content: start;
   font-size: $fs-small;
   line-height: $lh-small;
 }
@@ -87,7 +91,8 @@
   justify-content: space-between;
   gap: 1rem;
   border-top: $bw solid var(--accent);
-  padding-block: 1rem;
+  margin-top: 1.5rem;
+  padding-block: 0.75rem;
   font-size: $fs-small;
 }
 
@@ -100,6 +105,10 @@
 }
 
 @media (max-width: $sp) {
+  .footer-card {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
   .footer-grid {
     grid-template-columns: 1fr;
   }
