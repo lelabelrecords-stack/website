@@ -1,12 +1,12 @@
 @use '../tokens' as *;
 
 // Footer inversé (style MAD) : fond blanc, texte noir, liens/logo en accent
+// Plus de barre de footer : uniquement la carte déplaçable (élément <footer> gardé pour le landmark contentinfo)
 #footer {
   background-color: var(--bg);
   color: var(--fg, inherit);
-  border-top: $bw solid var(--accent);
   margin-top: 2.08333rem;
-  padding: 2rem 1.25rem 2.5rem; // la carte flotte dans le footer, pas collée aux bords
+  padding: 0 1.25rem 2.5rem; // la carte flotte, pas collée aux bords
 }
 
 #footer a {
