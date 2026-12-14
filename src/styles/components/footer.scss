@@ -6,7 +6,7 @@
   color: var(--fg, inherit);
   border-top: $bw solid var(--accent);
   margin-top: 2.08333rem;
-  padding: 1.25rem 3.33333rem 1rem;
+  padding: 2rem 1.25rem 2.5rem; // la carte flotte dans le footer, pas collée aux bords
 }
 
 #footer a {
@@ -40,25 +40,44 @@
   }
 }
 
-// --- Footer = card façon mad.ac (mobile card), couleurs du thème ---
-// Colonne unique : bloc média (logo) en haut, identité, grille 2 col, barre du bas en spread
+// --- Footer = PETITE CARTE déplaçable façon mad.ac (<card-container style="touch-action: none">) ---
 .footer-card {
-  max-width: 40rem;
-  margin-inline: auto; // la card centrée, comme mad.ac
+  max-width: 22rem;
+  margin-inline: auto;
+  border: $bw solid var(--accent);
+  background-color: var(--bg);
+  padding: 1.25rem;
+  touch-action: none; // drag tactile autorisé
+  cursor: grab;
+  user-select: none;
+  position: relative;
+  will-change: transform;
+  transition: box-shadow 0.2s ease;
+}
+
+.footer-card.is-dragging {
+  cursor: grabbing;
+  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-card {
+    transition: none;
+  }
 }
 
 .footer-media {
   display: flex;
   justify-content: center;
-  padding-block-end: 1.5rem;
+  padding-block-end: 1rem;
 }
 
 .footer-logo {
-  width: 7rem;
+  width: 4.5rem;
 }
 
 .footer-id {
-  padding-block-end: 1.5rem;
+  padding-block-end: 1rem;
 }
 
 .footer-name {
@@ -82,8 +101,8 @@
 .footer-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  padding-block-end: 1.5rem;
+  gap: 1rem;
+  padding-block-end: 1rem;
   font-size: $fs-small;
   line-height: $lh-small;
 }
@@ -108,7 +127,7 @@
 
 @media (max-width: $sp) {
   .footer-logo {
-    width: 5rem;
+    width: 4rem;
   }
   .footer-grid {
     grid-template-columns: 1fr;

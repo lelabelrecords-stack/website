@@ -1,16 +1,78 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { config } from '../data.js'
 import Logo from './ui/Logo.jsx'
 
-// Footer = card façon mad.ac (mobile card) :
-// bloc visuel logo en haut, nom + baseline + description, grille 2 colonnes
-// (contact | adresse + réseaux), barre du bas en spread (liens à gauche, © à droite)
+// Footer = PETITE CARTE déplaçable façon mad.ac (<card-container style="touch-action: none">)
+// Drag au pointer (souris + tactile), légère inclinaison pendant le drag,
+// double-clic pour revenir au centre. La carte reste où on la lâche (clampée au viewport).
 export default function Footer() {
   const year = new Date().getFullYear()
+  const cardRef = useRef(null)
+  const drag = useRef(null) // { startX, startY, baseTx, baseTy, rect }
+
+  const onPointerDown = (e) => {
+    const card = cardRef.current
+    if (!card || e.button !== 0) return
+    const r = card.getBoundingClientRect()
+    const m = card.style.transform.match(/translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/)
+    drag.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      baseTx: m ? parseFloat(m[1]) : 0,
+      baseTy: m ? parseFloat(m[2]) : 0,
+      active: false, // devient true après 5px de déplacement (sinon c'est un clic sur un lien)
+      rect: { left: r.left, top: r.top, width: r.width, height: r.height }
+    }
+  }
+
+  const onPointerMove = (e) => {
+    const card = cardRef.current
+    const d = drag.current
+    if (!card || !d) return
+    if (!d.active) {
+      if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) < 5) return
+      d.active = true
+      card.setPointerCapture(e.pointerId)
+      card.classList.add('is-dragging')
+    }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const tx = d.baseTx + (e.clientX - d.startX)
+    const ty = d.baseTy + (e.clientY - d.startY)
+    // clamp : la carte reste entièrement dans le viewport
+    const maxX = window.innerWidth - 8 - d.rect.width
+    const maxY = window.innerHeight - 8 - d.rect.height
+    const cx = Math.min(Math.max(d.rect.left + tx, 8), maxX) - d.rect.left
+    const cy = Math.min(Math.max(d.rect.top + ty, 8), maxY) - d.rect.top
+    const tilt = reduced ? 0 : Math.max(-6, Math.min(6, (e.clientX - d.startX) * 0.06))
+    card.style.transform = `translate(${cx}px, ${cy}px) rotate(${tilt}deg)`
+  }
+
+  const endDrag = (e) => {
+    const card = cardRef.current
+    if (!card || !drag.current) return
+    if (drag.current.active) card.releasePointerCapture?.(e.pointerId)
+    drag.current = null
+    card.classList.remove('is-dragging')
+  }
+
+  const reset = () => {
+    const card = cardRef.current
+    if (card) card.style.transform = ''
+  }
 
   return (
     <footer id="footer">
-      <div className="footer-card">
+      <div
+        ref={cardRef}
+        className="footer-card"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onDoubleClick={reset}
+        title="Carte déplaçable — double-clic pour la recentrer"
+      >
         <div className="footer-media">
           <Logo className="footer-logo" label="Le Label Records" />
         </div>
@@ -52,7 +114,7 @@ export default function Footer() {
             <li><Link to="/mentions-legales">Mentions légales</Link></li>
             <li><a href={config.design_system_url} target="_blank" rel="noopener noreferrer">Design system</a></li>
           </ul>
-          <p>© {year} {config.label_name} — Site écoconçu : aucun traceur, aucune image lourde, polices auto-hébergées.</p>
+          <p>© {year} {config.label_name}</p>
         </div>
       </div>
     </footer>
