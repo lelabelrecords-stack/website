@@ -20,6 +20,46 @@
   line-height: $lh-small;
 }
 
+// --- Fil d'ariane façon mad.ac (desktop uniquement, caché sous $sp) ---
+.breadcrumb-nav {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .breadcrumb-nav {
+    display: block;
+    flex: 1 1 auto; // centré entre la marque et les actions (spread)
+  }
+  .breadcrumb-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.8rem;
+    font-size: $fs-small;
+    text-decoration: none;
+  }
+  .nav-btn-icon svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+  // page active : plein accent, comme le .active de mad.ac
+  .nav-btn.active {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    text-decoration: none;
+  }
+}
+
 .site-nav ul {
   display: none;
 }

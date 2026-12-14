@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
+import { ICONS } from './icons.jsx'
 
 // 4 piliers de la nouvelle architecture de l'information
+// icon: null = entrée texte seule (comme la marque "Mad" chez mad.ac)
 const LINKS = [
-  { to: '/', label: 'Accueil', end: true },
-  { to: '/catalogue', label: 'Catalogue' },
-  { to: '/agenda', label: 'Agenda & Actus' },
-  { to: '/radio', label: 'Le Label²' },
-  { to: '/le-label', label: 'Le Label' }
+  { to: '/', label: 'Accueil', end: true, icon: null },
+  { to: '/catalogue', label: 'Catalogue', icon: 'catalogue' },
+  { to: '/agenda', label: 'Agenda & Actus', icon: 'agenda' },
+  { to: '/radio', label: 'Le Label²', icon: 'radio' },
+  { to: '/le-label', label: 'Le Label', icon: 'label' }
 ]
 
 export default function Header() {
@@ -85,6 +87,26 @@ export default function Header() {
           <span className="header-brand-name">Le Label Records</span>
         </Link>
       )}
+      {/* Fil d'ariane façon mad.ac : boutons icône 20px + label, page active en plein,
+          visible sur desktop (caché sous $sp, où le menu plein écran suffit) */}
+      <nav className="breadcrumb-nav" aria-label="Fil d'ariane">
+        <ul role="list">
+          {LINKS.map((l) => (
+            <li key={l.to}>
+              <NavLink
+                to={l.to}
+                end={l.end}
+                className={({ isActive }) => `button nav-btn${isActive ? ' active' : ''}`}
+              >
+                {l.icon && (
+                  <span className="nav-btn-icon" aria-hidden="true">{ICONS[l.icon]}</span>
+                )}
+                <span>{l.label}</span>
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <nav
         ref={navRef}
         className={`site-nav${open ? ' is-open' : ''}`}
