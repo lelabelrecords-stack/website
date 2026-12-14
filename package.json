@@ -14,7 +14,9 @@
     "test:sync": "node --test scripts/sync-notion.test.mjs",
     "test:budget": "node scripts/budget.mjs",
     "test:lh": "node scripts/serve-dist.mjs dist 8080 & sleep 1; node scripts/lighthouse-run.mjs http://127.0.0.1:8080/; RC=$?; kill %1 2>/dev/null; exit $RC",
-    "test:storybook": "vitest run"
+    "test:storybook": "vitest run",
+    "gen:sitemap": "node scripts/gen-sitemap.mjs",
+    "prebuild": "npm run gen:sitemap"
   },
   "dependencies": {
     "react": "^19.3.1",
