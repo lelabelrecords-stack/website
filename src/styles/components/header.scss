@@ -49,15 +49,18 @@
   .breadcrumb-nav li {
     flex: 0 0 auto;
   }
-  .nav-btn {
+  // spécificité > .button (button.scss importé après) : sinon inline-block → les 2 spans passent à la ligne
+  .breadcrumb-nav .nav-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
-    padding: 0.4rem 0.9rem;
+    min-width: 8.5rem; // bouton plus large, une seule ligne garantie
+    padding: 0.45rem 0.9rem;
     font-size: $fs-small;
     font-weight: 700;
     text-decoration: none;
-    white-space: nowrap; // jamais 2 lignes
+    white-space: nowrap;
   }
   .nav-btn-icon svg {
     display: block;
