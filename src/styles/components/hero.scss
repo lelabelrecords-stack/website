@@ -163,6 +163,7 @@
 
 .icons-icon {
   display: block;
+  position: relative;
   width: 80px;
   height: 80px;
   color: var(--accent); // suit le thème (rouge / mono)
@@ -173,20 +174,59 @@
     mask-size 0.35s ease;
 }
 
+// Nuage de poussières qui s'échappe au hover (couche ::after en points accent)
+.icons-icon::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background-image: radial-gradient(circle, var(--accent) 1.3px, transparent 1.8px);
+  background-size: 7px 7px;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .icons-icon svg {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-// Animation au hover : l'icône grossit, tourne… et se dissout en poussières (masque de points)
+// Animation au hover : l'icône se déforme, se dissout en points (masque animé)
+// et un nuage de poussières s'échappe vers le haut en s'estompant
 .icons-link:hover .icons-icon,
 .icons-link:focus-visible .icons-icon {
-  transform: scale(1.35) rotate(-10deg);
-  -webkit-mask-image: radial-gradient(circle, #000 34%, transparent 40%);
-  -webkit-mask-size: 5px 5px;
-  mask-image: radial-gradient(circle, #000 34%, transparent 40%);
-  mask-size: 5px 5px;
+  animation: icon-dissolve 0.5s ease forwards;
+}
+
+.icons-link:hover .icons-icon::after,
+.icons-link:focus-visible .icons-icon::after {
+  animation: dust-escape 0.65s ease-out forwards;
+}
+
+@keyframes icon-dissolve {
+  from {
+    transform: scale(1) rotate(0deg);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  to {
+    transform: scale(1.25) rotate(-8deg);
+    -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 38%);
+    -webkit-mask-size: 4px 4px;
+    mask-image: radial-gradient(circle, #000 30%, transparent 38%);
+    mask-size: 4px 4px;
+  }
+}
+
+@keyframes dust-escape {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.5) translateY(4px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6) translateY(-14px);
+  }
 }
 
 .icons-link:hover .icons-label,
@@ -200,7 +240,10 @@
     transition: none;
   }
   .icons-link:hover .icons-icon,
-  .icons-link:focus-visible .icons-icon {
+  .icons-link:focus-visible .icons-icon,
+  .icons-link:hover .icons-icon::after,
+  .icons-link:focus-visible .icons-icon::after {
+    animation: none;
     transform: none;
     -webkit-mask-image: none;
     mask-image: none;
