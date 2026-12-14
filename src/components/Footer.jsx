@@ -18,13 +18,16 @@ export default function Footer() {
     if (!card || e.button !== 0) return
     const r = card.getBoundingClientRect()
     const m = card.style.transform.match(/translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/)
+    const baseTx = m ? parseFloat(m[1]) : 0
+    const baseTy = m ? parseFloat(m[2]) : 0
     const d = {
       startX: e.clientX,
       startY: e.clientY,
-      baseTx: m ? parseFloat(m[1]) : 0,
-      baseTy: m ? parseFloat(m[2]) : 0,
+      baseTx,
+      baseTy,
       active: false,
-      rect: { left: r.left, top: r.top, width: r.width, height: r.height }
+      // position de REPOS (sans le translate courant) pour le clamp viewport
+      rect: { left: r.left - baseTx, top: r.top - baseTy, width: r.width, height: r.height }
     }
     drag.current = d
 
