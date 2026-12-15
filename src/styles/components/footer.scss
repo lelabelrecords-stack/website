@@ -71,7 +71,8 @@
 .footer-card--home {
   position: fixed;
   left: 2.5rem;
-  top: 66%; // légèrement plus bas que la nav icônes (centrée ~ milieu de page)
+  bottom: 1.5rem; // ferrée tout en bas à gauche
+  top: auto;
   width: 22rem;
   max-width: calc(100vw - 2.5rem);
   margin: 0;
@@ -81,6 +82,7 @@
 @media (max-width: $sp) {
   .footer-card--home {
     left: 1rem;
+    bottom: 1rem;
     max-width: calc(100vw - 2rem);
   }
 }
