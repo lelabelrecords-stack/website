@@ -144,7 +144,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 6rem;
+  gap: 2rem; // rapproché
+  max-width: 46rem; // la rangée est resserrée au centre (cellules égales + petites)
+  margin-inline: auto;
 }
 
 // espacement égal : chaque item occupe une cellule de même largeur, contenu centré
@@ -178,8 +180,8 @@
 .icons-icon {
   display: block;
   position: relative;
-  width: 104px;
-  height: 104px;
+  width: 140px; // plus gros
+  height: 140px;
   color: var(--accent); // suit le thème (rouge / mono)
   // transform + mask-size animés = GPU, pas de recalcul de layout
   transition:
@@ -240,11 +242,12 @@
 
 @media (max-width: $sp) {
   .icons-list {
-    gap: 2.5rem;
+    gap: 1.25rem;
+    max-width: 100%;
   }
   .icons-icon {
-    width: 68px;
-    height: 68px;
+    width: 84px;
+    height: 84px;
   }
 }
 
