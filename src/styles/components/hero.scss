@@ -242,13 +242,22 @@
 }
 
 @media (max-width: $sp) {
+  // Mobile : nav icônes en 2 lignes de 2, grosses icônes, centrées
   .icons-list {
-    gap: 1.25rem;
+    flex-wrap: wrap;
+    gap: 2rem 1rem;
     max-width: 100%;
   }
+  .icons-item {
+    flex: 0 0 50%; // 2 icônes par ligne
+  }
   .icons-icon {
-    width: 84px;
-    height: 84px;
+    width: 112px;
+    height: 112px;
+  }
+  // Mobile : marge à gauche/droite du wordmark (ne touche plus les bords)
+  .home-min .hero {
+    padding-inline: 1.5rem;
   }
 }
 

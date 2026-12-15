@@ -165,4 +165,12 @@
   .footer-grid {
     grid-template-columns: 1fr;
   }
+  // Mobile + home : carte encore plus minimaliste repliée = logo + nom seuls,
+  // le descriptif n'apparaît qu'au dépliage (clic sur « Contacts & infos »)
+  .footer-card--home:not(.is-expanded) .footer-desc {
+    display: none;
+  }
+  .footer-card--home:not(.is-expanded) .footer-id {
+    padding-block-end: 0;
+  }
 }

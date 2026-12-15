@@ -72,7 +72,7 @@ export default function Footer() {
     <footer id="footer" className={isHome ? 'footer--home' : ''}>
       <div
         ref={cardRef}
-        className={`footer-card${isHome ? ' footer-card--home' : ''}`}
+        className={`footer-card${isHome ? ' footer-card--home' : ''}${expanded ? ' is-expanded' : ''}`}
         onPointerDown={onPointerDown}
         onDoubleClick={reset}
         title="Carte déplaçable — double-clic pour la recentrer"
