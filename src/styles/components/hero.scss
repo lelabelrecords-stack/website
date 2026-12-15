@@ -255,7 +255,7 @@
     width: 112px;
     height: 112px;
   }
-  // Mobile : marge à gauche/droite du wordmark (ne touche plus les bords)
+  // Mobile : marge réduite mais présente
   .home-min .hero {
     padding-inline: 1.5rem;
   }
@@ -266,6 +266,11 @@
   min-height: calc(100dvh - 6rem); // ~ header sticky
   display: flex;
   flex-direction: column;
+}
+
+// marge à gauche/droite du wordmark (ne colle plus aux bords de l'écran)
+.home-min .hero {
+  padding-inline: 3rem;
 }
 
 .home-min .icons {
