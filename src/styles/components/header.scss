@@ -10,7 +10,7 @@
   margin: 0;
   padding: 1.5rem 3.33333rem;
   background-color: var(--bg);
-  border-bottom: $bw solid var(--accent);
+  // pas de border-bottom (toutes pages)
 }
 
 // Navigation : aucun lien en ligne, uniquement le menu plein écran (bouton Menu, toutes tailles)

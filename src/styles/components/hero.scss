@@ -147,6 +147,14 @@
   gap: 6rem;
 }
 
+// espacement égal : chaque item occupe une cellule de même largeur, contenu centré
+.icons-item {
+  flex: 1 1 0;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
 .icons-link {
   display: flex;
   flex-direction: column;
