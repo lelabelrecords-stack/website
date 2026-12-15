@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { config } from '../data.js'
 import Logo from './ui/Logo.jsx'
@@ -10,6 +10,7 @@ export default function Footer() {
   const year = new Date().getFullYear()
   const { pathname } = useLocation()
   const isHome = pathname === '/'
+  const [expanded, setExpanded] = useState(false) // carte compacte par défaut : seul le descriptif, le reste au clic
   const cardRef = useRef(null)
   const drag = useRef(null) // { startX, startY, baseTx, baseTy, rect }
 
@@ -82,10 +83,18 @@ export default function Footer() {
 
         <div className="footer-id">
           <p className="footer-name">{config.label_name}</p>
-          <p className="footer-baseline">{config.baseline}</p>
           <p className="footer-desc textsize-small">{config.description}</p>
+          <button
+            type="button"
+            className="button footer-toggle"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((v) => !v)}
+          >
+            {expanded ? '− Réduire' : '+ Contacts & infos'}
+          </button>
         </div>
 
+        {expanded && (
         <div className="footer-grid">
           <div>
             <p><strong>Contact général</strong></p>
@@ -119,6 +128,7 @@ export default function Footer() {
           </ul>
           <p>© {year} {config.label_name}</p>
         </div>
+        )}
       </div>
     </footer>
   )

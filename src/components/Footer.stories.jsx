@@ -11,7 +11,7 @@ export default {
     docs: {
       description: {
         component:
-          'Footer = **card mobile façon mad.ac**, inversé (fond `var(--bg)`, liens/logo en `var(--accent)`) : bloc média logo centré en haut, nom + baseline + description, grille 2 colonnes (contact | adresse + réseaux), barre du bas en spread (liens à gauche, © + note éco à droite). Card centrée, max-width 40rem.'
+          'Footer = **petite carte déplaçable façon mad.ac** : compacte par défaut (logo, nom, descriptif + bouton « Contacts & infos »), dépliable au clic pour révéler la grille contact/adresse + barre du bas. Draggable au pointer (souris/tactile), double-clic pour recentrer. Sur la home : fixed à gauche, visible dès le chargement.'
       }
     }
   }

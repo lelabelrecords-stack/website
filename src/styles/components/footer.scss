@@ -49,11 +49,11 @@
 // --- Footer = PETITE CARTE déplaçable façon mad.ac (<card-container style="touch-action: none">) ---
 .footer-card {
   max-width: 22rem;
-  margin-inline: auto;
+  margin: 0; // ferrée à gauche par défaut
   border: $bw solid var(--accent);
   background-color: var(--bg);
   padding: 1.25rem;
-  touch-action: none; // drag tactile autorisé
+  touch-action: none; // drag tactile autorisé (mobilité inchangée)
   cursor: grab;
   user-select: none;
   position: relative;
@@ -103,6 +103,13 @@
 
 .footer-id {
   padding-block-end: 1rem;
+}
+
+.footer-toggle {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  text-align: center;
 }
 
 .footer-name {
