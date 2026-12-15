@@ -255,9 +255,12 @@
     width: 112px;
     height: 112px;
   }
-  // Mobile : marge réduite mais présente
+  // Mobile : marge plus large + wordmark un cran plus petit pour ne plus toucher les bords
   .home-min .hero {
-    padding-inline: 1.5rem;
+    padding-inline: 2rem;
+  }
+  .home-min .hero-title {
+    font-size: clamp(2.5rem, 13vw, 13rem);
   }
 }
 
