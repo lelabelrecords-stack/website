@@ -95,6 +95,7 @@ export default function Footer() {
         </div>
 
         {expanded && (
+        <>
         <div className="footer-grid">
           <div>
             <p><strong>Contact général</strong></p>
@@ -128,6 +129,7 @@ export default function Footer() {
           </ul>
           <p>© {year} {config.label_name}</p>
         </div>
+        </>
         )}
       </div>
     </footer>
