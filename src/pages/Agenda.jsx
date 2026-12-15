@@ -28,13 +28,15 @@ export default function Agenda() {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: 'Agenda du Le Label Records',
-    itemListElement: upcoming.map((e, i) => ({
+    // schema.org Event exige startDate : on n'émet en JSON-LD que les événements datés
+    // (les "à venir" sans date restent affichés sur la page, mais hors données structurées)
+    itemListElement: upcoming.filter((e) => e.date).map((e, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       item: {
         '@type': 'Event',
         name: e.title,
-        startDate: e.date || undefined,
+        startDate: e.date,
         endDate: e.dateEnd || undefined,
         location: { '@type': 'Place', name: e.lieu, address: { '@type': 'PostalAddress', addressLocality: e.ville, addressCountry: 'FR' } },
         organizer: { '@type': 'MusicGroup', name: 'Le Label Records', url: 'https://le-label.org' },
