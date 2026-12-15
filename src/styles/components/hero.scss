@@ -213,6 +213,7 @@
 // padding toujours à la taille max (fond transparent au repos) + scale au hover :
 // comme c'est un transform, aucun décalage de layout des icônes voisines
 .icons-label {
+  white-space: nowrap; // « Agenda & Actus » tient sur une seule ligne
   padding: 0.45rem 1rem;
   transition:
     transform 0.3s ease,
