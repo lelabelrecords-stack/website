@@ -159,6 +159,10 @@
 }
 
 @media (max-width: $sp) {
+  // Mobile : pas de logo dans la carte (gain de hauteur)
+  .footer-media {
+    display: none;
+  }
   .footer-logo {
     width: 4rem;
   }
