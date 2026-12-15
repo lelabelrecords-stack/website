@@ -249,7 +249,7 @@
     max-width: 100%;
   }
   .icons-item {
-    flex: 0 0 50%; // 2 icônes par ligne
+    flex: 0 0 calc(50% - 0.5rem); // 2 icônes par ligne (moins la moitié du gap colonne)
   }
   .icons-icon {
     width: 112px;
