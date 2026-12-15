@@ -241,6 +241,11 @@
   }
 }
 
+// marge à gauche/droite du wordmark (desktop) — placée AVANT le bloc @media mobile
+.home-min .hero {
+  padding-inline: 3rem;
+}
+
 @media (max-width: $sp) {
   // Mobile : nav icônes en 2 lignes de 2, grosses icônes, centrées
   .icons-list {
@@ -270,12 +275,6 @@
   display: flex;
   flex-direction: column;
 }
-
-// marge à gauche/droite du wordmark (ne colle plus aux bords de l'écran)
-.home-min .hero {
-  padding-inline: 3rem;
-}
-
 .home-min .icons {
   flex: 1;
   display: flex;
