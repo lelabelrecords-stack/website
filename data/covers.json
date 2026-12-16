@@ -1,7 +1,9 @@
 {
-  "_comment": "Covers/visuels auto-hébergés dans public/assets/covers/ (CSP img-src 'self'). Clés : id de sortie (cartes Sorties) ou \"artist:<id>\" (visuel artiste). Non synchronisé depuis Notion.",
+  "_comment": "Visuels auto-hébergés dans public/assets/covers/ (CSP img-src 'self'). Clés : id de sortie (cover officielle EP/LP/single) ou \"artist:<id>\" (photo du groupe). Non synchronisé depuis Notion.",
   "brawn": "/assets/covers/brawn.webp",
-  "artist:montevideo": "/assets/covers/brawn.webp",
+  "vision": "/assets/covers/vision.webp",
+  "teknotrokids-lp": "/assets/covers/teknotrokids-lp.webp",
+  "artist:montevideo": "/assets/covers/montevideo.webp",
   "artist:k0rrobor": "/assets/covers/k0rrobor.webp",
   "artist:teknotrokids": "/assets/covers/teknotrokids.webp"
 }
