@@ -257,11 +257,14 @@
   font-size: $fs-hero;
 }
 
-// les cartes Sorties ont le même filet haut que les cartes artiste
-.release {
+// les cartes Sorties ont le même filet haut que les cartes artiste,
+// mais posé SUR LE VISUEL (et pas sur l'article dont le padding de gouttière l'élargissait)
+.release > .hover-image {
   border-top: $bw solid var(--accent);
   padding-top: 0.75rem;
-  // vraie séparation entre les lignes de cartes (les marges des items flex ne collapsent pas,
-  // contrairement au margin-bottom du bloc texte interne qui sortait de la carte)
+}
+
+.release {
+  // vraie séparation entre les lignes de cartes (les marges des items flex ne collapsent pas)
   margin-bottom: 2.5rem;
 }
