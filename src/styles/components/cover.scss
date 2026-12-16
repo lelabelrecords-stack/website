@@ -187,3 +187,24 @@
   opacity: 0.55;
   pointer-events: none;
 }
+
+// --- Marqueur ↗ des liens externes SUR LA COVER ---
+// En badge absolu en bas à droite (hors flux : ne bloque plus le titre sous la pochette).
+// Contraste : texte accent sur pastille fond bg → 5.25:1 (rouge) / 12.6:1 (mono), conforme AA.
+.hover-image {
+  position: relative;
+}
+
+.hover-image[target='_blank']::after {
+  position: absolute;
+  top: auto;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  margin-left: 0;
+  padding: 0.15rem 0.4rem;
+  background-color: var(--bg);
+  color: var(--accent);
+  border: solid $bw var(--accent);
+  font-size: 0.9rem;
+  line-height: 1;
+}

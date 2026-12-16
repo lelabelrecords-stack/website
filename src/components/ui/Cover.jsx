@@ -21,7 +21,7 @@ export default function Cover({ label, href, ariaLabel, dithered = true, image =
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={ariaLabel}
+        aria-label={ariaLabel ? `${ariaLabel} (s'ouvre dans un nouvel onglet)` : undefined}
       >
         {visual}
       </a>
