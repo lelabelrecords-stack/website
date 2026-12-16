@@ -117,24 +117,18 @@ export default function Agenda() {
       {past.length > 0 && (
         <>
           <h2 className="_row">Passés</h2>
-          <ul className="agenda-grid _row" role="list">
-            {past.map((e) => {
-              const artist = artistOf(e)
-              return (
-                <li className="agenda-card" key={`past-${e.title}-${e.date || 'tba'}`}>
-                  <article className="agenda-card-inner">
-                    <header className="agenda-card-header">
-                      <p className="agenda-card-meta">{formatDate(e.date)} — <Label>{e.type}</Label></p>
-                      <h3 className="agenda-card-title">{e.title}</h3>
-                    </header>
-                    <footer className="agenda-card-footer">
-                      <p className="agenda-card-desc textsize-small">{e.lieu}, {e.ville}</p>
-                      <Cover label={artist ? artist.name : e.title} image={artist ? covers[`artist:${artist.id}`] || null : null} />
-                    </footer>
-                  </article>
-                </li>
-              )
-            })}
+          <ul className="agenda-grid agenda-grid--past _row" role="list">
+            {past.map((e) => (
+              <li className="agenda-card agenda-card--mini" key={`past-${e.title}-${e.date || 'tba'}`}>
+                <article className="agenda-card-inner">
+                  <header className="agenda-card-header">
+                    <p className="agenda-card-meta">{formatDate(e.date)} — <Label>{e.type}</Label></p>
+                    <h3 className="agenda-card-title">{e.title}</h3>
+                    <p className="agenda-card-desc textsize-small">{e.lieu}, {e.ville}</p>
+                  </header>
+                </article>
+              </li>
+            ))}
           </ul>
         </>
       )}

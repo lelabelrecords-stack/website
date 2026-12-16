@@ -332,3 +332,23 @@
     gap: 2.5rem;
   }
 }
+
+// --- Agenda passé : petites cartes compactes SANS visuel, grille plus dense ---
+.agenda-grid--past {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.agenda-card--mini .agenda-card-title {
+  font-size: $fs-regular;
+}
+
+.agenda-card--mini .agenda-card-desc {
+  margin: 0.5rem 0 0;
+}
+
+@media (max-width: $sp) {
+  .agenda-grid--past {
+    grid-template-columns: 1fr;
+  }
+}

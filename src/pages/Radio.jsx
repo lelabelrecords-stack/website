@@ -1,10 +1,11 @@
 import { usePageMeta } from '../seo.js'
-import { config } from '../data.js'
+import { config , covers } from '../data.js'
 import Hero from '../components/ui/Hero.jsx'
 import Lead from '../components/ui/Lead.jsx'
 import ListItem from '../components/ui/ListItem.jsx'
 import Button from '../components/ui/Button.jsx'
 import AudioPlayer from '../components/AudioPlayer.jsx'
+import Cover from '../components/ui/Cover.jsx'
 
 export default function Radio() {
   usePageMeta('Le Label² — Le Label Records', "L'émission radio du Le Label Records : un label indépendant, une heure, les morceaux qui le définissent. Sur Rayvox, Raje et Radio Alliance +.", '/radio')
@@ -32,23 +33,30 @@ export default function Radio() {
 
       <section aria-labelledby="radio-episodes" className="_row">
         <h2 id="radio-episodes">Épisodes</h2>
-        <ul className="flex-container _row">
+        <ul className="agenda-grid _row" role="list">
           {radio.episodes.map((ep) => (
-            <ListItem key={ep.n} className="col-33 col-100-sp">
-              <p className="list-date">Épisode #{ep.n}</p>
-              <h3 className="__row">{ep.label}</h3>
-              <p className="__row textsize-regular-lh-small">{ep.place}</p>
-              {ep.link && (
-                <p className="__row textsize-small">
-                  <AudioPlayer
-                    src={ep.link}
-                    label={`épisode #${ep.n} ${ep.label}`}
-                    externalLabel={`Écouter l'épisode #${ep.n} — ${ep.label}`}
-                    href={ep.link}
-                  />
-                </p>
-              )}
-            </ListItem>
+            <li className="agenda-card" key={ep.n}>
+              <article className="agenda-card-inner">
+                <header className="agenda-card-header">
+                  <p className="agenda-card-meta">Épisode #{ep.n} — Radio Alliance Plus</p>
+                  <h3 className="agenda-card-title">{ep.label}</h3>
+                </header>
+                <footer className="agenda-card-footer">
+                  <p className="agenda-card-desc textsize-small">{ep.place}</p>
+                  {ep.link && (
+                    <p className="agenda-card-link">
+                      <AudioPlayer
+                        src={ep.link}
+                        label={`épisode #${ep.n} ${ep.label}`}
+                        externalLabel={`Écouter l'épisode #${ep.n} — ${ep.label}`}
+                        href={ep.link}
+                      />
+                    </p>
+                  )}
+                  <Cover label={`Le Label² #${ep.n} — ${ep.label}`} image={covers[`radio:${ep.n}`] || null} />
+                </footer>
+              </article>
+            </li>
           ))}
         </ul>
       </section>
