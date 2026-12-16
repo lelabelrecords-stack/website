@@ -156,3 +156,27 @@
 .release > div {
   padding-top: 1rem;
 }
+
+// --- Vraie cover (image auto-hébergée) rendue en duotone couleur d'accent ---
+// grayscale + voile accent en multiply = rouge #DB0000/noir (ou #343434 en mono)
+.cover-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.08);
+}
+
+.cover-tint {
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent);
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  pointer-events: none;
+}

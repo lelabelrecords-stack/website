@@ -1,5 +1,5 @@
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { artistes, sorties, byDateDesc } from '../data.js'
+import { artistes, sorties, byDateDesc, covers } from '../data.js'
 import { usePageMeta, useJsonLd } from '../seo.js'
 import Hero from '../components/ui/Hero.jsx'
 import ReleaseCard from '../components/ReleaseCard.jsx'
@@ -48,7 +48,7 @@ export default function Artiste() {
           <Hero compact title={artiste.name} />
         </div>
         <div className="artist-hero-cover">
-          <Cover label={artiste.name} dithered />
+          <Cover label={artiste.name} dithered image={artistSorties.length ? covers[artistSorties[0].id] || null : null} />
         </div>
       </section>
 

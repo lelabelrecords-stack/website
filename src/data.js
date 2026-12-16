@@ -3,6 +3,7 @@ import rawArtistes from '../data/artistes.json'
 import rawSorties from '../data/sorties.json'
 import rawEvenements from '../data/evenements.json'
 import rawNews from '../data/news.json'
+import rawCovers from '../data/covers.json'
 
 const visible = (list) => list.filter((x) => !x.hidden)
 
@@ -11,6 +12,7 @@ export const artistes = visible(rawArtistes)
 export const sorties = visible(rawSorties)
 export const evenements = visible(rawEvenements)
 export const news = visible(rawNews)
+export const covers = rawCovers // id sortie -> chemin local /assets/covers/...
 
 const dateFmt = new Intl.DateTimeFormat('fr-FR', {
   day: 'numeric',

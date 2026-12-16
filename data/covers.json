@@ -1,0 +1,4 @@
+{
+  "_comment": "Covers réelles des sorties, auto-hébergées dans public/assets/covers/ (CSP img-src 'self'). Mapping sortie id -> chemin local. Non synchronisé depuis Notion : à maintenir ici (ou via un futur champ Notion).",
+  "brawn": "/assets/covers/brawn.webp"
+}

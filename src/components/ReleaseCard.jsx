@@ -1,4 +1,4 @@
-import { artistes, formatDate } from '../data.js'
+import { artistes, covers, formatDate } from '../data.js'
 import AudioPlayer from './AudioPlayer.jsx'
 import Cover from './ui/Cover.jsx'
 import Button from './ui/Button.jsx'
@@ -19,6 +19,7 @@ export default function ReleaseCard({ release, cols = 'col-25 col-33-pc-small co
       <Cover
         label={artist}
         href={mainLink}
+        image={covers[release.id] || null}
         ariaLabel={`${artist} \u2014 ${title} : \u00e9couter`}
       />
       <div className="__row textsize-regular-lh-small">
