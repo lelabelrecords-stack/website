@@ -34,45 +34,6 @@
   gap: 8px;
 }
 
-// Marquee façon RCA : noms d'artistes et sorties en boucle (CSS pur)
-.marquee {
-  overflow: hidden;
-  border-top: $bw solid var(--accent);
-  border-bottom: $bw solid var(--accent);
-  margin-top: 2.08333rem;
-}
-
-.marquee-track {
-  display: inline-flex;
-  white-space: nowrap;
-  animation: marquee 28s linear infinite;
-}
-
-.marquee-track span {
-  padding: 0.5rem 0;
-  font-family: $font-black;
-  font-size: $fs-marquee;
-  text-transform: uppercase;
-  font-weight: 900;
-}
-
-.marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
-  }
-}
-
 // --- Home : hero + visuel de la dernière sortie côte à côte ---
 .home-hero {
   align-items: flex-start;

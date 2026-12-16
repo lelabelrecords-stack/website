@@ -13,6 +13,12 @@
 
 Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sémantique.
 
+## 2026-12-16 — Suppression définitive du Marquee
+
+- Composant `ui/Marquee.jsx` + sa story supprimés ; token `$fs-marquee` retiré de `tokens.scss` ; CSS `.marquee`/`.marquee-track`/`@keyframes marquee` retiré de `hero.scss` ; `.marquee` retiré de `print.css`.
+- Design system : plus aucune mention (bloc composant, ligne Motion, lignes typo/tokens) ; stories Welcome/Fondations mises à jour (motion = $dur, hover covers 0.3s, burst HomeIcons).
+- `grep -ri marquee src/ public/ index.html` : 0 résultat. Build + budgets + Storybook OK (CSS 41,5 Ko gzip).
+
 ## 2026-12-16 — Design system : passe complète de cohérence
 
 - Page `/design-system` (dev-only) réalignée sur le site réel, section par section : valeurs typographiques exactes de `tokens.scss` ($fs-hero 15vw/13rem, $fs-h2/lead 1.25–2rem, $fs-h3/card-title 1.125rem, $fs-image-label, $fs-small sans réduction mobile), **$fs-marquee marqué archivé**.

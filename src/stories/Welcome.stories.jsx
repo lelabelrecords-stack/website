@@ -38,7 +38,7 @@ export const Bienvenue = () => (
     <ul>
       <li className="list-item"><strong>Welcome</strong> — Bienvenue · Principes · Démarrer</li>
       <li className="list-item"><strong>Fondations</strong> — Couleur · Typographie · Grille · Espacement · Motion</li>
-      <li className="list-item"><strong>Composants</strong> — Button · Label · Tab · Cover · Logo · Hero · Lead · ListItem · Marquee · <strong>HomeIcons</strong> · <strong>Footer</strong> (Docs + Contrôles + a11y)</li>
+      <li className="list-item"><strong>Composants</strong> — Button · Label · Tab · Cover · Logo · Hero · Lead · ListItem · <strong>HomeIcons</strong> · <strong>Footer</strong> (Docs + Contrôles + a11y)</li>
       <li className="list-item"><strong>Patterns</strong> — Page Type · Fil Actus · Carte Produit</li>
     </ul>
     </div>

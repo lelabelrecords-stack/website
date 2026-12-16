@@ -1,5 +1,3 @@
-import Marquee from '../components/ui/Marquee.jsx'
-
 export default { title: 'Le Label Records/Fondations' }
 
 export const Couleur = () => (
@@ -46,8 +44,7 @@ export const Espacement = () => (
 
 export const Motion = () => (
   <>
-    <p className="__row textsize-small">$dur 0.2s · marquee 28s (pause au survol, arrêt si prefers-reduced-motion) · scroll smooth sauf reduced-motion.</p>
-    <Marquee text="KØRROBOR · Montevideo · Le Label² · Nîmes" />
+    <p className="__row textsize-small">$dur 0.2s (transitions de base) · hover covers 0.3s · burst HomeIcons ~420 ms · scroll smooth — tout est neutralisé si prefers-reduced-motion.</p>
   </>
 )
 

@@ -144,7 +144,6 @@ export default function DesignSystem() {
             ['$fs-card-title', '1.125rem', 'intitulé des cartes produit (.release-title : 900, capitales)'],
             ['$fs-image-label', 'clamp(0.9rem, 1.8vw, 1.4rem)', 'pastille Cover (.image-label : 900, capitales, ellipsis si trop long)'],
             ['$fs-regular', '1rem', 'corps de texte (lh $lh-regular 1.667)'],
-            ['$fs-marquee', '1.125rem', 'ARCHIVÉ — bandeau défilant (composant Marquee retiré du site, gardé pour référence)'],
             ['$fs-small', '0.83333rem', 'métadonnées, lh $lh-small 1.25']
           ]}
         />
@@ -236,7 +235,6 @@ export default function DesignSystem() {
           <ListItem><strong>HomeIcons</strong> : burst radial de particules (canvas fixe éphémère, couleur <code>var(--accent)</code>) au survol de chaque icône, répété ~ toutes les 420 ms tant que le survol dure — désactivé si <code>prefers-reduced-motion</code>.</ListItem>
           <ListItem><strong>Carte footer (home)</strong> : déplaçable au pointer (drag), double-clic pour recentrer.</ListItem>
           <ListItem><strong>Scroll</strong> : <code>scroll-behavior: smooth</code>, désactivé si reduced-motion ; règle globale qui neutralise toutes les animations sous reduced-motion.</ListItem>
-          <ListItem><em>Marquee archivé</em> : le composant <code>&lt;Marquee&gt;</code> (28s linéaire, pause au survol) n'est plus rendu sur le site depuis la refonte home.</ListItem>
         </ul>
         <Regles
           faire="toute animation passe par $dur ou une keyframe documentée, et respecte reduced-motion."
@@ -255,7 +253,7 @@ export default function DesignSystem() {
             ['$gut', '25px (12.5px ≤ $sp)', 'gouttière de la grille'],
             ['$cols', 'liste 10…100', 'génère .col-10…100 + suffixes de breakpoints'],
             ['$spaces', 'map 6 paliers', 'génère .row (50px) … ._____row (5px) en padding-top'],
-            ['$fs-hero / $fs-h2 / $fs-h3 / $fs-lead / $fs-regular / $fs-card-title / $fs-image-label / $fs-small (+ $fs-marquee archivé)', 'clamp / rem', 'échelle typographique (voir Typographie)'],
+            ['$fs-hero / $fs-h2 / $fs-h3 / $fs-lead / $fs-regular / $fs-card-title / $fs-image-label / $fs-small', 'clamp / rem', 'échelle typographique (voir Typographie)'],
             ['$lh-regular / $lh-small', 'rem', '1.667rem / 1.25rem'],
             ['$bw', '1px', 'unique épaisseur de filet (cadres : Cover, boutons, pastille) — aucun <hr>, aucun filet de liste ; focus-visible : outline 2px + offset 2px'],
             ['$radius', '0', 'aucun arrondi, partout'],
@@ -401,12 +399,6 @@ export default function DesignSystem() {
           ['—', '—', "tous les champs obligatoires (artiste, e-mail, teaser ≥ 50 car., lien, fichier ≤ 50 Mo), labels explicites + required, statut aria-live, honeypot anti-spam, messages succès/erreur avec référence"]
         ]} />
         <Code>{'<DemoForm /> — src/components/DemoForm.jsx'}</Code>
-
-        <h3 className="_row">Marquee (archivé)</h3>
-        <p className="__row textsize-small">
-          Composant conservé dans <code>ui/</code> mais <strong>plus rendu sur le site</strong> depuis la refonte home (2026-12) :
-          boucle 28s linéaire, pause au survol/focus, arrêtée en reduced-motion, contenu <code>aria-hidden="true"</code>.
-        </p>
 
         <h3 className="_row">Header</h3>
         <p className="__row textsize-small">
