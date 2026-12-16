@@ -207,10 +207,11 @@ export default function DesignSystem() {
         <h2 id="ds-marque">Marque (logo)</h2>
         <ul className="_row">
           <ListItem><strong>Charte graphique = ce DS</strong> : couleurs, typo, grille et logo y sont documentés ; les sources du logo se téléchargent ici.</ListItem>
-          <ListItem><strong>Fichiers sources</strong> (auto-hébergés, SVG minifiés, attribut <code>download</code>) : <a href="/assets/logo-contour-rouge.svg" download>logo-contour-rouge.svg</a> (contour, <code>stroke: currentColor</code> → se recolore en CSS) · <a href="/assets/logo-contour-rouge-blanc.svg" download>logo-contour-rouge-blanc.svg</a> (blanc <code>#fff</code>, pour fond plein accent).</ListItem>
+          <ListItem><strong>Kit média — 2 couleurs officielles uniquement</strong> (rouge <code>#DB0000</code>, mono <code>#343434</code>), SVG + PNG 512/1024, fond transparent, aussi sur <code>/presse</code> : <a href="/assets/brand/logo-rouge.svg" download>SVG rouge</a> · <a href="/assets/brand/logo-mono.svg" download>SVG mono</a> · <a href="/assets/brand/logo-rouge-1024.png" download>PNG 1024 rouge</a> · <a href="/assets/brand/logo-mono-1024.png" download>PNG 1024 mono</a> (512 aussi).</ListItem>
+          <ListItem><strong>Sources internes</strong> (masque CSS du site) : <a href="/assets/logo-contour-rouge.svg" download>logo-contour-rouge.svg</a> (<code>stroke: currentColor</code> → suit <code>var(--accent)</code>) · <a href="/assets/logo-contour-rouge-blanc.svg" download>logo-contour-rouge-blanc.svg</a> (blanc <code>#fff</code>, pour fond plein accent).</ListItem>
           <ListItem><strong>Variantes</strong> : rouge <code>#DB0000</code> sur blanc (défaut) · mono <code>#343434</code> (thème <code>data-theme</code>) · blanc sur fond accent (<code>.logo-svg--on-accent</code>). Dans le site, <code>&lt;Logo&gt;</code> suit <code>var(--accent)</code> via masque CSS.</ListItem>
           <ListItem><strong>Ratio</strong> : <code>viewBox 571.799 × 763.875</code>, toujours conservé (<code>aspect-ratio</code> dans logo.scss) — jamais de déformation.</ListItem>
-          <ListItem><strong>Éco</strong> : SVG uniquement, aucun PNG/JPG (contrat 0 raster). Un kit presse PNG reste une option documentée non retenue (README).</ListItem>
+          <ListItem><strong>Éco</strong> : le site n'embarque que du SVG (0 raster). Les PNG du kit média ne sont téléchargés que sur demande (jamais chargés par les pages).</ListItem>
         </ul>
         <div className="flex-container _row">
           <div className="col-25 col-50-sp">
@@ -223,7 +224,7 @@ export default function DesignSystem() {
           </div>
         </div>
         <Regles
-          faire="dans le site : <Logo> uniquement. En externe (presse, partenaires) : télécharger les SVG ci-dessus, sur fond uni, ratio conservé."
+          faire="dans le site : <Logo> uniquement. En externe (presse, partenaires) : télécharger le kit /assets/brand/ (2 couleurs × SVG/PNG), sur fond uni, ratio conservé."
           eviter="aucune recoloration hors var(--accent)/#fff, aucune déformation, ombre, arrondi, rotation ou contour modifié — et aucun PNG/JPG."
         />
       </section>

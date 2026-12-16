@@ -11,7 +11,7 @@ export default {
     docs: {
       description: {
         component:
-          'Footer = **petite carte déplaçable façon mad.ac** : compacte par défaut (logo, nom, descriptif + bouton « Contacts & infos »), dépliable au clic pour révéler la grille contact/adresse + barre du bas. Draggable au pointer (souris/tactile), double-clic pour recentrer. Sur la home : fixed à gauche, visible dès le chargement.'
+          'Footer = **petite carte déplaçable façon mad.ac** : compacte par défaut (logo, nom, descriptif + bouton « Contacts & infos »), dépliable au clic pour révéler la grille contact/adresse + barre du bas. Draggable au pointer (souris/tactile), double-clic pour recentrer. Sur la home : fixed en bas à droite, visible dès le chargement.'
       }
     }
   }

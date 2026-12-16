@@ -38,9 +38,15 @@ export const SurFondAccent = {
 
 export const Telechargement = {
   render: () => (
-    <ul>
-      <li><a href={logoRougeUrl} download="logo-contour-rouge.svg">logo-contour-rouge.svg</a> — contour, stroke currentColor (se recolore en CSS)</li>
-      <li><a href={logoBlancUrl} download="logo-contour-rouge-blanc.svg">logo-contour-rouge-blanc.svg</a> — blanc #fff, pour fond plein accent</li>
-    </ul>
+    <div>
+      <p>Deux couleurs officielles uniquement : <strong>rouge #DB0000</strong> et <strong>mono #343434</strong> (kit média complet sur <code>/presse</code>, dossier <code>/assets/brand/</code>).</p>
+      <ul>
+        <li><a href="/assets/brand/logo-rouge.svg" download="le-label-records-logo-rouge.svg">SVG — rouge #DB0000</a></li>
+        <li><a href="/assets/brand/logo-mono.svg" download="le-label-records-logo-mono.svg">SVG — mono #343434</a></li>
+        <li><a href="/assets/brand/logo-rouge-512.png" download="le-label-records-logo-rouge-512.png">PNG 512 — rouge</a> · <a href="/assets/brand/logo-rouge-1024.png" download="le-label-records-logo-rouge-1024.png">PNG 1024 — rouge</a></li>
+        <li><a href="/assets/brand/logo-mono-512.png" download="le-label-records-logo-mono-512.png">PNG 512 — mono</a> · <a href="/assets/brand/logo-mono-1024.png" download="le-label-records-logo-mono-1024.png">PNG 1024 — mono</a></li>
+      </ul>
+      <p className="textsize-small">En interne, le logo reste un masque CSS (<code>.logo-svg</code>, suit <code>var(--accent)</code>) : <a href={logoRougeUrl} download="logo-contour-rouge.svg">logo-contour-rouge.svg</a> (source masque) · <a href={logoBlancUrl} download="logo-contour-rouge-blanc.svg">logo-contour-rouge-blanc.svg</a> (variante blanche pour fond accent).</p>
+    </div>
   )
 }

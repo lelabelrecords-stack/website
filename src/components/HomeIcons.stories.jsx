@@ -19,7 +19,7 @@ export default {
     docs: {
       description: {
         component:
-          'Nav iconique de la home (inspiration mad.ac) : 4 liens Catalogue / Agenda & Actus / Le Label² / Le Label. Au hover, l’icône **explose en particules** (échantillonnage des pixels du SVG, canvas plein écran) et réapparaît au leave. `prefers-reduced-motion` désactive l’explosion. Aucun soulignement au hover, aucun décalage de layout (transform uniquement).'
+          'Nav iconique de la home (inspiration mad.ac) : 4 liens Artists / Agenda & Actus / Le Label² / Le Label. Au hover, l’icône **explose en particules** (échantillonnage des pixels du SVG, canvas plein écran) et réapparaît au leave. `prefers-reduced-motion` désactive l’explosion. Aucun soulignement au hover, aucun décalage de layout (transform uniquement).'
       }
     }
   }
