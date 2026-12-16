@@ -130,7 +130,7 @@ export default function Header() {
           className="button theme-toggle"
           onClick={toggleTheme}
           aria-pressed={theme === 'mono'}
-          aria-label={`Passer au thème ${target.name} (${target.hex})`}
+          aria-label={`Passer en mono — thème ${target.name} (${target.hex})`} // doit contenir le texte visible
           title={`${target.name} ${target.hex}`}
           style={{ '--toggle-target': target.hex }}
         >
