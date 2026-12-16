@@ -140,11 +140,11 @@
 // --- Listing ARTISTS : cartes façon post-card blimp (titre géant haut, méta + visuel carré bas) ---
 .artist-grid {
   list-style: none;
-  margin: 0 0 2rem;
+  margin: 0 0 2.5rem;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  gap: 2.5rem; // séparation nette entre les filets des cartes (desktop + mobile)
 }
 
 .artist-card {
@@ -241,7 +241,7 @@
 @media (max-width: $sp) {
   .artist-grid {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
+    gap: 2.5rem; // idem en mobile : le filet de la carte suivante ne colle pas la cover au-dessus
   }
   .artist-hero {
     flex-direction: column-reverse;
