@@ -165,9 +165,9 @@
   overflow: hidden;
 }
 
-// le visuel doit rester CARRÉ : on neutralise le padding-bottom 100% de .is-product
-// (l'img en aspect-ratio 1 fait le carré)
+// le visuel doit rester CARRÉ : height auto + padding-bottom 0 (l'img en aspect-ratio 1 fait le carré)
 .image-container.is-product.cover-img-wrap {
+  height: auto;
   padding-bottom: 0;
 }
 
