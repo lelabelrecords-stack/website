@@ -70,8 +70,9 @@
 // légèrement plus bas que la rangée d'icônes (nav centrée ~ milieu de page)
 .footer-card--home {
   position: fixed;
-  left: 2.5rem;
-  bottom: 1.5rem; // ferrée tout en bas à gauche
+  right: 2.5rem; // ferrée tout en bas À DROITE
+  left: auto;
+  bottom: 1.5rem;
   top: auto;
   width: 22rem;
   max-width: calc(100vw - 2.5rem);
@@ -81,7 +82,8 @@
 
 @media (max-width: $sp) {
   .footer-card--home {
-    left: 1rem;
+    right: 1rem;
+    left: auto;
     bottom: 1rem;
     max-width: calc(100vw - 2rem);
   }
