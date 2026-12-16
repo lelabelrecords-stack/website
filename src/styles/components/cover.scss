@@ -154,7 +154,7 @@
 
 // --- Carte de sortie : gap réduit au-dessus du bloc texte + marge basse 1em (desktop + mobile) ---
 .release > div {
-  padding-top: 0.5rem; // moins d'espace entre la pochette et le texte
+  padding-top: 0.25rem; // bloc texte collé au visuel
   margin-bottom: 1em; // respiration sous la carte
 }
 

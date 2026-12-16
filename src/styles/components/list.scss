@@ -250,3 +250,15 @@
     width: min(240px, 60vw);
   }
 }
+
+// --- Ajustements page artiste / artists ---
+// h1 de la page artiste aussi grand que le titre « Autres artistes » ($fs-hero)
+.artist-hero .hero-title--page {
+  font-size: $fs-hero;
+}
+
+// les cartes Sorties ont le même filet haut que les cartes artiste
+.release {
+  border-top: $bw solid var(--accent);
+  padding-top: 0.75rem;
+}
