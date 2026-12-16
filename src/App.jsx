@@ -8,6 +8,7 @@ import Artiste from './pages/Artiste.jsx'
 import Agenda from './pages/Agenda.jsx'
 import Radio from './pages/Radio.jsx'
 import LeLabel from './pages/LeLabel.jsx'
+import Demo from './pages/Demo.jsx'
 import Presse from './pages/Presse.jsx'
 import NotFound from './pages/NotFound.jsx'
 import MentionsLegales from './pages/MentionsLegales.jsx'
@@ -41,6 +42,7 @@ export default function App() {
             <Route path="/agenda" element={<Agenda />} />
             <Route path="/radio" element={<Radio />} />
             <Route path="/le-label" element={<LeLabel />} />
+            <Route path="/le-label/demo" element={<Demo />} />
             <Route path="/presse" element={<Presse />} />
             {/* Redirections : ancienne arborescence -> 4 piliers */}
             <Route path="/artistes" element={<Navigate to="/catalogue" replace />} />

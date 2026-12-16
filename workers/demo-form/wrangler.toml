@@ -1,0 +1,16 @@
+name = "le-label-demo-form"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+# Bucket R2 en juridiction UE (créé à la main, voir README) — stockage 10 Go gratuits.
+[[r2_buckets]]
+binding = "DEMO_BUCKET"
+bucket_name = "le-label-demos"
+
+[vars]
+ALLOWED_ORIGIN = "https://le-label.org"
+FROM_EMAIL = "demos@le-label.org"
+LABEL_EMAIL = "demos@le-label.org"
+MAX_FILE_MB = "50"
+
+# Secrets à définir : wrangler secret put BREVO_API_KEY  (et NOTIFY_WEBHOOK si besoin)

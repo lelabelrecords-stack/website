@@ -42,17 +42,13 @@ export default function LeLabel() {
         <h2 id="lelabel-contact">Contact</h2>
         <p className="_row">
           <Button href={`mailto:${config.email}`}>Écrire au label</Button>{' '}
-          <Button
-            href={`mailto:${config.demo_submission_email}?subject=${encodeURIComponent('Démo — Le Label Records')}`}
-          >
-            Envoyer une démo
-          </Button>
+          <Button to="/le-label/demo">Envoyer une démo</Button>
         </p>
         <ul className="_row lelabel-list">
           <li>{config.email} · démos : {config.demo_submission_email}</li>
           <li>
-            Envoyez un lien d'écoute (Bandcamp, SoundCloud, Drive…), pas de pièce jointe :
-            c'est plus écolo et plus rapide à écouter.
+            Déposez votre démo via le formulaire dédié (teaser + lien + fichier) :
+            aucun mail avec pièce jointe, stockage sécurisé en UE, confirmation par e-mail.
           </li>
           <li>{config.address}</li>
           {Object.entries(config.social).map(([key, url]) => (
