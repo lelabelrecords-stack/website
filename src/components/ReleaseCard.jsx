@@ -19,7 +19,7 @@ export default function ReleaseCard({ release, cols = 'col-25 col-33-pc-small co
       <Cover
         label={artist}
         href={mainLink}
-        image={covers[release.id] || null}
+        image={covers[release.id] || (artistObj ? covers[`artist:${artistObj.id}`] || null : null)} // cover de la sortie, sinon cover de l'artiste
         ariaLabel={`${artist} \u2014 ${title} : \u00e9couter`}
       />
       <div className="__row textsize-regular-lh-small">
