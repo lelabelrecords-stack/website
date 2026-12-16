@@ -13,6 +13,27 @@
 
 Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sémantique.
 
+## 2026-12-16 — Audit a11y/éco/UX + pages Artistes + covers réelles + formulaire démo
+
+### Ajouté
+- **Pages artiste** (1 artiste = 1 page, `/artiste/:id`) façon blimp.gr : hero méta + h1 géant + visuel carré, « Artist Info » (artist/genre/ville/écouter), bio, sorties de l'artiste, « Autres artistes » ; listing `/catalogue` renommé **ARTISTS** en post-cards (titre géant + genre + visuel carré) ; alias `/artists` → 301 ; sitemap + JSON-LD MusicGroup ; artiste inconnu → redirect `/catalogue`.
+- **Covers réelles auto-hébergées** (`data/covers.json` + `public/assets/covers/*.webp`, CSP `img-src 'self'`) rendues en **duotone accent** (grayscale + voile multiply) : Brawn (YouTube), Vision EP (Bandcamp officiel), Bêtes Rave Party (affiche carrée), photos artiste (Montevideo 4 membres, KØRROBOR Bandcamp, Teknotrokids photo duo Objectif Sud), covers épisodes Radio Alliance Plus (`radio:N`). **Hover = image originale** (grayscale + voile levés, transition 0.3s, reduced-motion OK). Visuels produit désormais **carrés 1:1**.
+- **Badge ↗ lien externe sur les covers** : absolu bas-droite, transparent, flèche 3em `#f9f4f4` + text-shadow (contraste OK sur duotone), `aria-label` « s'ouvre dans un nouvel onglet ».
+- **Agenda en mod grid** façon blimp `/yearofrelease` : cartes (filet haut sur le visuel, date+type+titre, desc + bouton + visuel carré ; visuel artiste/épisode radio quand lié) ; filtres conservés ; « Passés » = petites cartes sans visuel (4 col).
+- **Formulaire dépôt de démo** `/le-label/demo` (remplace le mailto PJ) : tous champs obligatoires (artiste, e-mail, **teaser 50 car. min.**, lien, fichier ≤ 50 Mo), labels + required + aria-live + honeypot ; réponse ok (référence) / erreur explicites. **Worker Cloudflare** (`workers/demo-form/`) : validation → **R2 juridiction UE** (lifecycle auto 30 j) → **mail de confirmation Brevo** à l'émetteur + copie label → webhook notif optionnel. README déploiement (méthode A GitHub→Workers Builds).
+- Audit a11y/éco/UX complet (axe-core 9 pages desktop+mobile) : rapport OK — 0 violation après correction.
+
+### Corrigé
+- **a11y** : `label-content-name-mismatch` (serious, 11 pages) — aria-label du toggle thème contient désormais le texte visible (« Passer en mono — thème mono (#343434) »). axe-core : **0 violation** sur toutes les pages.
+- SEO GSC : JSON-LD Agenda n'émet que les `Event` avec `startDate` (les « à venir » sans date restent visibles mais hors données structurées).
+- Budget : `scripts/budget.mjs` ignore les sous-dossiers de `dist/assets` (covers/) ; limite dist total relevée à 520 Ko (formulaire démo).
+- Espacements : `border-top` des cartes Sorties posé sur le lien cover (plus de dépassement de la gouttière) ; `margin-bottom: 2.5rem` sur `.release` et `gap: 2.5rem` sur les grilles artiste/agenda (les filets ne se touchent plus) ; bloc texte des sorties collé au visuel (0.25rem).
+- Mobile home : nav icônes 2×2 (112px), wordmark `13vw` + padding 2rem (ne touche plus les bords), carte footer compacte (logo masqué, bottom-left fixe, dépliable).
+
+### Changé
+- Label « Catalogue » → **« Artists »** (nav, icônes home, titres).
+- Page artiste : h1 `clamp(3rem, 9vw, 8rem)`, « Autres artistes » en `$fs-h2` ; hero rééquilibré (cover 380px = taille carte artiste).
+
 ## [Unreleased]
 
 ### Changé
