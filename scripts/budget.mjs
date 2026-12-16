@@ -17,7 +17,7 @@ for (const f of files) {
   else other += g
 }
 const html = gz(readFileSync(join(dist, 'index.html')))
-const limits = { js: 100 * 1024, css: 45 * 1024, html: 4 * 1024, total: 512 * 1024 }
+const limits = { js: 100 * 1024, css: 45 * 1024, html: 4 * 1024, total: 520 * 1024 } // 520 Ko depuis le formulaire de démo (1d9295d)
 const rows = [
   ['JS gzip', js, limits.js],
   ['CSS gzip', css, limits.css],
