@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-export function usePageMeta(title, description, path = '/') {
+export function usePageMeta(title, description, path = '/', opts = {}) {
   useEffect(() => {
     document.title = title
     const set = (sel, attr, value) => {
@@ -16,7 +16,11 @@ export function usePageMeta(title, description, path = '/') {
     const url = 'https://le-label.org' + path
     set('link[rel="canonical"]', 'href', url)
     set('meta[property="og:url"]', 'content', url)
-  }, [title, description, path])
+    // robots : noindex optionnel (page 404)
+    let robots = document.querySelector('meta[name="robots"]')
+    if (!robots) { robots = document.createElement('meta'); robots.name = 'robots'; document.head.appendChild(robots) }
+    robots.setAttribute('content', opts.noindex ? 'noindex, follow' : 'index, follow')
+  }, [title, description, path, opts.noindex])
 }
 
 export function useJsonLd(obj) {

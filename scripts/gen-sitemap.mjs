@@ -24,6 +24,7 @@ const urls = [
   { loc: '/catalogue', lastmod: maxDate(today, sorties), changefreq: 'weekly', priority: '0.9' },
   { loc: '/agenda', lastmod: maxDate(today, news, evenements), changefreq: 'weekly', priority: '0.9' },
   { loc: '/radio', lastmod: maxDate(today, episodes), changefreq: 'monthly', priority: '0.7' },
+  { loc: '/le-label/demo', lastmod: today, changefreq: 'monthly', priority: '0.5' },
   { loc: '/le-label', lastmod: today, changefreq: 'monthly', priority: '0.6' },
   { loc: '/presse', lastmod: today, changefreq: 'monthly', priority: '0.6' },
   { loc: '/mentions-legales', lastmod: today, changefreq: 'yearly', priority: '0.3' },
