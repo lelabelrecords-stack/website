@@ -16,6 +16,13 @@ const isRadioItem = (n) =>
 const artistOf = (item) =>
   artistes.find((a) => (item.title || '').toLowerCase().includes(a.name.toLowerCase()))
 
+
+// actu liée à un épisode radio « Le Label² #N » -> sa cover
+const radioCoverOf = (item) => {
+  const m = `${item.title || ''} ${item.text || ''}`.match(/label²\s*#?\s*(\d+)/i)
+  return m ? covers[`radio:${m[1]}`] || null : null
+}
+
 const FILTERS = [
   { id: 'tous', label: 'Tous' },
   { id: 'concerts', label: 'Concerts' },
@@ -89,7 +96,7 @@ export default function Agenda() {
                 </Button>
               </p>
             )}
-            <Cover label={artist ? artist.name : item.title} image={artist ? covers[`artist:${artist.id}`] || null : null} />
+            <Cover label={artist ? artist.name : item.title} image={(artist ? covers[`artist:${artist.id}`] : null) || radioCoverOf(item)} />
           </footer>
         </article>
       </li>
