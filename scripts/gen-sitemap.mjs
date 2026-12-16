@@ -17,6 +17,7 @@ const news = items(read('news.json'))
 const evenements = items(read('evenements.json'))
 const config = read('config.json')
 const episodes = config.radio?.episodes || [] // les épisodes n'ont pas de champ date → fallback sur today
+const artistes = items(read('artistes.json'))
 
 const urls = [
   { loc: '/', lastmod: today, changefreq: 'weekly', priority: '1.0' },
@@ -25,7 +26,14 @@ const urls = [
   { loc: '/radio', lastmod: maxDate(today, episodes), changefreq: 'monthly', priority: '0.7' },
   { loc: '/le-label', lastmod: today, changefreq: 'monthly', priority: '0.6' },
   { loc: '/presse', lastmod: today, changefreq: 'monthly', priority: '0.6' },
-  { loc: '/mentions-legales', lastmod: today, changefreq: 'yearly', priority: '0.3' }
+  { loc: '/mentions-legales', lastmod: today, changefreq: 'yearly', priority: '0.3' },
+  // une page par artiste
+  ...artistes.map((a) => ({
+    loc: `/artiste/${a.id}`,
+    lastmod: maxDate(today, sorties.filter((s) => s.artist === a.name)),
+    changefreq: 'monthly',
+    priority: '0.8'
+  }))
 ]
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

@@ -1,5 +1,6 @@
 import { usePageMeta, useJsonLd } from '../seo.js'
-import { sorties, byDateDesc } from '../data.js'
+import { artistes, sorties, byDateDesc } from '../data.js'
+import { Link } from 'react-router-dom'
 import ReleaseCard from '../components/ReleaseCard.jsx'
 import Hero from '../components/ui/Hero.jsx'
 import Lead from '../components/ui/Lead.jsx'
@@ -29,6 +30,17 @@ export default function Catalogue() {
     <>
       <Hero compact title="Catalogue" />
       <Lead className="_row">Artistes et sorties du label, aussi sur Bandcamp.</Lead>
+
+      <section aria-labelledby="catalogue-artistes" className="_row">
+        <h2 id="catalogue-artistes">Artistes</h2>
+        <ul className="flex-container _row artist-links" role="list">
+          {artistes.map((a) => (
+            <li key={a.id} className="col-33 col-100-sp">
+              <Link className="button artist-link" to={`/artiste/${a.id}`}>{a.name}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section aria-labelledby="catalogue-sorties" className="_row">
         <h2 id="catalogue-sorties">Sorties</h2>

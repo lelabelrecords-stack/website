@@ -91,3 +91,48 @@
 .lelabel-list li {
   padding: 0.25rem 0;
 }
+
+// --- Page artiste (inspiration blimp.gr/themusic : méta + longue bio + sorties) ---
+.artist-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  font-size: $fs-small;
+  line-height: $lh-small;
+}
+
+.artist-meta dt {
+  font-family: $font-black;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+
+.artist-meta dd {
+  margin: 0;
+}
+
+.artist-bio {
+  max-width: 46rem;
+}
+
+.artist-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.artist-link {
+  font-family: $font-black;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+@media (max-width: $sp) {
+  .artist-meta {
+    grid-template-columns: 1fr;
+  }
+}

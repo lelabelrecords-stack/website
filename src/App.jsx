@@ -4,6 +4,7 @@ import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
 import Catalogue from './pages/Catalogue.jsx'
+import Artiste from './pages/Artiste.jsx'
 import Agenda from './pages/Agenda.jsx'
 import Radio from './pages/Radio.jsx'
 import LeLabel from './pages/LeLabel.jsx'
@@ -36,6 +37,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/catalogue" element={<Catalogue />} />
+            <Route path="/artiste/:id" element={<Artiste />} />
             <Route path="/agenda" element={<Agenda />} />
             <Route path="/radio" element={<Radio />} />
             <Route path="/le-label" element={<LeLabel />} />
