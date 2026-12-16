@@ -13,6 +13,11 @@
 
 Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sémantique.
 
+## 2026-12-16 — Design system : bible graphique complète
+
+- Le DS (`/design-system`, dev-only) devient la **bible graphique / charte du label**, avec 5 nouvelles sections : **Règles d'usage du logo** (espace de protection 25 % de la hauteur, taille min 24px/15mm, fonds autorisés, interdits, favicon & OG), **Iconographie** (les 4 icônes 80×80 rendues en live depuis `icons.jsx`, règles currentColor/aria-hidden/badge ↗), **États & interactions** (table repos/survol/focus/actif/désactivé/cover + cibles ≥ 24px, souris = clavier), **Anatomie des cartes** (artiste, agenda/actu/épisode, sortie — border-top sur le lien cover, 2.5rem, grilles 3 col), **Formulaires** (labels, required, aria-live, honeypot, focus erreur, spec DemoForm), **Fichiers, nommage & kit média** (arborescence /assets, clés covers.json, kebab-case, pas de hotlink).
+- TOC et intro mises à jour (« bible graphique & charte ») ; procédure « ajouter un composant » corrigée (stories dédiées). Build + budgets + Storybook OK.
+
 ## 2026-12-16 — Suppression définitive du Marquee
 
 - Composant `ui/Marquee.jsx` + sa story supprimés ; token `$fs-marquee` retiré de `tokens.scss` ; CSS `.marquee`/`.marquee-track`/`@keyframes marquee` retiré de `hero.scss` ; `.marquee` retiré de `print.css`.

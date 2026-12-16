@@ -7,6 +7,7 @@ import Label from '../components/ui/Label.jsx'
 import Tab from '../components/ui/Tab.jsx'
 import Cover from '../components/ui/Cover.jsx'
 import Logo from '../components/ui/Logo.jsx'
+import { ICONS } from '../components/icons.jsx'
 import ListItem from '../components/ui/ListItem.jsx'
 import BusinessCard from '../components/ui/BusinessCard.jsx'
 import vcards from '../../data/vcards.json'
@@ -47,13 +48,18 @@ const TOC = [
   ['ds-grille', 'Grille & espacements'],
   ['ds-visuels', 'Visuels'],
   ['ds-marque', 'Marque (logo)'],
+  ['ds-icones', 'Iconographie'],
   ['ds-motion', 'Motion'],
   ['ds-tokens', 'Tokens (référence)'],
   ['ds-composants', 'Composants'],
+  ['ds-etats', 'États & interactions'],
   ['ds-patterns', 'Patterns'],
+  ['ds-cartes', 'Anatomie des cartes'],
+  ['ds-forms', 'Formulaires'],
   ['ds-voix', 'Voix & contenu'],
   ['ds-a11y', 'Accessibilité'],
   ['ds-eco', 'Écoconception & perf'],
+  ['ds-fichiers', 'Fichiers, nommage & kit média'],
   ['ds-storybook', 'Vitrine Storybook'],
   ['ds-guide', 'Ajouter un composant']
 ]
@@ -69,10 +75,10 @@ export default function DesignSystem() {
 
   return (
     <>
-      <Hero title="Design system" sub="Contrat interne — visible uniquement en dev (npm run dev), non embarqué en prod : le DS public vit sur Storybook." />
+      <Hero title="Design system" sub="Bible graphique & charte du label — visible uniquement en dev (npm run dev), non embarquée en prod : la vitrine publique vit sur Storybook." />
       <p className="_row textsize-regular-lh-small">
         <strong>Le Label Records</strong> : label indépendant à Nîmes, co-dirigé par Christophe et Roxane —
-        ce DS existe pour que le site reste cohérent, accessible (WCAG AA) et économe (SVG + covers webp auto-hébergées, 1 police inlinée, 0 traceur)
+        cette page est la bible graphique du label (logo, couleurs, typo, composants, patterns, voix, fichiers) et le contrat interne pour que le site reste cohérent, accessible (WCAG AA) et économe (SVG + covers webp auto-hébergées, 1 police inlinée, 0 traceur)
         au fil des ajouts. Une seule source de vérité : tokens → partials → primitives ui/ → Storybook.
       </p>
 
@@ -225,6 +231,37 @@ export default function DesignSystem() {
           faire="dans le site : <Logo> uniquement. En externe (presse, partenaires) : télécharger le kit /assets/brand/ (2 couleurs × SVG/PNG), sur fond uni, ratio conservé."
           eviter="aucune recoloration hors var(--accent)/#fff, aucune déformation, ombre, arrondi, rotation ou contour modifié — aucun PNG/JPG embarqué dans les pages (les PNG du kit /assets/brand/ ne servent qu'au téléchargement)."
         />
+        <h3 className="_row">Règles d'usage (charte)</h3>
+        <ul className="_row">
+          <ListItem><strong>Espace de protection</strong> : toujours réserver autour du logo un espace vide au moins égal au quart (25 %) de sa hauteur, de tous les côtés — aucun texte, filet ou visuel ne touche ce cadre.</ListItem>
+          <ListItem><strong>Taille minimale</strong> : 24px de haut à l'écran (taille du logo header) ; 15 mm en print. En dessous, utiliser la version compacte si besoin, jamais une version déformée.</ListItem>
+          <ListItem><strong>Fond</strong> : uniquement blanc <code>#FFFFFF</code> (rouge) ou fond plein accent (blanc, <code>.logo-svg--on-accent</code>). Jamais sur photo, dégradé ou couleur intermédiaire — si le fond est incertain, poser un à-plat blanc derrière.</ListItem>
+          <ListItem><strong>Interdits</strong> : recolorier, étirer/compresser, incliner, ombrer, entourer, ajouter un effet, changer le contour, associer à un autre visuel dans le même cadre, l'utiliser comme favicon simplifié ou puce de liste.</ListItem>
+          <ListItem><strong>Favicon & réseaux sociaux</strong> : <code>/favicon.svg</code>, <code>/apple-touch-icon.svg|png</code>, <code>/assets/og-image.svg|png</code> — versions officiels du logo, fournis tels quels, jamais recadrés.</ListItem>
+        </ul>
+      </section>
+
+      <section aria-labelledby="ds-icones" id="ds-icones" className="_row">
+        <h2 id="ds-icones">Iconographie</h2>
+        <p className="_row textsize-small">
+          4 icônes maison, viewBox <strong>80×80</strong>, formes géométriques pleines en <code>currentColor</code> (elles suivent le thème rouge/mono automatiquement) :
+        </p>
+        <div className="flex-container __row">
+          {[['catalogue', 'Artists (45 tours)'], ['agenda', 'Agenda & Actus (étincelle)'], ['radio', 'Le Label² (ondes)'], ['label', 'Le Label (document)']].map(([k, name]) => (
+            <div key={k} className="col-25 col-50-sp">
+              <div className="ds-box" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <span style={{ width: '3rem', height: '3rem', display: 'inline-flex', color: 'var(--accent)' }}>{ICONS[k]}</span>
+                <span className="textsize-small">{name}<br /><code>icons.jsx → '{k}'</code></span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <ul className="_row">
+          <ListItem><strong>Source unique</strong> : <code>src/components/icons.jsx</code> (export <code>ICONS</code>) — utilisées par la home (<code>HomeIcons</code>, 140px desktop / grille 2×2 de 112px mobile) et le fil d'ariane du header (20px).</ListItem>
+          <ListItem><strong>Accessibilité</strong> : toujours <code>aria-hidden="true"</code> quand un libellé texte visible accompagne l'icône ; sinon <code>role="img"</code> + <code>aria-label</code>.</ListItem>
+          <ListItem><strong>Badge lien externe</strong> : ↗ (U+2197 + U+FE0E pour le glyphe monochrome) — inline après le texte des liens, coin bas-droite 3em sur les covers.</ListItem>
+          <ListItem><strong>Nouvelle icône</strong> : même grille 80×80, forme pleine <code>currentColor</code>, pas de dégradé ni de contour double — elle hérite automatiquement du burst de particules.</ListItem>
+        </ul>
       </section>
 
       <section aria-labelledby="ds-motion" id="ds-motion" className="_row">
@@ -418,6 +455,24 @@ export default function DesignSystem() {
         <p className="__row textsize-small"><strong>Inversé</strong> : fond <code>var(--bg)</code>, filet supérieur accent, liens en <code>var(--accent)</code> — plus de fond plein rouge. <strong>Compact</strong> : padding 2.08333rem (1.5rem ≤ 767px), deux colonnes équilibrées — nav en lignes resserrées à gauche, infos à droite (<code>.footer-info</code> : nom — baseline / adresse · email / liens externes depuis <code>config.social</code> + « Design system ↗ »), puis <code>.footer-bottom</code> (© + mention éco). <strong>Sur la home uniquement</strong> : la carte (<code>.footer-card--home</code>) est <strong>fixed en bas à droite</strong> (right 2.5rem / bottom 1.5rem ; mobile right 1rem / bottom 1rem), déplaçable au pointer (drag), double-clic pour recentrer ; la description reste masquée tant que « + Contacts &amp; infos » n'est pas déplié (<code>aria-expanded</code>, <code>.is-expanded</code>). Focus ring adapté (<code>#footer :focus-visible</code>). Masqué à l’impression (<code>print.css</code>).</p>
       </section>
 
+      <section aria-labelledby="ds-etats" id="ds-etats" className="_row">
+        <h2 id="ds-etats">États &amp; interactions (tous les composants)</h2>
+        <PropsTable
+          rows={[
+            ['Repos', 'Button = contour 1px var(--accent), texte accent ; lien inline = texte souligné au survol uniquement', 'état par défaut, jamais de remplissage permanent hors page active'],
+            ['Survol / focus-visible', 'fond plein var(--accent), texte var(--on-accent) ; focus = outline 2px + offset 2px en plus', 'les deux états ont le même rendu de fond (souris = clavier)'],
+            ['Actif / courant', 'rempli permanent : <code>aria-current="page"</code> (nav), <code>aria-selected</code> (onglet), <code>aria-pressed="true"</code> (toggle thème)', 'toujours exposé en ARIA, jamais par la couleur seule'],
+            ['Désactivé', 'opacité réduite + <code>disabled</code> / <code>aria-disabled</code>, non focusable', 'jamais de bouton sans destination (une actu sans lien = pas de bouton)'],
+            ['Cover / visuel', 'repos = duotone accent (grayscale + voile multiply) ; survol/focus = image originale (0.3s) ; lien externe = badge ↗ bas-droite', 'le voile ne bloque jamais le contenu (hors flux, position absolue)'],
+            ['Cibles tactiles', 'boutons ≈ 32px de haut (≥ 24px WCAG 2.5.8)', 'jamais plus petit, même en ligne de métadonnées']
+          ]}
+        />
+        <Regles
+          faire="tester chaque composant au clavier (Tab, Entrée, Échap) et au survol ; tout état doit exister visuellement ET en ARIA."
+          eviter="aucun changement d'état invisible au clavier, aucune cible < 24px, aucun hover-only sur mobile (remplacé par le tap)."
+        />
+      </section>
+
       <section aria-labelledby="ds-patterns" id="ds-patterns" className="_row">
         <h2 id="ds-patterns">Patterns</h2>
         <ul className="_row">
@@ -433,6 +488,28 @@ export default function DesignSystem() {
           <ListItem><strong>Événements</strong> : sections « Prochains » / « Passés » (<code>upcomingEvents</code> / <code>pastEvents</code>) ; libellé de lien explicite via <code>eventLinkLabel</code> (« Billetterie » pour un concert, « Infos » sinon, <code>linkLabel</code> pour surcharger).</ListItem>
           <ListItem><strong>Radio</strong> : antennes en 3 colonnes (<code>flex-container</code> + <code>col-33 col-100-sp</code>, comme le bloc radio de l’accueil), bouton « Écouter sur &lt;diffuseur&gt; » par antenne ; les épisodes sont des cartes <code>.agenda-grid</code> (même pattern que l’agenda) avec cover <code>covers['radio:N']</code> + <code>AudioPlayer</code> (bouton « Écouter l’épisode » / lien externe).</ListItem>
           <ListItem><strong>Liens externes</strong> : <code>target="_blank"</code> + <code>rel="noopener noreferrer"</code> + ↗ automatique.</ListItem>
+        </ul>
+      </section>
+
+      <section aria-labelledby="ds-cartes" id="ds-cartes" className="_row">
+        <h2 id="ds-cartes">Anatomie des cartes</h2>
+        <ul className="_row">
+          <ListItem><strong>Carte artiste</strong> (<code>.artist-card</code>, /catalogue) : header avec <code>border-top</code> 1px accent + titre h2 900 capitales (<code>.artist-card-title</code>), genre en méta, puis <code>Cover</code> 1:1 (duotone, original au hover).</ListItem>
+          <ListItem><strong>Carte agenda / actu / épisode</strong> (<code>.agenda-card</code>) : header <code>border-top</code> + méta (date · type) + titre h3 ; footer = description + lien <code>&lt;Button&gt;</code> + <code>Cover</code> 1:1 (visuel artiste ou <code>radio:N</code>). Événements passés = <code>.agenda-card--mini</code>, sans visuel, grille 4 col.</ListItem>
+          <ListItem><strong>Carte sortie</strong> (<code>.release</code>) : le <code>border-top</code> est posé sur le lien cover (<code>.release &gt; .hover-image</code>, jamais sur l'article — il fait alors la largeur du visuel, pas de la gouttière) ; bloc texte collé au visuel (<code>padding-top: .25rem</code>), titre <code>.release-title</code> « <strong>type</strong> / artiste », méta « type — date — #genre », description, <code>.release-links</code> en <code>&lt;Button&gt;</code> ; espacement entre cartes <strong>2.5rem</strong>.</ListItem>
+          <ListItem><strong>Grilles</strong> : <code>.artist-grid</code> et <code>.agenda-grid</code> en 3 colonnes (1 col ≤ 767px), <code>gap: 2.5rem</code> — les filets ne se touchent jamais.</ListItem>
+        </ul>
+      </section>
+
+      <section aria-labelledby="ds-forms" id="ds-forms" className="_row">
+        <h2 id="ds-forms">Formulaires</h2>
+        <ul className="_row">
+          <ListItem><strong>Labels visibles et explicites</strong> pour chaque champ, liés via <code>htmlFor</code>/<code>id</code> — jamais de placeholder faisant office de label.</ListItem>
+          <ListItem><strong>Champs obligatoires</strong> : <code>required</code> + indication « (obligatoire) » dans le label + <code>aria-describedby</code> pour les contraintes (ex. « teaser : 50 caractères min. », « fichier : 50 Mo max »).</ListItem>
+          <ListItem><strong>Statut</strong> : région <code>aria-live="polite"</code> annonçant envoi en cours, succès (avec référence de dépôt) ou erreur explicite, champ par champ si besoin (<code>aria-invalid</code> + message relié).</ListItem>
+          <ListItem><strong>Anti-spam</strong> : honeypot caché (<code>aria-hidden</code>, jamais rempli par un humain).</ListItem>
+          <ListItem><strong>Référence</strong> : <code>&lt;DemoForm /&gt;</code> sur <code>/le-label/demo</code> — tous champs obligatoires (artiste, e-mail, teaser ≥ 50 car., lien, fichier ≤ 50 Mo), envoi vers le Worker Cloudflare (<code>VITE_DEMO_FORM_URL</code> || demo.le-label.org) : stockage R2 UE + e-mail de confirmation Brevo à l'émetteur.</ListItem>
+          <ListItem><strong>Focus</strong> : premier champ en erreur reçoit le focus après une soumission invalide ; focus jamais supprimé (outline 2px + offset 2px).</ListItem>
         </ul>
       </section>
 
@@ -484,6 +561,17 @@ export default function DesignSystem() {
         </ul>
       </section>
 
+      <section aria-labelledby="ds-fichiers" id="ds-fichiers" className="_row">
+        <h2 id="ds-fichiers">Fichiers, nommage &amp; kit média</h2>
+        <ul className="_row">
+          <ListItem><strong>Arborescence assets</strong> (tout est auto-hébergé, CSP <code>img-src 'self' data:</code>) : <code>/assets/brand/</code> (kit logo 2 couleurs), <code>/assets/covers/</code> (covers webp), <code>/assets/logo-contour-rouge.svg</code> + <code>-blanc.svg</code> (masques CSS du site), <code>/favicon.svg</code>, <code>/apple-touch-icon.svg|png</code>, <code>/assets/og-image.svg|png</code>.</ListItem>
+          <ListItem><strong>Covers</strong> : clé dans <code>data/covers.json</code> (<code>sortie-slug</code>, <code>artist:slug</code>, <code>radio:N</code>) → fichier <code>/assets/covers/&lt;clé&gt;.webp</code> (compressé, carré 1:1 recommandé). Le JSON est édité à la main — les covers ne passent PAS par Notion.</ListItem>
+          <ListItem><strong>Nommage</strong> : kebab-case partout (<code>k0rrobor.webp</code>, <code>logo-rouge-1024.png</code>, slugs d'artistes/sorties) ; un slug = une clé covers.json = une page <code>/artiste/&lt;slug&gt;</code>.</ListItem>
+          <ListItem><strong>Kit média externe</strong> : téléchargeable sur <code>/presse</code> et depuis la section Marque — 2 couleurs officielles uniquement (<code>#DB0000</code> / <code>#343434</code>), SVG + PNG 512/1024, fond transparent. Ne jamais hotlinker les assets du site : les télécharger.</ListItem>
+          <ListItem><strong>Ajout d'un asset</strong> : webp/svg optimisé (sharp/svgo), poids mini, <code>loading="lazy"</code>, puis build + <code>npm run test:budget</code> (le budget ignore les sous-dossiers de <code>dist/assets</code> mais compte le total).</ListItem>
+        </ul>
+      </section>
+
       <section aria-labelledby="ds-storybook" id="ds-storybook" className="_row">
         <h2 id="ds-storybook">Vitrine Storybook</h2>
         <p className="_row textsize-regular-lh-small">
@@ -503,7 +591,7 @@ export default function DesignSystem() {
           <ListItem>1. Token dans <code>tokens.scss</code> si valeur réutilisable (couleur, taille, espace, z-index…).</ListItem>
           <ListItem>2. Partial <code>src/styles/components/x.scss</code> + <code>@use</code> dans <code>main.scss</code>.</ListItem>
           <ListItem>3. Primitive <code>src/components/ui/X.jsx</code> (props explicites, états ARIA, aucune classe magique).</ListItem>
-          <ListItem>4. Story dans <code>src/components/ui/ui.stories.jsx</code> + documentation dans cette page (rôle, props, états, a11y, règles).</ListItem>
+          <ListItem>4. Story dans <code>src/components/ui/&lt;X&gt;.stories.jsx</code> (ou <code>src/stories/</code> pour les pages) + documentation dans cette page (rôle, props, états, a11y, règles).</ListItem>
           <ListItem>5. Vérifier : <code>npm run build</code> (le DS ne doit PAS apparaître dans le bundle prod) + <code>npm run build-storybook</code> + rendu SSR des routes (1 <code>h1.hero-title</code> par page).</ListItem>
         </ol>
       </section>
