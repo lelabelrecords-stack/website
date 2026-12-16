@@ -13,6 +13,11 @@
 
 Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sémantique.
 
+## 2026-12-16 — Storybook thémé aux couleurs du label
+
+- `.storybook/preview.js` : `theme: create({...})` (`storybook/theming`) — base light, `colorPrimary #DB0000`, `colorSecondary #343434`, fonds/barres blancs, `appBorderColor #DB0000`, sélection sidebar `#DB0000`, hover `#F9DEDE`, marque « Le Label Records — Design system » + `brandImage /assets/brand/logo-mono.svg` pointant vers le-label.org.
+- `.storybook/main.js` : `staticDirs` inclut `../public` (logo dispo) ; `.storybook/preview-head.html` : titre + favicon `/favicon.svg`. Le thème est documenté dans la section « Vitrine Storybook » du DS. `build-storybook` OK, thème retrouvé dans le bundle iframe.
+
 ## 2026-12-16 — DS : section « Déclinaison mobile (≤ 767px) »
 
 - Nouvelle section récapitulative après « Grille & espacements » : gouttière 12.5px, grilles de cartes en 1 colonne (gap 2.5rem conservé), textsize-small 0.66667rem, wordmark home 13vw + marge 2rem, header sans fil d'ariane (menu plein écran, nom de marque masqué), home en icônes 2×2 de 112px, carte footer home en 1rem/1rem, règle de test 375px. Entrée ajoutée au sommaire.

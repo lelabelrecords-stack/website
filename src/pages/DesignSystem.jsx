@@ -594,6 +594,7 @@ export default function DesignSystem() {
           sur GitHub Pages, hors du domaine principal (noindex) :
           <a href={config.design_system_url} target="_blank" rel="noopener noreferrer">lelabelrecords-stack.github.io/website</a>
           — référencée depuis le pied de page du site, au même niveau que les liens externes (ligne <code>.footer-info</code>, URL dans <code>config.design_system_url</code>).
+          Le manager est thémé aux couleurs du label (`.storybook/preview.js` → <code>create()</code> de <code>storybook/theming</code> : primaire <code>#DB0000</code>, secondaire <code>#343434</code>, fonds blancs, filet <code>#DB0000</code>, marque « Le Label Records — Design system » avec <code>/assets/brand/logo-mono.svg</code>, favicon du site via <code>preview-head.html</code>).
           Local : <code>npm run storybook</code> → http://localhost:6006 · build :
           <code>npm run build-storybook</code> → <code>storybook-static/</code> (déployé par
           <code>.github/workflows/storybook-pages.yml</code>).
