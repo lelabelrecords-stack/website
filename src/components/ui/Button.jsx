@@ -9,9 +9,11 @@ export default function Button({ to, href, children, className = '', ...rest }) 
       </Link>
     )
   }
+  const external = rest.target === '_blank'
   return (
     <a href={href} className={cls} {...rest}>
       {children}
+      {external && <span className="visually-hidden"> (s'ouvre dans un nouvel onglet)</span>}
     </a>
   )
 }

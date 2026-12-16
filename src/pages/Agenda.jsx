@@ -91,8 +91,15 @@ export default function Agenda() {
             </p>
             {item.link && (
               <p className="agenda-card-link">
-                <Button href={item.link} target="_blank" rel="noopener noreferrer">
-                  {kind === 'news' ? 'Lire l’actu' : eventLinkLabel(item)}
+                <Button
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={kind === 'news'
+                    ? `Lire l'actu « ${item.title} » (s'ouvre dans un nouvel onglet)`
+                    : `${eventLinkLabel(item)} — ${item.title} (s'ouvre dans un nouvel onglet)`}
+                >
+                  {kind === 'news' ? `Lire l'actu « ${item.title} »` : eventLinkLabel(item)}
                 </Button>
               </p>
             )}
