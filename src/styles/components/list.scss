@@ -136,3 +136,117 @@
     grid-template-columns: 1fr;
   }
 }
+
+// --- Listing ARTISTS : cartes façon post-card blimp (titre géant haut, méta + visuel carré bas) ---
+.artist-grid {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.artist-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.artist-card-header {
+  border-top: $bw solid var(--accent);
+  padding-top: 0.75rem;
+}
+
+.artist-card-title {
+  font-family: $font-black;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: $fs-h2;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.artist-card-footer {
+  margin-top: 1rem;
+}
+
+.artist-card-genre {
+  display: block;
+  font-size: $fs-small;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+// --- Page artiste : hero façon single blimp (texte gauche, visuel carré droite) ---
+.artist-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: 1.25rem;
+}
+
+.artist-hero-meta {
+  font-size: $fs-small;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin: 0 0 0.5rem;
+}
+
+.artist-hero-cover {
+  flex: none;
+  width: min(320px, 40vw);
+}
+
+.artist-info-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+// --- Section « relative » : gros display + liens ---
+.artist-related-title {
+  font-family: $font-black;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: $fs-hero;
+  line-height: 0.95;
+  margin: 0 0 1rem;
+}
+
+.artist-related ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.artist-related-link {
+  font-family: $font-black;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: $fs-h3;
+  text-decoration: none;
+}
+
+@media (max-width: $sp) {
+  .artist-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .artist-hero {
+    flex-direction: column-reverse;
+  }
+  .artist-hero-cover {
+    width: min(240px, 60vw);
+  }
+}

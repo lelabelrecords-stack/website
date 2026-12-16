@@ -2,15 +2,19 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { artistes, sorties, byDateDesc } from '../data.js'
 import { usePageMeta, useJsonLd } from '../seo.js'
 import Hero from '../components/ui/Hero.jsx'
-import Lead from '../components/ui/Lead.jsx'
 import ReleaseCard from '../components/ReleaseCard.jsx'
+import Cover from '../components/ui/Cover.jsx'
 
-// Page artiste (1 artiste = 1 page), inspirée de blimp.gr/themusic :
-// grand nom en hero, grille de méta (genre / ville / écouter), longue bio, sorties de l'artiste.
-// Mais avec notre identité : rouge #DB0000 sur blanc, capitales 900, 0 arrondi.
+// Page artiste = structure "single" de blimp.gr/themusic, mais avec notre identité :
+// - hero : méta label + h1 géant capitales + visuel carré à droite
+// - "Artist Info" : rangée de méta (artist / genre / ville) avec petits labels minuscules
+// - longue bio
+// - sorties de l'artiste
+// - « Autres artistes » (section "relative" de blimp) en gros display
 export default function Artiste() {
   const { id } = useParams()
   const artiste = artistes.find((a) => a.id === id)
+  const others = artistes.filter((a) => a.id !== id)
   const artistSorties = artiste
     ? sorties.filter((s) => s.artist === artiste.name).sort(byDateDesc)
     : []
@@ -37,23 +41,35 @@ export default function Artiste() {
 
   return (
     <>
-      <Hero compact title={artiste.name} />
-      <Lead className="_row">{artiste.genre} — {artiste.ville}</Lead>
+      {/* Hero façon single blimp : méta + titre géant à gauche, pochette carrée à droite */}
+      <section className="artist-hero">
+        <div className="artist-hero-text">
+          <p className="artist-hero-meta">Le Label Records</p>
+          <Hero compact title={artiste.name} />
+        </div>
+        <div className="artist-hero-cover">
+          <Cover label={artiste.name} dithered />
+        </div>
+      </section>
 
-      <section className="_row" aria-label="Infos artiste">
-        <h2>Infos</h2>
+      <section className="_row" aria-labelledby="artist-info">
+        <h2 id="artist-info" className="artist-info-title">Artist Info</h2>
         <dl className="artist-meta">
           <div>
-            <dt>Genre</dt>
+            <dt>artist</dt>
+            <dd>{artiste.name}</dd>
+          </div>
+          <div>
+            <dt>genre</dt>
             <dd>{artiste.genre}</dd>
           </div>
           <div>
-            <dt>Ville</dt>
+            <dt>ville</dt>
             <dd>{artiste.ville}</dd>
           </div>
           {links.length > 0 && (
             <div>
-              <dt>Écouter</dt>
+              <dt>écouter</dt>
               <dd>
                 {links.map(([key, url]) => (
                   <span key={key}>
@@ -85,7 +101,19 @@ export default function Artiste() {
         </section>
       )}
 
-      <p className="_row"><Link className="button" to="/catalogue">← Tout le catalogue</Link></p>
+      {/* Section « relative » façon blimp : gros titre display + liens autres artistes */}
+      <section className="_row artist-related" aria-labelledby="artist-related">
+        <h2 id="artist-related" className="artist-related-title">Autres<br />artistes</h2>
+        <ul role="list">
+          {others.map((a) => (
+            <li key={a.id}>
+              <Link to={`/artiste/${a.id}`} className="artist-related-link">{a.name} →</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <p className="_row"><Link className="button" to="/catalogue">← Tous les artistes</Link></p>
     </>
   )
 }

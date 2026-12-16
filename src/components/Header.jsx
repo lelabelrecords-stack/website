@@ -6,7 +6,7 @@ import { ICONS } from './icons.jsx'
 // icon: null = entrée texte seule (comme la marque "Mad" chez mad.ac)
 const LINKS = [
   { to: '/', label: 'Accueil', end: true, icon: null },
-  { to: '/catalogue', label: 'Catalogue', icon: 'catalogue' },
+  { to: '/catalogue', label: 'Artists', icon: 'catalogue' },
   { to: '/agenda', label: 'Agenda & Actus', icon: 'agenda' },
   { to: '/radio', label: 'Le Label²', icon: 'radio' },
   { to: '/le-label', label: 'Le Label', icon: 'label' }

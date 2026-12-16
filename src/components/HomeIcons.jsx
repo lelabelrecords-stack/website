@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { ICONS } from './icons.jsx'
 
 const ITEMS = [
-  { to: '/catalogue', icon: 'catalogue', label: 'Catalogue' },
+  { to: '/catalogue', icon: 'catalogue', label: 'Artists' },
   { to: '/agenda', icon: 'agenda', label: 'Agenda & Actus' },
   { to: '/radio', icon: 'radio', label: 'Le Label²' },
   { to: '/le-label', icon: 'label', label: 'Le Label' }

@@ -44,6 +44,7 @@ export default function App() {
             <Route path="/presse" element={<Presse />} />
             {/* Redirections : ancienne arborescence -> 4 piliers */}
             <Route path="/artistes" element={<Navigate to="/catalogue" replace />} />
+            <Route path="/artists" element={<Navigate to="/catalogue" replace />} />
             <Route path="/sorties" element={<Navigate to="/catalogue" replace />} />
             <Route path="/evenements" element={<Navigate to="/agenda" replace />} />
             <Route path="/news" element={<Navigate to="/agenda" replace />} />
