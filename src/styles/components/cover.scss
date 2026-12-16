@@ -209,3 +209,29 @@
   line-height: 1;
   text-shadow: 0 0 0.35em rgb(0 0 0 / 0.55); // lisibilité sur les zones claires de la cover
 }
+
+// --- Hover cover image : l'image originale réapparaît (teinte + N&B levés) ---
+.cover-img {
+  transition: filter 0.3s ease;
+}
+
+.cover-tint {
+  transition: opacity 0.3s ease;
+}
+
+.cover-img-wrap:hover .cover-img,
+.cover-img-wrap:focus-within .cover-img {
+  filter: none; // couleurs d'origine
+}
+
+.cover-img-wrap:hover .cover-tint,
+.cover-img-wrap:focus-within .cover-tint {
+  opacity: 0; // voile accent retiré
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-img,
+  .cover-tint {
+    transition: none;
+  }
+}
