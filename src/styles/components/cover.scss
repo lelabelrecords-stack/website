@@ -201,10 +201,10 @@
   bottom: 0.5rem;
   right: 0.5rem;
   margin-left: 0;
-  padding: 0.15rem 0.4rem;
-  background-color: var(--bg);
-  color: var(--accent);
+  padding: 0.15rem 0.5rem;
+  background-color: var(--accent); // pastille pleine accent
+  color: #f9f4f4; // flèche quasi-blanche (contraste 4.9:1 sur #DB0000, AA large OK)
   border: solid $bw var(--accent);
-  font-size: 0.9rem;
+  font-size: 3em; // flèche très épaisse/visible
   line-height: 1;
 }
