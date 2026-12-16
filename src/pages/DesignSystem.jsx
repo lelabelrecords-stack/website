@@ -8,7 +8,6 @@ import Tab from '../components/ui/Tab.jsx'
 import Cover from '../components/ui/Cover.jsx'
 import Logo from '../components/ui/Logo.jsx'
 import ListItem from '../components/ui/ListItem.jsx'
-import Marquee from '../components/ui/Marquee.jsx'
 import BusinessCard from '../components/ui/BusinessCard.jsx'
 import vcards from '../../data/vcards.json'
 import { config } from '../data.js'
@@ -73,7 +72,7 @@ export default function DesignSystem() {
       <Hero title="Design system" sub="Contrat interne — visible uniquement en dev (npm run dev), non embarqué en prod : le DS public vit sur Storybook." />
       <p className="_row textsize-regular-lh-small">
         <strong>Le Label Records</strong> : label indépendant à Nîmes, co-dirigé par Christophe et Roxane —
-        ce DS existe pour que le site reste cohérent, accessible (WCAG AA) et économe (0 raster, 1 police inlinée, 0 traceur)
+        ce DS existe pour que le site reste cohérent, accessible (WCAG AA) et économe (SVG + covers webp auto-hébergées, 1 police inlinée, 0 traceur)
         au fil des ajouts. Une seule source de vérité : tokens → partials → primitives ui/ → Storybook.
       </p>
 
@@ -90,9 +89,9 @@ export default function DesignSystem() {
         <ul className="_row">
           <ListItem><strong>Clarté</strong> — un seul <code>h1</code> par page, texte en couleur d'accent sur fond uni, chaque élément a un rôle évident.</ListItem>
           <ListItem><strong>Cohérence</strong> — tout passe par les tokens et les primitives <code>ui/</code> ; aucune valeur en dur dans une page.</ListItem>
-          <ListItem><strong>Hiérarchie</strong> — la typographie fait le tri, niveaux h1→h4 sans saut : hero 900 géant (h1), h2 900 capitales ($fs-h2), h3 900 $fs-h3 1.25rem, h4 700, lead 900 fluide, corps 400, métadonnées small.</ListItem>
+          <ListItem><strong>Hiérarchie</strong> — la typographie fait le tri, niveaux h1→h4 sans saut : hero 900 géant (h1), h2 900 capitales ($fs-h2), h3 900 $fs-h3 1.125rem, h4 700, lead 900 fluide, corps 400, métadonnées small.</ListItem>
           <ListItem><strong>Accessibilité</strong> — WCAG AA : contraste mesuré, focus visible, clavier complet, ARIA sémantique, reduced-motion.</ListItem>
-          <ListItem><strong>Écoconception</strong> — 0 image raster, 1 police inlinée, 0 traceur, poids mini, compression edge.</ListItem>
+          <ListItem><strong>Écoconception</strong> — logo en SVG masque CSS, covers webp auto-hébergées (CSP <code>img-src 'self' data:</code>), 1 police inlinée, 0 traceur, poids mini, compression edge.</ListItem>
         </ul>
       </section>
 
@@ -138,15 +137,15 @@ export default function DesignSystem() {
         </p>
         <PropsTable
           rows={[
-            ['$fs-hero', 'clamp(3.5rem, 14vw, 12rem)', 'h1.hero-title — 1 par page, via <Hero>'],
-            ['$fs-lead', 'clamp(1.5rem, 3.2vw, 2.5rem)', 'chapô, via <Lead> (graisse 900, lh 1.15)'],
-            ['$fs-h2', 'clamp(1.5rem, 3.2vw, 2.5rem)', 'h2 — titre de section : graisse 900 $font-black, capitales, lh 1.1 (mise en évidence 100 % typographique, sans filet)'],
-            ['$fs-h3', '1.25rem', 'h3 — sous-section : graisse 900 $font-black, lh 1.15, sans capitales (reste sous le h2) ; h4 = 700 au niveau du corps'],
-            ['$fs-card-title', '1.25rem', 'intitulé des cartes produit (.release-title : 900, capitales)'],
-            ['$fs-image-label', 'clamp(1rem, 2.2vw, 1.75rem)', 'pastille Cover (.image-label : 900, capitales, ellipsis si trop long)'],
+            ['$fs-hero', 'clamp(3.5rem, 15vw, 13rem)', 'h1.hero-title — 1 par page, via <Hero>'],
+            ['$fs-lead', 'clamp(1.25rem, 2.6vw, 2rem)', 'chapô, via <Lead> (graisse 900, lh 1.15)'],
+            ['$fs-h2', 'clamp(1.25rem, 2.6vw, 2rem)', 'h2 — titre de section : graisse 900 $font-black, capitales, lh 1.1 (mise en évidence 100 % typographique, sans filet)'],
+            ['$fs-h3', '1.125rem', 'h3 — sous-section : graisse 900 $font-black, lh 1.15, sans capitales (reste sous le h2) ; h4 = 700 au niveau du corps'],
+            ['$fs-card-title', '1.125rem', 'intitulé des cartes produit (.release-title : 900, capitales)'],
+            ['$fs-image-label', 'clamp(0.9rem, 1.8vw, 1.4rem)', 'pastille Cover (.image-label : 900, capitales, ellipsis si trop long)'],
             ['$fs-regular', '1rem', 'corps de texte (lh $lh-regular 1.667)'],
-            ['$fs-marquee', '1.25rem', 'bandeau défilant (graisse 900, capitales)'],
-            ['$fs-small', '0.83333rem', 'métadonnées (0.667rem ≤ 767px), lh $lh-small 1.25']
+            ['$fs-marquee', '1.125rem', 'ARCHIVÉ — bandeau défilant (composant Marquee retiré du site, gardé pour référence)'],
+            ['$fs-small', '0.83333rem', 'métadonnées, lh $lh-small 1.25']
           ]}
         />
         <p className="hero-title _row">Hero title</p>
@@ -156,7 +155,7 @@ export default function DesignSystem() {
         <h4 className="__row">h4 — dernier niveau de titre (700, 1rem)</h4>
         <p className="__row">Paragraphe standard (Archivo 400, 1rem / 1.667).</p>
         <p className="__row textsize-regular-lh-small">textsize-regular-lh-small (1rem / 1.25).</p>
-        <p className="__row textsize-small">textsize-small (0.833rem / 1.25, 0.667rem sur mobile).</p>
+        <p className="__row textsize-small">textsize-small (0.83333rem / 1.25, identique sur mobile).</p>
         <Regles
           faire="choisir la taille dans l'échelle $fs-* et la graisse selon le rôle (900 = display uniquement)."
           eviter="aucune taille hors échelle, aucun font-size en dur, aucune deuxième police, aucun saut de niveau h1→h2→h3→h4."
@@ -199,7 +198,7 @@ export default function DesignSystem() {
         </ul>
         <Regles
           faire="tout visuel est un composant (Cover, Logo) ou un SVG vectoriel auto-hébergé."
-          eviter="aucune photo/JPG/PNG, aucun SVG externe, aucun <img> sans alternative textuelle équivalente."
+          eviter="aucun asset externe (CSP img-src 'self' data:) : seules les covers webp de /assets/covers/ sont des <img>, jamais de JPG/PNG embarqué, aucun <img> sans alternative textuelle équivalente."
         />
       </section>
 
@@ -211,7 +210,7 @@ export default function DesignSystem() {
           <ListItem><strong>Sources internes</strong> (masque CSS du site) : <a href="/assets/logo-contour-rouge.svg" download>logo-contour-rouge.svg</a> (<code>stroke: currentColor</code> → suit <code>var(--accent)</code>) · <a href="/assets/logo-contour-rouge-blanc.svg" download>logo-contour-rouge-blanc.svg</a> (blanc <code>#fff</code>, pour fond plein accent).</ListItem>
           <ListItem><strong>Variantes</strong> : rouge <code>#DB0000</code> sur blanc (défaut) · mono <code>#343434</code> (thème <code>data-theme</code>) · blanc sur fond accent (<code>.logo-svg--on-accent</code>). Dans le site, <code>&lt;Logo&gt;</code> suit <code>var(--accent)</code> via masque CSS.</ListItem>
           <ListItem><strong>Ratio</strong> : <code>viewBox 571.799 × 763.875</code>, toujours conservé (<code>aspect-ratio</code> dans logo.scss) — jamais de déformation.</ListItem>
-          <ListItem><strong>Éco</strong> : le site n'embarque que du SVG (0 raster). Les PNG du kit média ne sont téléchargés que sur demande (jamais chargés par les pages).</ListItem>
+          <ListItem><strong>Éco</strong> : le site n'embarque que du SVG + les covers webp. Les PNG du kit média ne sont téléchargés que sur demande (jamais chargés par les pages).</ListItem>
         </ul>
         <div className="flex-container _row">
           <div className="col-25 col-50-sp">
@@ -225,16 +224,19 @@ export default function DesignSystem() {
         </div>
         <Regles
           faire="dans le site : <Logo> uniquement. En externe (presse, partenaires) : télécharger le kit /assets/brand/ (2 couleurs × SVG/PNG), sur fond uni, ratio conservé."
-          eviter="aucune recoloration hors var(--accent)/#fff, aucune déformation, ombre, arrondi, rotation ou contour modifié — et aucun PNG/JPG."
+          eviter="aucune recoloration hors var(--accent)/#fff, aucune déformation, ombre, arrondi, rotation ou contour modifié — aucun PNG/JPG embarqué dans les pages (les PNG du kit /assets/brand/ ne servent qu'au téléchargement)."
         />
       </section>
 
       <section aria-labelledby="ds-motion" id="ds-motion" className="_row">
         <h2 id="ds-motion">Motion</h2>
         <ul className="_row">
-          <ListItem><strong>$dur = 0.2s</strong> : unique durée de transition (skip-link, hover).</ListItem>
-          <ListItem><strong>Marquee</strong> : 28s linéaire, en pause au survol/focus, arrêtée si <code>prefers-reduced-motion</code>.</ListItem>
+          <ListItem><strong>$dur = 0.2s</strong> : unique durée de transition de base (skip-link, hover boutons).</ListItem>
+          <ListItem><strong>Covers</strong> : l'image originale réapparaît au survol/focus en <strong>0.3s</strong> (duotone : grayscale + voile multiply levés), désactivé en reduced-motion.</ListItem>
+          <ListItem><strong>HomeIcons</strong> : burst radial de particules (canvas fixe éphémère, couleur <code>var(--accent)</code>) au survol de chaque icône, répété ~ toutes les 420 ms tant que le survol dure — désactivé si <code>prefers-reduced-motion</code>.</ListItem>
+          <ListItem><strong>Carte footer (home)</strong> : déplaçable au pointer (drag), double-clic pour recentrer.</ListItem>
           <ListItem><strong>Scroll</strong> : <code>scroll-behavior: smooth</code>, désactivé si reduced-motion ; règle globale qui neutralise toutes les animations sous reduced-motion.</ListItem>
+          <ListItem><em>Marquee archivé</em> : le composant <code>&lt;Marquee&gt;</code> (28s linéaire, pause au survol) n'est plus rendu sur le site depuis la refonte home.</ListItem>
         </ul>
         <Regles
           faire="toute animation passe par $dur ou une keyframe documentée, et respecte reduced-motion."
@@ -253,9 +255,9 @@ export default function DesignSystem() {
             ['$gut', '25px (12.5px ≤ $sp)', 'gouttière de la grille'],
             ['$cols', 'liste 10…100', 'génère .col-10…100 + suffixes de breakpoints'],
             ['$spaces', 'map 6 paliers', 'génère .row (50px) … ._____row (5px) en padding-top'],
-            ['$fs-hero / $fs-h2 / $fs-h3 / $fs-lead / $fs-regular / $fs-marquee / $fs-card-title / $fs-image-label / $fs-small', 'clamp / rem', 'échelle typographique (voir Typographie)'],
+            ['$fs-hero / $fs-h2 / $fs-h3 / $fs-lead / $fs-regular / $fs-card-title / $fs-image-label / $fs-small (+ $fs-marquee archivé)', 'clamp / rem', 'échelle typographique (voir Typographie)'],
             ['$lh-regular / $lh-small', 'rem', '1.667rem / 1.25rem'],
-            ['$bw', '1px', 'unique épaisseur de filet (cadres : Cover, boutons, pastille ; focus 2px) — aucun <hr>, aucun filet de liste'],
+            ['$bw', '1px', 'unique épaisseur de filet (cadres : Cover, boutons, pastille) — aucun <hr>, aucun filet de liste ; focus-visible : outline 2px + offset 2px'],
             ['$radius', '0', 'aucun arrondi, partout'],
             ['$z-header / $z-menu / $z-actions / $z-skip', '40 / 50 / 60 / 100', 'ordre des couches'],
             ['$dur', '0.2s', 'unique durée de transition']
@@ -385,24 +387,43 @@ export default function DesignSystem() {
         ]} />
         <Code>{'<Logo />\n<Logo className="header-logo" />'}</Code>
 
-        <h3 className="_row">Marquee</h3>
-        <Marquee text="Exemple de marquee · Le Label Records" />
-        <PropsTable rows={[['text', 'string', 'contenu répété 2× pour la boucle, aria-hidden="true"']]} />
-        <Code>{'<Marquee text="KØRROBOR · Montevideo · Le Label² · Nîmes" />'}</Code>
+        <h3 className="_row">HomeIcons (nav icônes de l'accueil)</h3>
+        <p className="__row textsize-small">
+          4 liens-icônes SVG inline (Accueil en texte seul, Artists, Agenda &amp; Actus, Le Label², Le Label — /catalogue s'appelle
+          <strong>Artists</strong>), rangée à espacement égal (140px desktop, grille 2×2 de 112px centrée sur mobile),
+          <strong>burst de particules</strong> au survol (canvas fixe z-90, <code>aria-hidden="true"</code>, pointer-events none).
+        </p>
+        <Code>{'<HomeIcons /> — src/components/HomeIcons.jsx (accueil uniquement)'}</Code>
+
+        <h3 className="_row">DemoForm (formulaire de démo /le-label/demo)</h3>
+        <PropsTable rows={[
+          ['endpoint', 'string', "VITE_DEMO_FORM_URL || https://demo.le-label.org (Worker Cloudflare → stockage R2 UE + e-mail de confirmation Brevo)"],
+          ['—', '—', "tous les champs obligatoires (artiste, e-mail, teaser ≥ 50 car., lien, fichier ≤ 50 Mo), labels explicites + required, statut aria-live, honeypot anti-spam, messages succès/erreur avec référence"]
+        ]} />
+        <Code>{'<DemoForm /> — src/components/DemoForm.jsx'}</Code>
+
+        <h3 className="_row">Marquee (archivé)</h3>
+        <p className="__row textsize-small">
+          Composant conservé dans <code>ui/</code> mais <strong>plus rendu sur le site</strong> depuis la refonte home (2026-12) :
+          boucle 28s linéaire, pause au survol/focus, arrêtée en reduced-motion, contenu <code>aria-hidden="true"</code>.
+        </p>
 
         <h3 className="_row">Header</h3>
         <p className="__row textsize-small">
-          Sticky, <strong>aucune nav en ligne</strong> : navigation uniquement via le bouton
-          <code>Menu</code> (<code>.button.nav-toggle</code>, toutes tailles) qui ouvre le menu plein écran
-          (<code>.site-nav.is-open</code>) en dialog modal (<code>role="dialog" aria-modal="true"</code>, page et footer
-          <code>inert</code>, Échap ferme, focus sur le 1<sup>er</sup> lien puis rendu au bouton Menu).
-          Au scroll, le header affiche la marque (<code>.header-brand</code> = logo + « Le Label Records »,
-          classe <code>is-scrolled</code> posée par <code>Header.jsx</code> ; nom masqué ≤ 767px).
-          Bouton thème « Passer en mono / rouge » à droite (pastille = couleur cible via <code>--toggle-target</code>, <code>aria-pressed</code>) ; au survol/focus, fond = couleur cible et texte = <code>var(--on-accent)</code>.
+          Sticky, <strong>sans border-bottom</strong> (toutes pages). Deux navigations : <strong>fil d'ariane en ligne</strong>
+          (<code>.breadcrumb-nav</code> : boutons icône 20px + libellé, page active remplie avec <code>aria-current="page"</code>,
+          visible sur desktop, caché ≤ $sp où le menu plein écran suffit) et <strong>menu plein écran</strong> sur mobile
+          (bouton <code>Menu</code> → <code>.site-nav.is-open</code>, dialog modal <code>role="dialog" aria-modal="true"</code>,
+          page et footer <code>inert</code>, Échap ferme, focus sur le 1<sup>er</sup> lien puis rendu au bouton).
+          <strong>Marque absente sur la home</strong> : <code>.header-brand</code> (logo + « Le Label Records ») n'est rendue
+          que sur les pages internes (<code>!isHome</code> + classe <code>header--home</code> dans <code>Header.jsx</code>) ;
+          seuil de scroll fixe <code>scrollY &gt; 120</code> (classe <code>is-scrolled</code>, aucune lecture de métriques de layout).
+          Bouton thème « Passer en mono / rouge » à droite : pastille = couleur cible (<code>--toggle-target</code>),
+          <code>aria-pressed</code>, aria-label contenant le texte visible ; au survol/focus, fond = couleur cible et texte = <code>var(--on-accent)</code>.
         </p>
 
         <h3 className="_row">Footer</h3>
-        <p className="__row textsize-small">Fond plein accent, texte on-accent, <strong>compact</strong> : padding 2.08333rem (1.5rem ≤ 767px), deux colonnes équilibrées — nav du site en lignes resserrées (<code>.footer-nav ul</code> flex wrap, gap 5px 20px) à gauche, 3 lignes à droite (<code>.footer-info</code> : « nom — baseline » / adresse · email / liens externes depuis <code>config.social</code> + « Design system ↗ » depuis <code>config.design_system_url</code> — au même niveau que les autres liens), puis <code>.footer-bottom</code> (© + mention éco seulement). Focus ring adapté (<code>#footer :focus-visible</code>). Masqué à l’impression (<code>print.css</code>).</p>
+        <p className="__row textsize-small"><strong>Inversé</strong> : fond <code>var(--bg)</code>, filet supérieur accent, liens en <code>var(--accent)</code> — plus de fond plein rouge. <strong>Compact</strong> : padding 2.08333rem (1.5rem ≤ 767px), deux colonnes équilibrées — nav en lignes resserrées à gauche, infos à droite (<code>.footer-info</code> : nom — baseline / adresse · email / liens externes depuis <code>config.social</code> + « Design system ↗ »), puis <code>.footer-bottom</code> (© + mention éco). <strong>Sur la home uniquement</strong> : la carte (<code>.footer-card--home</code>) est <strong>fixed en bas à droite</strong> (right 2.5rem / bottom 1.5rem ; mobile right 1rem / bottom 1rem), déplaçable au pointer (drag), double-clic pour recentrer ; la description reste masquée tant que « + Contacts &amp; infos » n'est pas déplié (<code>aria-expanded</code>, <code>.is-expanded</code>). Focus ring adapté (<code>#footer :focus-visible</code>). Masqué à l’impression (<code>print.css</code>).</p>
       </section>
 
       <section aria-labelledby="ds-patterns" id="ds-patterns" className="_row">
@@ -415,11 +436,10 @@ export default function DesignSystem() {
           <ListItem><strong>Page artiste</strong> (<code>/artiste/:id</code>) : hero méta + h1 <code>clamp(3rem, 9vw, 8rem)</code> + cover 380px (même taille que la carte artiste), « Artist Info » (dl 3 col), bio, sorties, « Autres artistes » en h2.</ListItem>
           <ListItem><strong>Agenda</strong> : mod grid <code>.agenda-grid</code> 3 col (1 col mobile), mêmes cartes ; « Passés » = <code>.agenda-grid--past</code> 4 col, petites cartes <strong>sans visuel</strong>.</ListItem>
           <ListItem><strong>Dépôt de démo</strong> (<code>/le-label/demo</code>) : formulaire 100 % obligatoire (artiste, e-mail, teaser ≥ 50 car., lien, fichier ≤ 50 Mo), labels + required + <code>aria-live</code> statut + honeypot ; envoi vers Worker Cloudflare (R2 UE, mail de confirmation Brevo).</ListItem>
-          <ListItem><strong>Ancienne carte produit</strong> : <code>Cover</code> 2:3 (pastille = artiste) + intitulé <code>.release-title</code> (« titre / artiste », 900 capitales $fs-card-title 1.25rem) + méta « type · date » + <code>.release-links</code> en <code>&lt;Button&gt;</code>.</ListItem>
-                    <ListItem><strong>Accueil (2026-12)</strong> : hero wordmark géant (marge 3rem desktop / 2rem mobile, 13vw mobile) + nav 4 icônes (140px desktop, 2×2 112px mobile, espacement égal, explosion de particules au hover — désactivée en reduced-motion) + carte footer déplaçable compacte (fixed bottom-left home).</ListItem>
-          <ListItem><strong>Accueil (archive)</strong> : <code>&lt;Hero&gt;</code> avec <code>actions</code> (CTA) → marquee → fil d'actus (onglets, <code>flex-wrap</code> donc jamais de débordement mobile) → section « Sorties » titrée en h2 visible (<code>aria-labelledby="home-sorties"</code>) + 3 dernières sorties → bloc radio en 3 colonnes (<code>col-33</code>). Le logo latéral reste visible partout, y compris sur l'accueil (coexiste avec le h1 du hero) ; au scroll, le header affiche en plus la marque compacte.</ListItem>
+                    <ListItem><strong>Accueil (2026-12)</strong> : hero wordmark géant (marge 3rem desktop / 2rem mobile, 13vw mobile) + nav 4 icônes (140px desktop, 2×2 112px mobile, espacement égal, explosion de particules au hover — désactivée en reduced-motion) + carte footer déplaçable compacte (fixed bottom-RIGHT home).</ListItem>
+          <ListItem><strong>Accueil (archive)</strong> : <code>&lt;Hero&gt;</code> avec <code>actions</code> (CTA) → fil d'actus (onglets, <code>flex-wrap</code> donc jamais de débordement mobile) → section « Sorties » titrée en h2 visible (<code>aria-labelledby="home-sorties"</code>) + 3 dernières sorties → bloc radio en 3 colonnes (<code>col-33</code>). La marque du header est masquée sur l’accueil (le hero porte déjà le wordmark).</ListItem>
           <ListItem><strong>Événements</strong> : sections « Prochains » / « Passés » (<code>upcomingEvents</code> / <code>pastEvents</code>) ; libellé de lien explicite via <code>eventLinkLabel</code> (« Billetterie » pour un concert, « Infos » sinon, <code>linkLabel</code> pour surcharger).</ListItem>
-          <ListItem><strong>Radio</strong> : antennes en 3 colonnes (<code>flex-container</code> + <code>col-33 col-100-sp</code>, comme le bloc radio de l’accueil), bouton « Écouter sur &lt;diffuseur&gt; » par antenne ; la liste des épisodes est aussi en 3 colonnes ; épisode avec <code>link</code> → bouton « Écouter l’épisode ».</ListItem>
+          <ListItem><strong>Radio</strong> : antennes en 3 colonnes (<code>flex-container</code> + <code>col-33 col-100-sp</code>, comme le bloc radio de l’accueil), bouton « Écouter sur &lt;diffuseur&gt; » par antenne ; les épisodes sont des cartes <code>.agenda-grid</code> (même pattern que l’agenda) avec cover <code>covers['radio:N']</code> + <code>AudioPlayer</code> (bouton « Écouter l’épisode » / lien externe).</ListItem>
           <ListItem><strong>Liens externes</strong> : <code>target="_blank"</code> + <code>rel="noopener noreferrer"</code> + ↗ automatique.</ListItem>
         </ul>
       </section>
@@ -434,36 +454,39 @@ export default function DesignSystem() {
           <ListItem><strong>Dates</strong> : format fr-FR, « À venir » sans date ; tri chronologique inverse, les sans-date en dernier.</ListItem>
           <ListItem><strong>Contenu éditable</strong> : tout vient des JSON de <code>data/</code> (filtrés par <code>visible()</code>), jamais en dur dans les pages.</ListItem>
           <ListItem><strong>Liens descriptifs</strong> : le texte du lien dit l'action, jamais d'URL nue.</ListItem>
+          <ListItem><strong>Liens externes explicites</strong> : badge ↗ + « (s'ouvre dans un nouvel onglet) » en aria-label / sr-only (<code>Button</code> ajoute le sr-only automatiquement) ; libellés du type « Lire l'actu « … » ».</ListItem>
+          <ListItem><strong>Jamais de lien vers le site lui-même</strong> : un lien interne sans plus-value est retiré (champ lien vidé dans Notion + data).</ListItem>
         </ul>
       </section>
 
       <section aria-labelledby="ds-a11y" id="ds-a11y" className="_row">
         <h2 id="ds-a11y">Accessibilité (checklist WCAG AA)</h2>
         <ul className="_row">
-          <ListItem>Landmarks : <code>header / nav aria-label / main#main / aside aria-label / footer</code> + skip-link « Aller au contenu » vers <code>#main tabIndex={-1}</code>.</ListItem>
+          <ListItem>Landmarks : <code>header / nav aria-label / main#main / footer</code> (pas d'aside) + skip-link « Aller au contenu » vers <code>#main tabIndex={-1}</code>.</ListItem>
           <ListItem>1 seul <code>h1.hero-title</code> par page ; sections nommées (<code>aria-labelledby</code>). ; hiérarchie h1→h4 respectée, sans saut de niveau.</ListItem>
-          <ListItem><code>:focus-visible</code> partout (outline 2px, couleur adaptée dans le footer) ; cibles ≥ 24px.</ListItem>
+          <ListItem><code>:focus-visible</code> partout (outline 2px + offset 2px, couleur adaptée dans le footer) ; cibles ≥ 24px.</ListItem>
           <ListItem>Contraste : accent/bg 5.23:1 (AA), mono/bg 12.45:1 (AAA).</ListItem>
           <ListItem>Clavier complet : menu (focus 1<sup>er</sup> lien, Échap, retour du focus, <code>inert</code> derrière), onglets (roving tabindex + flèches), tous les liens atteignables.</ListItem>
           <ListItem>États exposés uniquement en ARIA : <code>aria-current / aria-selected / aria-pressed / aria-expanded / aria-modal</code>.</ListItem>
-          <ListItem><code>prefers-reduced-motion</code> respecté globalement (animations, scroll, marquee).</ListItem>
-          <ListItem>Contenus décoratifs masqués : marquee <code>aria-hidden</code>, logo du header <code>aria-hidden</code> (nom visible à côté).</ListItem>
-          <ListItem>Liens externes signalés visuellement : ↗ automatique sur <code>target="_blank"</code>.</ListItem>
+          <ListItem><code>prefers-reduced-motion</code> respecté globalement (animations, scroll, burst de particules, transition 0.3s des covers).</ListItem>
+          <ListItem>Contenus décoratifs masqués : canvas de particules <code>aria-hidden</code>, logo <code>aria-hidden</code> (nom visible à côté).</ListItem>
+          <ListItem>Liens externes : ↗ automatique sur <code>target="_blank"</code> + « (s'ouvre dans un nouvel onglet) » en aria-label / sr-only ; sur les covers, badge ↗ coin bas-droite (fond transparent, #f9f4f4 + text-shadow pour le contraste sur le duotone).</ListItem>
           <ListItem>0 cookie / 0 traceur ; préférence de thème en localStorage uniquement.</ListItem>
-          <ListItem>Vérification continue : panneau <strong>a11y (axe)</strong> dans Storybook sur chaque story.</ListItem>
+          <ListItem>Formulaires : labels explicites, champs obligatoires (<code>required</code>), <code>aria-describedby</code>, statut <code>aria-live</code>, honeypot, message succès/erreur avec référence.</ListItem>
+          <ListItem>Audit <strong>axe-core 2026-12-16</strong> : 0 violation sur les 9 pages (dernier correctif : aria-label du toggle thème aligné sur son texte visible). Panneau <strong>a11y (axe)</strong> dans Storybook sur chaque story.</ListItem>
         </ul>
       </section>
 
       <section aria-labelledby="ds-eco" id="ds-eco" className="_row">
         <h2 id="ds-eco">Écoconception &amp; perf</h2>
         <ul className="_row">
-          <ListItem><strong>Zéro image raster</strong> : logo SVG en masque CSS (suit le thème), pochettes typographiques, SVG minifiés (svgo).</ListItem>
+          <ListItem><strong>Visuels 100 % auto-hébergés</strong> : logo SVG en masque CSS (suit le thème) ; covers réelles en webp compressé dans <code>public/assets/covers/</code> (CSP <code>img-src 'self' data:</code>, <code>loading="lazy"</code>, rendu duotone en CSS donc un seul asset) ; fallback tramé bichromie 0 poids ; SVG minifiés (svgo).</ListItem>
           <ListItem><strong>1 seule police</strong> : Archivo Variable latin, inlinée en data URI dans le CSS au build (<code>assetsInlineLimit: 64 Ko</code>) — aucune requête font, donc aucune ressource « compressible » à signaler (RWEB_0076). Garde-fou CI : <code>scripts/budget.mjs</code> échoue si un fichier <code>.woff2/.woff/.ttf/.otf/.eot</code> est présent dans <code>dist/</code>.</ListItem>
           <ListItem><strong>Zéro traceur / cookie / mesure d'audience</strong> ; le choix de thème reste en localStorage côté client.</ListItem>
           <ListItem><strong>Tout est auto-hébergé</strong> (CSS, JS, police, SVG) : aucune requête externe au runtime.</ListItem>
           <ListItem><strong>Compression</strong> (RWEB_0076) : gzip/brotli automatique à l'edge Cloudflare Pages sur tout le texte (HTML, CSS, JS, SVG, XML, txt) ; assets minifiés par Vite ; jamais de fichier police servi séparément (data URI).</ListItem>
           <ListItem><strong>Impression</strong> (RWEB_0031) : <code>public/print.css</code> lié par <code>&lt;link rel="stylesheet" media="print"&gt;</code> dans <code>index.html</code> — masque header, footer, barre latérale, menu plein écran, boutons et images ; contenu en noir sur blanc, sans fond (économie d'encre).</ListItem>
-          <ListItem><strong>Budget de poids</strong> (build prod) : JS ≈ 95 Ko gzip, CSS ≈ 39 Ko gzip (police incluse), HTML ≈ 1 Ko ; dist ≈ 460 Ko.</ListItem>
+          <ListItem><strong>Budget de poids</strong> (build prod) : Budgets 2026-12-16 (build prod) : JS 96,0 Ko gzip (limite 100), CSS 40,6 Ko gzip (limite 45, police incluse), HTML 1,1 Ko (limite 4), dist 516,3 Ko brut (limite 520) — <code>npm run test:budget</code>.</ListItem>
           <ListItem><strong>Sécurité</strong> : <code>_headers</code> — CSP strict, HSTS, nosniff, frame-ancestors 'none' ; <code>security.txt</code> (RFC 9116) ; <code>npm audit</code> bloquant en CI (0 vulnérabilité).</ListItem>
           <ListItem><strong>CI bloquante</strong> : budgets de poids (<code>scripts/budget.mjs</code>), tests Storybook (addon-vitest + play), Lighthouse + budgets (<code>lighthouse-budget.json</code> : 0 font externe, 0 third-party).</ListItem>
         </ul>

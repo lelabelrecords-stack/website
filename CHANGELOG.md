@@ -13,6 +13,16 @@
 
 Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sémantique.
 
+## 2026-12-16 — Design system : passe complète de cohérence
+
+- Page `/design-system` (dev-only) réalignée sur le site réel, section par section : valeurs typographiques exactes de `tokens.scss` ($fs-hero 15vw/13rem, $fs-h2/lead 1.25–2rem, $fs-h3/card-title 1.125rem, $fs-image-label, $fs-small sans réduction mobile), **$fs-marquee marqué archivé**.
+- **Motion** : Marquee retiré, remplacé par burst de particules HomeIcons (~420 ms, var(--accent), reduced-motion), hover covers 0.3s (duotone → original), drag de la carte footer ; règle globale reduced-motion conservée.
+- **Composants** : blocs HomeIcons et DemoForm documentés (props, accessibilité, endpoint Worker) ; bloc Marquee conservé mais marqué archivé ; story Storybook annotée « archivé ».
+- **Header/Footer** : description à jour (pas de border-bottom, fil d'ariane desktop + menu plein écran mobile, marque absente sur la home, seuil scroll fixe 120px ; footer inversé, carte home fixed **bas-droite** déplaçable).
+- **Patterns** : doublon « ancienne carte 2:3 » supprimé, accueil archive sans marquee, Radio = cartes agenda-grid avec `radio:N`, dépôt démo documenté.
+- **Voix** : liens externes explicites (↗ + « nouvel onglet »), libellés descriptifs, plus de self-link. **A11y** : plus d'aside, focus 2px+offset, canvas aria-hidden, formulaires (labels/required/aria-live/honeypot), audit axe 0 violation 2026-12-16. **Éco** : covers webp auto-hébergées (CSP 'self'), budgets réels 2026-12-16 (JS 96,0/100 Ko, CSS 40,6/45, HTML 1,1/4, dist 516,3/520 Ko).
+- Vérifié : `npm run build` OK, `npm run test:budget` OK, `npm run build-storybook` OK.
+
 ## 2026-12-16 — Audit a11y/éco/UX + pages Artistes + covers réelles + formulaire démo
 
 ### Ajouté
