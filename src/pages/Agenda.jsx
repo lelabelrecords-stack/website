@@ -1,15 +1,20 @@
 import { useState } from 'react'
 import { usePageMeta, useJsonLd } from '../seo.js'
-import { news, evenements, formatDate, upcomingEvents, pastEvents, eventLinkLabel, byDateDesc } from '../data.js'
+import { news, evenements, artistes, covers, formatDate, upcomingEvents, pastEvents, eventLinkLabel, byDateDesc } from '../data.js'
 import Hero from '../components/ui/Hero.jsx'
 import Lead from '../components/ui/Lead.jsx'
 import Tab from '../components/ui/Tab.jsx'
 import Label from '../components/ui/Label.jsx'
-import ListItem from '../components/ui/ListItem.jsx'
 import Button from '../components/ui/Button.jsx'
+import Cover from '../components/ui/Cover.jsx'
 
 const isRadioItem = (n) =>
   /label\u00b2|\u00e9pisode|radio/i.test(`${n.title} ${n.text}`) || /rayvox|raje|radioalliance/i.test(n.link || '')
+
+
+// artiste mentionné dans le titre -> son visuel (sinon pochette tramée avec le titre)
+const artistOf = (item) =>
+  artistes.find((a) => (item.title || '').toLowerCase().includes(a.name.toLowerCase()))
 
 const FILTERS = [
   { id: 'tous', label: 'Tous' },
@@ -62,22 +67,34 @@ export default function Agenda() {
     return f.kind === 'news' && !isRadioItem(f.item)
   })
 
-  const renderItem = ({ kind, date, item }) => (
-    <ListItem className="col-33 col-100-sp" key={`${kind}-${item.title}-${date || 'tba'}`}>
-      <p className="list-date">
-        {formatDate(date) || 'À venir'} — <Label>{kind === 'news' ? 'Actu' : item.type}</Label>{' '}
-        {item.link && (
-          <Button href={item.link} target="_blank" rel="noopener noreferrer">
-            {kind === 'news' ? `Lire l'actu « ${item.title} »` : eventLinkLabel(item)}
-          </Button>
-        )}
-      </p>
-      <h3 className="__row">{item.title}</h3>
-      <p className="__row textsize-regular-lh-small">
-        {kind === 'news' ? item.text : `${item.lieu}, ${item.ville}`}
-      </p>
-    </ListItem>
-  )
+  const renderItem = ({ kind, date, item }) => {
+    const artist = artistOf(item)
+    return (
+      <li className="agenda-card" key={`${kind}-${item.title}-${date || 'tba'}`}>
+        <article className="agenda-card-inner">
+          <header className="agenda-card-header">
+            <p className="agenda-card-meta">
+              {formatDate(date) || 'À venir'} — <Label>{kind === 'news' ? 'Actu' : item.type}</Label>
+            </p>
+            <h3 className="agenda-card-title">{item.title}</h3>
+          </header>
+          <footer className="agenda-card-footer">
+            <p className="agenda-card-desc textsize-small">
+              {kind === 'news' ? item.text : `${item.lieu}, ${item.ville}`}
+            </p>
+            {item.link && (
+              <p className="agenda-card-link">
+                <Button href={item.link} target="_blank" rel="noopener noreferrer">
+                  {kind === 'news' ? 'Lire l’actu' : eventLinkLabel(item)}
+                </Button>
+              </p>
+            )}
+            <Cover label={artist ? artist.name : item.title} image={artist ? covers[`artist:${artist.id}`] || null : null} />
+          </footer>
+        </article>
+      </li>
+    )
+  }
 
   return (
     <>
@@ -93,21 +110,31 @@ export default function Agenda() {
       </div>
       {/* h2 masqué pour l'ordre des titres (H1 → H2 → H3 des items) ; pas de role="tabpanel" sur le <ul> (role interdit, casse la sémantique de liste) */}
       <h2 className="visually-hidden">À venir</h2>
-      <ul className="flex-container _row feed-list" id="agenda-feed">
+      <ul className="agenda-grid _row" id="agenda-feed" role="list">
         {filtered.map(renderItem)}
       </ul>
 
       {past.length > 0 && (
         <>
           <h2 className="_row">Passés</h2>
-          <ul className="flex-container _row">
-            {past.map((e) => (
-              <ListItem className="col-33 col-100-sp" key={`past-${e.title}-${e.date || 'tba'}`}>
-                <p className="list-date">{formatDate(e.date)}</p>
-                <h3 className="__row">{e.title}</h3>
-                <p className="__row textsize-regular-lh-small">{e.lieu}, {e.ville} — <Label>{e.type}</Label></p>
-              </ListItem>
-            ))}
+          <ul className="agenda-grid _row" role="list">
+            {past.map((e) => {
+              const artist = artistOf(e)
+              return (
+                <li className="agenda-card" key={`past-${e.title}-${e.date || 'tba'}`}>
+                  <article className="agenda-card-inner">
+                    <header className="agenda-card-header">
+                      <p className="agenda-card-meta">{formatDate(e.date)} — <Label>{e.type}</Label></p>
+                      <h3 className="agenda-card-title">{e.title}</h3>
+                    </header>
+                    <footer className="agenda-card-footer">
+                      <p className="agenda-card-desc textsize-small">{e.lieu}, {e.ville}</p>
+                      <Cover label={artist ? artist.name : e.title} image={artist ? covers[`artist:${artist.id}`] || null : null} />
+                    </footer>
+                  </article>
+                </li>
+              )
+            })}
           </ul>
         </>
       )}

@@ -216,8 +216,8 @@
   font-family: $font-black;
   font-weight: 900;
   text-transform: uppercase;
-  font-size: $fs-hero;
-  line-height: 0.95;
+  font-size: $fs-h2; // c'est un h2 : taille h2, pas display hero
+  line-height: 1.05;
   margin: 0 0 1rem;
 }
 
@@ -252,9 +252,15 @@
 }
 
 // --- Ajustements page artiste / artists ---
-// h1 de la page artiste aussi grand que le titre « Autres artistes » ($fs-hero)
+// h1 de la page artiste : grand mais raisonnable (sinon il pousse le visuel à droite),
+// taille homogène pour tous les artistes
 .artist-hero .hero-title--page {
-  font-size: $fs-hero;
+  font-size: clamp(3rem, 9vw, 8rem);
+}
+
+.artist-hero-text {
+  flex: 1 1 auto;
+  min-width: 0; // autorise le retour à la ligne du nom, le visuel garde sa place à droite
 }
 
 // les cartes Sorties ont le même filet haut que les cartes artiste,
@@ -267,4 +273,62 @@
 .release {
   // vraie séparation entre les lignes de cartes (les marges des items flex ne collapsent pas)
   margin-bottom: 2.5rem;
+}
+
+// --- Agenda : mod grid façon blimp (yearofrelease) — cartes avec meta+titre haut, desc + visuel carré bas ---
+.agenda-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+}
+
+.agenda-card-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.agenda-card-header {
+  border-top: $bw solid var(--accent);
+  padding-top: 0.75rem;
+}
+
+.agenda-card-meta {
+  font-size: $fs-small;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin: 0 0 0.5rem;
+}
+
+.agenda-card-title {
+  font-family: $font-black;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: $fs-h3;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.agenda-card-footer {
+  margin-top: 1rem;
+}
+
+.agenda-card-desc {
+  margin: 0 0 0.75rem;
+}
+
+.agenda-card-link {
+  margin: 0 0 0.75rem;
+}
+
+@media (max-width: $sp) {
+  .agenda-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
 }
