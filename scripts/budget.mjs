@@ -3,7 +3,9 @@ import { join } from 'path'
 import { gzipSync } from 'zlib'
 
 const dist = 'dist'
-const files = readdirSync(join(dist, 'assets')).map((f) => join(dist, 'assets', f))
+const files = readdirSync(join(dist, 'assets'), { withFileTypes: true })
+  .filter((e) => e.isFile())
+  .map((e) => join(dist, 'assets', e.name))
 const gz = (b) => gzipSync(b, { level: 9 }).length
 let js = 0, css = 0, other = 0, total = 0
 for (const f of files) {
