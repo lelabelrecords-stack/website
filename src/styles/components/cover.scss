@@ -202,9 +202,10 @@
   right: 0.5rem;
   margin-left: 0;
   padding: 0.15rem 0.5rem;
-  background-color: var(--accent); // pastille pleine accent
-  color: #f9f4f4; // flèche quasi-blanche (contraste 4.9:1 sur #DB0000, AA large OK)
-  border: solid $bw var(--accent);
+  background-color: transparent; // pas de pastille : la flèche blanche se lit directement sur la cover (duotone rouge/noir)
+  color: #f9f4f4; // contraste OK sur les covers teintées (rouge 4.8:1 / noir ~18:1)
+  border: none;
   font-size: 3em; // flèche très épaisse/visible
   line-height: 1;
+  text-shadow: 0 0 0.35em rgb(0 0 0 / 0.55); // lisibilité sur les zones claires de la cover
 }
