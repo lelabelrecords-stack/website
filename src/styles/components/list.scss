@@ -261,4 +261,7 @@
 .release {
   border-top: $bw solid var(--accent);
   padding-top: 0.75rem;
+  // vraie séparation entre les lignes de cartes (les marges des items flex ne collapsent pas,
+  // contrairement au margin-bottom du bloc texte interne qui sortait de la carte)
+  margin-bottom: 2.5rem;
 }
