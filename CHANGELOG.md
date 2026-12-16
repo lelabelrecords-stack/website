@@ -13,6 +13,11 @@
 
 Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sémantique.
 
+## 2026-12-16 — DS : section « Déclinaison mobile (≤ 767px) »
+
+- Nouvelle section récapitulative après « Grille & espacements » : gouttière 12.5px, grilles de cartes en 1 colonne (gap 2.5rem conservé), textsize-small 0.66667rem, wordmark home 13vw + marge 2rem, header sans fil d'ariane (menu plein écran, nom de marque masqué), home en icônes 2×2 de 112px, carte footer home en 1rem/1rem, règle de test 375px. Entrée ajoutée au sommaire.
+- Correction en passant : la ligne typo du DS disait « textsize-small identique sur mobile » — faux, il est bien réduit à 0.66667rem ≤ 767px (corrigé dans Typographie et Tokens).
+
 ## 2026-12-16 — Design system : bible graphique complète
 
 - Le DS (`/design-system`, dev-only) devient la **bible graphique / charte du label**, avec 5 nouvelles sections : **Règles d'usage du logo** (espace de protection 25 % de la hauteur, taille min 24px/15mm, fonds autorisés, interdits, favicon & OG), **Iconographie** (les 4 icônes 80×80 rendues en live depuis `icons.jsx`, règles currentColor/aria-hidden/badge ↗), **États & interactions** (table repos/survol/focus/actif/désactivé/cover + cibles ≥ 24px, souris = clavier), **Anatomie des cartes** (artiste, agenda/actu/épisode, sortie — border-top sur le lien cover, 2.5rem, grilles 3 col), **Formulaires** (labels, required, aria-live, honeypot, focus erreur, spec DemoForm), **Fichiers, nommage & kit média** (arborescence /assets, clés covers.json, kebab-case, pas de hotlink).

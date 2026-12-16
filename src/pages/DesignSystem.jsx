@@ -46,6 +46,7 @@ const TOC = [
   ['ds-couleur', 'Couleur'],
   ['ds-typo', 'Typographie'],
   ['ds-grille', 'Grille & espacements'],
+  ['ds-mobile', 'Déclinaison mobile (≤ 767px)'],
   ['ds-visuels', 'Visuels'],
   ['ds-marque', 'Marque (logo)'],
   ['ds-icones', 'Iconographie'],
@@ -150,7 +151,7 @@ export default function DesignSystem() {
             ['$fs-card-title', '1.125rem', 'intitulé des cartes produit (.release-title : 900, capitales)'],
             ['$fs-image-label', 'clamp(0.9rem, 1.8vw, 1.4rem)', 'pastille Cover (.image-label : 900, capitales, ellipsis si trop long)'],
             ['$fs-regular', '1rem', 'corps de texte (lh $lh-regular 1.667)'],
-            ['$fs-small', '0.83333rem', 'métadonnées, lh $lh-small 1.25']
+            ['$fs-small', '0.83333rem', 'métadonnées, lh $lh-small 1.25 (0.66667rem / 1.08333 ≤ 767px via .textsize-small)']
           ]}
         />
         <p className="hero-title _row">Hero title</p>
@@ -160,7 +161,7 @@ export default function DesignSystem() {
         <h4 className="__row">h4 — dernier niveau de titre (700, 1rem)</h4>
         <p className="__row">Paragraphe standard (Archivo 400, 1rem / 1.667).</p>
         <p className="__row textsize-regular-lh-small">textsize-regular-lh-small (1rem / 1.25).</p>
-        <p className="__row textsize-small">textsize-small (0.83333rem / 1.25, identique sur mobile).</p>
+        <p className="__row textsize-small">textsize-small (0.83333rem / 1.25, 0.66667rem / 1.08333 ≤ 767px).</p>
         <Regles
           faire="choisir la taille dans l'échelle $fs-* et la graisse selon le rôle (900 = display uniquement)."
           eviter="aucune taille hors échelle, aucun font-size en dur, aucune deuxième police, aucun saut de niveau h1→h2→h3→h4."
@@ -189,6 +190,20 @@ export default function DesignSystem() {
           faire="espacer exclusivement avec les classes de $spaces posées sur le bloc suivant (section._row…), poser la grille avec .flex-container + .col-*."
           eviter="aucun margin/padding custom en px, aucun <hr> du tout (ni filet ni espaceur), aucune grille parallèle."
         />
+      </section>
+
+      <section aria-labelledby="ds-mobile" id="ds-mobile" className="_row">
+        <h2 id="ds-mobile">Déclinaison mobile (≤ 767px, $sp)</h2>
+        <p className="_row textsize-small">Récapitulatif de tout ce qui change réellement en mobile — ce n'est pas juste une mise à l'échelle :</p>
+        <ul className="_row">
+          <ListItem><strong>Grille</strong> : gouttière <strong>12.5px</strong> (25px desktop) ; toutes les grilles de cartes (<code>.artist-grid</code>, <code>.agenda-grid</code>, <code>.agenda-grid--past</code>) passent en <strong>1 colonne</strong>, gap conservé à 2.5rem ; <code>.artist-meta</code> en 1 colonne.</ListItem>
+          <ListItem><strong>Typographie</strong> : <code>.textsize-small</code> passe à <strong>0.66667rem / 1.08333</strong> ; le wordmark home passe à <code>clamp(2.5rem, 13vw, 13rem)</code> avec <strong>2rem de marge latérale</strong> (3rem desktop) pour ne plus toucher les bords.</ListItem>
+          <ListItem><strong>Header</strong> : padding <code>1rem 2.08333rem</code> ; <strong>fil d'ariane masqué</strong> (affiché seulement ≥ 768px) — navigation via le menu plein écran ; nom de la marque masqué (<code>.header-brand-name</code>), logo seul.</ListItem>
+          <ListItem><strong>Accueil</strong> : les 4 icônes passent en <strong>grille 2×2</strong>, icônes <strong>112px</strong> (140px desktop), centrées, gap <code>2rem 1rem</code>.</ListItem>
+          <ListItem><strong>Footer home</strong> : carte fixed toujours en bas à droite mais <strong>right 1rem / bottom 1rem</strong> (2.5rem / 1.5rem desktop) ; description masquée tant que « + Contacts &amp; infos » n'est pas déplié.</ListItem>
+          <ListItem><strong>Interactions</strong> : le hover n'existe pas au tactile — chaque effet hover a son équivalent tap/focus (<code>:focus-visible</code>) ; le burst de particules reste actif au toucher tant que reduced-motion est désactivé.</ListItem>
+          <ListItem><strong>Règle</strong> : toujours tester chaque nouvelle page en 375px de large (iPhone SE) — une règle cassée en mobile est une règle cassée, point.</ListItem>
+        </ul>
       </section>
 
       <section aria-labelledby="ds-visuels" id="ds-visuels" className="_row">
