@@ -65,6 +65,23 @@ export default function Presse() {
           <li><a href="/vcard/roxane-gire">vCard — Roxane Gire</a></li>
         </ul>
       </section>
+
+      <section aria-labelledby="presse-logos" className="_row">
+        <h2 id="presse-logos">Logos à télécharger</h2>
+        <p className="_row textsize-regular-lh-small">
+          Le logo contour en nos deux couleurs officielles — <strong>rouge #DB0000</strong> et
+          <strong>mono #343434</strong> — en SVG (vectoriel, toute taille) et PNG (512 / 1024 px).
+          Fond transparent. Merci de ne pas déformer ni changer la couleur.
+        </p>
+        <ul className="__row release-links">
+          <li><a href="/assets/brand/logo-rouge.svg" download="le-label-records-logo-rouge.svg">SVG — rouge #DB0000</a></li>
+          <li><a href="/assets/brand/logo-mono.svg" download="le-label-records-logo-mono.svg">SVG — mono #343434</a></li>
+          <li><a href="/assets/brand/logo-rouge-512.png" download="le-label-records-logo-rouge-512.png">PNG 512 — rouge</a></li>
+          <li><a href="/assets/brand/logo-rouge-1024.png" download="le-label-records-logo-rouge-1024.png">PNG 1024 — rouge</a></li>
+          <li><a href="/assets/brand/logo-mono-512.png" download="le-label-records-logo-mono-512.png">PNG 512 — mono</a></li>
+          <li><a href="/assets/brand/logo-mono-1024.png" download="le-label-records-logo-mono-1024.png">PNG 1024 — mono</a></li>
+        </ul>
+      </section>
     </>
   )
 }

@@ -34,6 +34,9 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sé
 - Label « Catalogue » → **« Artists »** (nav, icônes home, titres).
 - Page artiste : h1 `clamp(3rem, 9vw, 8rem)`, « Autres artistes » en `$fs-h2` ; hero rééquilibré (cover 380px = taille carte artiste).
 
+### Ajouté (2026-12-16, suite)
+- **Kit média logos** sur `/presse` : logo contour téléchargeable aux 2 couleurs officielles (rouge `#DB0000`, mono `#343434`) en SVG + PNG 512/1024 (`public/assets/brand/`, attribut `download`).
+
 ## [Unreleased]
 
 ### Changé
