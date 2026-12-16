@@ -1,4 +1,7 @@
 {
-  "_comment": "Covers réelles des sorties, auto-hébergées dans public/assets/covers/ (CSP img-src 'self'). Mapping sortie id -> chemin local. Non synchronisé depuis Notion : à maintenir ici (ou via un futur champ Notion).",
-  "brawn": "/assets/covers/brawn.webp"
+  "_comment": "Covers/visuels auto-hébergés dans public/assets/covers/ (CSP img-src 'self'). Clés : id de sortie (cartes Sorties) ou \"artist:<id>\" (visuel artiste). Non synchronisé depuis Notion.",
+  "brawn": "/assets/covers/brawn.webp",
+  "artist:montevideo": "/assets/covers/brawn.webp",
+  "artist:k0rrobor": "/assets/covers/k0rrobor.webp",
+  "artist:teknotrokids": "/assets/covers/teknotrokids.webp"
 }

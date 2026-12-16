@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { usePageMeta, useJsonLd } from '../seo.js'
-import { artistes, sorties, byDateDesc } from '../data.js'
+import { artistes, sorties, byDateDesc, covers } from '../data.js'
 import Hero from '../components/ui/Hero.jsx'
 import Lead from '../components/ui/Lead.jsx'
 import ReleaseCard from '../components/ReleaseCard.jsx'
@@ -31,8 +31,7 @@ export default function Catalogue() {
 
   return (
     <>
-      <Hero compact title="Artistes" />
-      <Lead className="_row">Les artistes du label, aussi sur Bandcamp.</Lead>
+      <Hero compact title="Artists" />
 
       <ul className="artist-grid" role="list">
         {artistes.map((a) => (
@@ -43,7 +42,7 @@ export default function Catalogue() {
               </header>
               <footer className="artist-card-footer">
                 <span className="artist-card-genre">{a.genre}</span>
-                <Cover label={a.name} dithered />
+                <Cover label={a.name} dithered image={covers[`artist:${a.id}`] || null} />
               </footer>
             </Link>
           </li>

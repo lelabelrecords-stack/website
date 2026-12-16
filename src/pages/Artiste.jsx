@@ -48,7 +48,7 @@ export default function Artiste() {
           <Hero compact title={artiste.name} />
         </div>
         <div className="artist-hero-cover">
-          <Cover label={artiste.name} dithered image={artistSorties.length ? covers[artistSorties[0].id] || null : null} />
+          <Cover label={artiste.name} dithered image={covers[`artist:${artiste.id}`] || (artistSorties.length ? covers[artistSorties[0].id] || null : null)} />
         </div>
       </section>
 

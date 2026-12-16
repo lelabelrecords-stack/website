@@ -152,9 +152,10 @@
   padding-bottom: 0;
 }
 
-// --- Carte de sortie : plus d'air entre la pochette et le bloc texte ---
+// --- Carte de sortie : gap réduit au-dessus du bloc texte + marge basse 1em (desktop + mobile) ---
 .release > div {
-  padding-top: 1rem;
+  padding-top: 0.5rem; // moins d'espace entre la pochette et le texte
+  margin-bottom: 1em; // respiration sous la carte
 }
 
 // --- Vraie cover (image auto-hébergée) rendue en duotone couleur d'accent ---
