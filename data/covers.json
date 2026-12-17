@@ -1,5 +1,5 @@
 {
-  "_comment": "Visuels auto-hébergés dans public/assets/covers/ (CSP img-src 'self'). Clés : id de sortie (cover officielle EP/LP/single) ou \"artist:<id>\" (photo du groupe). Non synchronisé depuis Notion.",
+  "_comment": "Visuels auto-hébergés dans public/assets/covers/ (CSP img-src 'self'). Clés : id de sortie (cover officielle EP/LP/single) ou \"artist:<id>\" (photo du projet artistique). Non synchronisé depuis Notion.",
   "brawn": "/assets/covers/brawn.webp",
   "vision": "/assets/covers/vision.webp",
   "teknotrokids-lp": "/assets/covers/teknotrokids-lp.webp",

@@ -13,6 +13,12 @@
 
 Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sémantique.
 
+## 2026-12-16 — Vocabulaire : « projet artistique » au lieu de « groupe »
+
+- `/le-label` (Accompagnement) : « chaque groupe » → « chaque projet artistique » (src/pages/LeLabel.jsx).
+- Bio KØRROBOR : « au sein du groupe Gothking » → « au sein du projet artistique Gothking » — corrigé dans `data/artistes.json` **et** dans Notion (base Artistes), plus le commentaire de `data/covers.json` (« photo du projet artistique »).
+- Audit du reste : aucune autre occurrence de « groupe » dans data/, src/pages, public/, ni dans les bases Notion (Sorties, News, Événements, Config, Presse, Épisodes, Antenne — vérifié par requêtes SQL ; la base Social ne contient que des noms de plateformes). La story Tab « Groupe » reste : c'est un nom de démo d'onglets, pas du contenu éditorial.
+
 ## 2026-12-16 — Storybook thémé aux couleurs du label
 
 - `.storybook/preview.js` : `theme: create({...})` (`storybook/theming`) — base light, `colorPrimary #DB0000`, `colorSecondary #343434`, fonds/barres blancs, `appBorderColor #DB0000`, sélection sidebar `#DB0000`, hover `#F9DEDE`, marque « Le Label Records — Design system » + `brandImage /assets/brand/logo-mono.svg` pointant vers le-label.org.

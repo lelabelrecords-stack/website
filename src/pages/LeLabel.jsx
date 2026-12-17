@@ -20,7 +20,7 @@ export default function LeLabel() {
       <section aria-labelledby="lelabel-ligne" className="_row">
         <h2 id="lelabel-ligne">Accompagnement</h2>
         <p className="_row">
-          On accompagne chaque groupe de près et sur la durée, avec des humains : un interlocuteur
+          On accompagne chaque projet artistique de près et sur la durée, avec des humains : un interlocuteur
           direct, des temps de travail commun pour préparer les sorties et la scène, des concerts
           qu'on organise avec les artistes, et une visibilité à la radio et dans la presse.
           On avance avec eux, pas à leur place — on partage les décisions, les contacts et les moyens.
