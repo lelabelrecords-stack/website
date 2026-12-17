@@ -26,6 +26,11 @@ Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sé
 - Bio KØRROBOR : « au sein du groupe Gothking » → « au sein du projet artistique Gothking » — corrigé dans `data/artistes.json` **et** dans Notion (base Artistes), plus le commentaire de `data/covers.json` (« photo du projet artistique »).
 - Audit du reste : aucune autre occurrence de « groupe » dans data/, src/pages, public/, ni dans les bases Notion (Sorties, News, Événements, Config, Presse, Épisodes, Antenne — vérifié par requêtes SQL ; la base Social ne contient que des noms de plateformes). La story Tab « Groupe » reste : c'est un nom de démo d'onglets, pas du contenu éditorial.
 
+## 2026-12-16 — Storybook 100 % à la charte (manager + docs + canvas)
+
+- `.storybook/manager.js` : thème `create()` (rouge #DB0000 / mono #343434, fonds blancs, filet rouge, marque + logo mono) ; `.storybook/manager-head.html` : CSS de charte sur le manager (sidebar blanche filet rouge, liens mono, survol/sélection rouge #DB0000 sur #F9DEDE, barre blanche, focus rouge) — vérifié en capture : le manager est bien rouge/blanc.
+- `.storybook/preview-head.html` : CSS de charte dans l'iframe (titres docs 900 rouges, liens rouges, blocs code et tableaux à filet rouge, fond blanc) ; `preview.js` : `docs.theme` + `backgrounds` blanc par défaut ; `main.js` : `../public` servi (logo). Titre + favicon du site. Vérifié en capture (docs rouges/blanc). `build-storybook` OK.
+
 ## 2026-12-16 — Storybook thémé aux couleurs du label
 
 - `.storybook/preview.js` : `theme: create({...})` (`storybook/theming`) — base light, `colorPrimary #DB0000`, `colorSecondary #343434`, fonds/barres blancs, `appBorderColor #DB0000`, sélection sidebar `#DB0000`, hover `#F9DEDE`, marque « Le Label Records — Design system » + `brandImage /assets/brand/logo-mono.svg` pointant vers le-label.org.

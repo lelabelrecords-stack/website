@@ -1,3 +1,29 @@
 <meta name="robots" content="noindex, nofollow" />
 <title>Le Label Records — Design system</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<style>
+  /* Charte Le Label Records dans le preview (canvas stories + pages docs) */
+  :root { --ll-accent: #DB0000; --ll-mono: #343434; --ll-bg: #FFFFFF; --ll-on-accent: #FFFFFF; }
+  html, body { background: var(--ll-bg); color: var(--ll-mono); }
+  /* Liens et éléments interactifs en rouge */
+  #storybook-root a, .sbdocs a, .docs-story a { color: var(--ll-accent); }
+  /* Titres des pages docs en accent, graisse 900 comme le site */
+  .sbdocs h1, .sbdocs h2, .sbdocs h3, .sbdocs .sbdocs-title { color: var(--ll-accent); font-weight: 900; }
+  .sbdocs h1, .sbdocs .sbdocs-title { text-transform: uppercase; letter-spacing: 0.02em; }
+  /* Blocs de code : filet accent comme .ds-code du site */
+  .sbdocs pre, .sbdocs code, .docs-story pre { border: 1px solid var(--ll-accent); background: var(--ll-bg); color: var(--ll-mono); }
+  .sbdocs pre { padding: 1rem; }
+  .sbdocs code { padding: 0.1em 0.3em; font-size: 0.85em; }
+  .sbdocs pre code { border: 0; padding: 0; }
+  /* Tableaux des docs : filets accent comme .ds-table */
+  .sbdocs table { border-collapse: collapse; font-size: 0.85rem; }
+  .sbdocs table th, .sbdocs table td { border: 1px solid var(--ll-accent); padding: 0.5rem 0.75rem; text-align: left; }
+  .sbdocs table th { font-weight: 700; }
+  /* Badges / chips */
+  .sbdocs .badge, .sbdocs [class*="badge"] { border: 1px solid var(--ll-accent); color: var(--ll-accent); }
+  /* Boutons de la barre d'outils du canvas */
+  #storybook-panel-root button:hover { color: var(--ll-accent); }
+  /* Séparateurs et textes secondaires en mono doux */
+  .sbdocs hr { border: 0; border-top: 1px solid var(--ll-accent); }
+  .sbdocs p, .sbdocs li { color: var(--ll-mono); }
+</style>

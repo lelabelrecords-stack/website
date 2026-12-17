@@ -1,0 +1,26 @@
+<style>
+  /* Charte Le Label Records appliquée au manager Storybook (rouge #DB0000 / mono #343434 sur blanc) */
+  :root { --ll-accent: #DB0000; --ll-mono: #343434; --ll-bg: #FFFFFF; --ll-soft: #F9DEDE; }
+  html, body, #root { background: var(--ll-bg) !important; }
+  /* Barre du haut : blanche, filet rouge, texte mono */
+  header { background: var(--ll-bg) !important; border-bottom: 1px solid var(--ll-accent) !important; box-shadow: none !important; }
+  header, header * { color: var(--ll-mono) !important; }
+  header a:hover, header button:hover { color: var(--ll-accent) !important; }
+  /* Marque en haut à gauche : rouge */
+  header [class*="brand"] a, header [class*="brand"] span, header img[alt*="Label"] { color: var(--ll-accent) !important; }
+  /* Sidebar : blanche, liens mono, survol/actif rouge */
+  nav, aside, [class*="sidebar"] { background: var(--ll-bg) !important; border-right: 1px solid var(--ll-accent) !important; }
+  nav a, [class*="sidebar"] a { color: var(--ll-mono) !important; }
+  nav a:hover, [class*="sidebar"] a:hover { color: var(--ll-accent) !important; background: var(--ll-soft) !important; }
+  nav [aria-current="page"], nav [class*="selected"] a, [class*="sidebar"] [class*="selected"] a { color: var(--ll-accent) !important; background: var(--ll-soft) !important; font-weight: 700; }
+  nav [class*="root"] > a, [class*="sidebar"] [class*="root"] { color: var(--ll-accent) !important; font-weight: 900; text-transform: uppercase; }
+  /* Liens et accents divers en rouge */
+  a { color: var(--ll-accent); }
+  button:hover, [role="tab"]:hover { color: var(--ll-accent) !important; }
+  [role="tab"][aria-selected="true"] { color: var(--ll-accent) !important; border-color: var(--ll-accent) !important; }
+  /* Panneaux (contrôles, a11y) : filets rouges, textes mono */
+  [class*="panel"], [id="storybook-panel-root"] { background: var(--ll-bg) !important; border-left: 1px solid var(--ll-accent) !important; }
+  [class*="panel"] * { color: var(--ll-mono); }
+  input, select, textarea { border-color: var(--ll-accent) !important; }
+  :focus-visible { outline: 2px solid var(--ll-accent) !important; outline-offset: 2px; }
+</style>
