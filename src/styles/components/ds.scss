@@ -45,3 +45,110 @@
   overflow-x: auto;
   white-space: pre;
 }
+
+// --- Mise en page façon Carbon (structure uniquement, charte Le Label conservée) ---
+
+// Sommaire latéral fixe + contenu (1 colonne en mobile)
+.ds-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media (min-width: $tablet) {
+  .ds-layout {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .ds-toc {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+.ds-toc-title {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: $fs-small;
+  margin-bottom: 0.5rem;
+}
+
+.ds-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ds-toc-list a {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.25rem 0 0.25rem 0.5rem;
+  border-left: 2px solid transparent;
+  text-decoration: none;
+  font-size: $fs-small;
+  line-height: $lh-small;
+}
+
+.ds-toc-list a:hover,
+.ds-toc-list a:focus-visible {
+  border-left-color: var(--accent);
+  color: var(--accent);
+}
+
+.ds-toc-num {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.55;
+}
+
+// Numérotation automatique des sections (01, 02, …)
+.ds-content {
+  min-width: 0;
+  counter-reset: ds-sec;
+}
+
+.ds-content > section {
+  counter-increment: ds-sec;
+}
+
+.ds-content > section > h2::before {
+  content: counter(ds-sec, decimal-leading-zero) " — ";
+  color: var(--accent);
+}
+
+// Étiquettes de blocs standard (Usage / Spécifications / Exemple / À faire…)
+.ds-block-label {
+  font-size: $fs-small;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: left;
+  margin-bottom: 0.25rem;
+}
+
+// À faire / À éviter en deux blocs côte à côte (desktop)
+.ds-rules {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: $sp) {
+  .ds-rules {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.ds-rule {
+  border: $bw solid var(--accent);
+  padding: 1rem;
+}
+
+.ds-rule--dont {
+  border-style: dashed;
+}

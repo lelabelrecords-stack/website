@@ -16,6 +16,7 @@ import { config } from '../data.js'
 function PropsTable({ rows }) {
   return (
     <table className="ds-table __row">
+      <caption className="ds-block-label">Spécifications</caption>
       <thead>
         <tr><th scope="col">Prop</th><th scope="col">Type</th><th scope="col">Rôle</th></tr>
       </thead>
@@ -30,15 +31,26 @@ function PropsTable({ rows }) {
 
 function Regles({ faire, eviter }) {
   return (
-    <div className="__row">
-      <p><Label filled>À faire</Label> {faire}</p>
-      <p className="___row"><Label>À éviter</Label> {eviter}</p>
+    <div className="ds-rules __row">
+      <div className="ds-rule ds-rule--do">
+        <p className="ds-block-label">À faire</p>
+        <p>{faire}</p>
+      </div>
+      <div className="ds-rule ds-rule--dont">
+        <p className="ds-block-label">À éviter</p>
+        <p>{eviter}</p>
+      </div>
     </div>
   )
 }
 
 function Code({ children }) {
-  return <pre className="ds-code __row"><code>{children}</code></pre>
+  return (
+    <div className="__row">
+      <p className="ds-block-label">Exemple</p>
+      <pre className="ds-code"><code>{children}</code></pre>
+    </div>
+  )
 }
 
 const TOC = [
@@ -83,13 +95,20 @@ export default function DesignSystem() {
         au fil des ajouts. Une seule source de vérité : tokens → partials → primitives ui/ → Storybook.
       </p>
 
-      <nav aria-label="Sommaire du design system" className="_row">
-        <ul className="release-links">
-          {TOC.map(([id, label]) => (
-            <li key={id}><a href={`#${id}`}>{label}</a></li>
-          ))}
-        </ul>
-      </nav>
+      <div className="ds-layout _row">
+        <aside className="ds-toc">
+          <nav aria-label="Sommaire du design system">
+            <p className="ds-toc-title">Sommaire</p>
+            <ol className="ds-toc-list" role="list">
+              {TOC.map(([id, label], i) => (
+                <li key={id}>
+                  <a href={`#${id}`}><span className="ds-toc-num">{String(i + 1).padStart(2, '0')}</span>{label}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </aside>
+        <div className="ds-content">
 
       <section aria-labelledby="ds-principes" id="ds-principes" className="_row">
         <h2 id="ds-principes">Principes</h2>
@@ -611,6 +630,8 @@ export default function DesignSystem() {
           <ListItem>5. Vérifier : <code>npm run build</code> (le DS ne doit PAS apparaître dans le bundle prod) + <code>npm run build-storybook</code> + rendu SSR des routes (1 <code>h1.hero-title</code> par page).</ListItem>
         </ol>
       </section>
+        </div>
+      </div>
     </>
   )
 }

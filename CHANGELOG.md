@@ -13,6 +13,13 @@
 
 Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versionnage sémantique.
 
+## 2026-12-16 — DS : mise en page façon IBM Carbon (structure uniquement, charte Le Label conservée)
+
+- Sommaire latéral fixe (sticky ≥ 1024px, 14rem) avec entrées numérotées 01–21 et filet actif au survol ; en mobile il passe au-dessus du contenu (vérifié : 390px, aucun débordement).
+- Sections numérotées automatiquement (compteur CSS `ds-sec` : « 01 — Principes »…).
+- Blocs standardisés avec étiquettes capitales : **SPÉCIFICATIONS** (caption des tableaux de props), **EXEMPLE** (au-dessus des blocs de code), **À FAIRE / À ÉVITER** en deux blocs côte à côte (bord plein / pointillé) à la place des anciens labels inline.
+- Styles dans `src/styles/components/ds.scss` (`.ds-layout`, `.ds-toc`, `.ds-content`, `.ds-block-label`, `.ds-rules`). Couleurs/typo/logo inchangés (rouge #DB0000, Archivo). Vérifié en headless : desktop 1440px et mobile 390px. Build + budgets + Storybook OK.
+
 ## 2026-12-16 — Vocabulaire : « projet artistique » au lieu de « groupe »
 
 - `/le-label` (Accompagnement) : « chaque groupe » → « chaque projet artistique » (src/pages/LeLabel.jsx).
