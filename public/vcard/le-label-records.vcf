@@ -10,7 +10,7 @@ EMAIL;TYPE=work;PREF=1:lelabel@le-label.org
 EMAIL;TYPE=work;PREF=2;X-PURPOSE=Démos:lelabel@le-label.org
 ADR;CHARSET=UTF-8;TYPE=work:;;8 rue Nationale;Nîmes;;30000;France
 URL:https://le-label.org
-URL:https://github.com/lelabelrecords-stack/vcard
+URL:https://github.com/lelabelrecords/vcard
 SOCIALPROFILE;TYPE=bandcamp:https://lelabelrecords.bandcamp.com/
 SOCIALPROFILE;TYPE=linktree:https://linktr.ee/le.label
 SOCIALPROFILE;TYPE=youtube:https://www.youtube.com/watch?v=Mn_pscQeAzg
@@ -22,6 +22,6 @@ NOTE;CHARSET=UTF-8:ᖇᗴᑕᗝᖇᗪᔕ ᒪᗩᗷᗴᒪ Ꭵᑎ ᑎîᗰᗴ
   Label² à la radio : Rayvox (un lundi par mois\, 20h\, en direct) · Raj
  e Radio (mar. 20h · 102.5 FM Nîmes / 90.3 FM Avignon) · Radio Alliance+
   (jeu. 19h · 103.2 FM Nîmes + DAB+) Dépôt GitHub : https://github.com/
- lelabelrecords-stack/vcard
+ lelabelrecords/vcard
 REV:2026-11-26T18:30:00Z
 END:VCARD

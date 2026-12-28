@@ -38,7 +38,7 @@ function fixtureRows() {
         email: emailP('lelabel@le-label.org'),
         email_demos: emailP('lelabel@le-label.org'),
         adresse: rich('8 rue Nationale, 30000 Nîmes, France'),
-        design_system_url: urlP('https://lelabelrecords-stack.github.io/website/'),
+        design_system_url: urlP('https://lelabelrecords.github.io/website/'),
         radio_nom: rich('Le Label²'),
         radio_tagline: rich('Une heure, les morceaux qui le définissent.')
       })

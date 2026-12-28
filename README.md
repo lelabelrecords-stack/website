@@ -7,7 +7,7 @@ Site vitrine du **Le Label Records** (label indépendant, Nîmes). React + Vite 
 ## Process de déploiement automatique
 
 ```
-GitHub  lelabelrecords-stack/website   (code source + CI, branche main — dépôt public : runners Actions gratuits et illimités)
+GitHub  lelabelrecords/website   (code source + CI, branche main — dépôt public : runners Actions gratuits et illimités)
    ↓ push sur main → GitHub Actions (.github/workflows/ci.yml : build + audit + budget + validate + tests + lighthouse)
    ↓ push sur main → build natif Cloudflare Pages (projet "website" connecté au repo GitHub)
 Cloudflare Pages  https://le-label.org  (domaine perso ; URL par défaut du projet : https://website-1zw.pages.dev)
@@ -16,13 +16,13 @@ Cloudflare Pages  https://le-label.org  (domaine perso ; URL par défaut du proj
 Dès qu'un commit est poussé sur `main` sur GitHub :
 
 1. La pipeline GitHub Actions (`ci.yml`) build le site (`npm ci && npm run build` → `dist/`, job `build`), valide le `dist/` (job `validate`) et lance audit / budget / tests / lighthouse.
-2. Le projet Cloudflare Pages `website` (**connecté au repo GitHub `lelabelrecords-stack/website`, branche `main`** — dashboard → Workers & Pages → `website` → Settings → Builds & deployments → Connect to Git ; build command : `npm ci && { if [ -n "$NOTION_TOKEN" ]; then npm run sync:notion; else echo "sync Notion ignoré (pas de NOTION_TOKEN)"; fi; } && npm run build`, output `dist`, deploy command **vide**) lance son **build natif** : `npm run build`, puis Pages déploie automatiquement le **build output directory** (`dist`) → déploiement sur https://le-label.org (domaine perso configuré sur le projet Pages ; https://website-1zw.pages.dev reste l'URL par défaut). **Ne pas mettre de « Deploy command » wrangler** dans les réglages de build (voir pièges) ; `wrangler.jsonc` contient `pages_build_output_dir: "dist"` pour les déploiements wrangler manuels.
+2. Le projet Cloudflare Pages `website` (**connecté au repo GitHub `lelabelrecords/website`, branche `main`** — dashboard → Workers & Pages → `website` → Settings → Builds & deployments → Connect to Git ; build command : `npm ci && { if [ -n "$NOTION_TOKEN" ]; then npm run sync:notion; else echo "sync Notion ignoré (pas de NOTION_TOKEN)"; fi; } && npm run build`, output `dist`, deploy command **vide**) lance son **build natif** : `npm run build`, puis Pages déploie automatiquement le **build output directory** (`dist`) → déploiement sur https://le-label.org (domaine perso configuré sur le projet Pages ; https://website-1zw.pages.dev reste l'URL par défaut). **Ne pas mettre de « Deploy command » wrangler** dans les réglages de build (voir pièges) ; `wrangler.jsonc` contient `pages_build_output_dir: "dist"` pour les déploiements wrangler manuels.
 
-Vérification : [Actions GitHub](https://github.com/lelabelrecords-stack/website/actions).
+Vérification : [Actions GitHub](https://github.com/lelabelrecords/website/actions).
 
 ## Secrets à configurer (une seule fois)
 
-**Sur GitHub** — [settings/secrets/actions](https://github.com/lelabelrecords-stack/website/settings/secrets/actions) :
+**Sur GitHub** — [settings/secrets/actions](https://github.com/lelabelrecords/website/settings/secrets/actions) :
 
 - `NOTION_TOKEN` : token de la connexion interne Notion « website-sync » (build + sync manuel).
 
@@ -113,7 +113,7 @@ npm run build-storybook  # build statique dans storybook-static/ (noindex)
 
 Stories : `src/stories/Introduction.mdx`, `src/stories/Fondations.stories.jsx`, `src/stories/Patterns.stories.jsx` + `src/components/ui/*.stories.jsx` (une story par primitive, autodocs + contrôles + panneau a11y). Arborescence (style Ring UI) : racine « Le Label Records » → Welcome (Bienvenue, Principes, Démarrer) / Fondations / Composants/* / Patterns.
 Déploiement : workflow `.github/workflows/storybook-pages.yml` → GitHub Pages, hors du domaine principal :
-https://lelabelrecords-stack.github.io/website/
+https://lelabelrecords.github.io/website/
 Le contrat écrit du DS (`src/pages/DesignSystem.jsx`) est **dev-only** : `npm run dev` → http://localhost:5173/design-system.
 Il n'est pas embarqué dans le build de production (ni dans robots.txt/sitemap).
 
@@ -141,7 +141,7 @@ Il n'est pas embarqué dans le build de production (ni dans robots.txt/sitemap).
 │   ├─ assets/                  # logo contour-rouge.svg (+ variante blanche) : seul visuel du site
 │   ├─ favicon.svg
 │   └─ _redirects               # SPA Cloudflare Pages
-│   └── vcard/                   # cartes de visite statiques servies sur /vcard/ (copiées depuis lelabelrecords-stack/vcard, branche dédiée du dépôt `vcard` ; polices inlinées en data URI — contrat 0 fichier font dans dist/)
+│   └── vcard/                   # cartes de visite statiques servies sur /vcard/ (copiées depuis lelabelrecords/vcard, branche dédiée du dépôt `vcard` ; polices inlinées en data URI — contrat 0 fichier font dans dist/)
 ├── src/
 │   ├─ components/              # Header (nav responsive), Footer, ReleaseCard
 │   ├─ pages/                   # Accueil, Artistes, Sorties, Événements, News, Radio (Le Label²), À propos, Contact, 404

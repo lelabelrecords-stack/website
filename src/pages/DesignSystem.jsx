@@ -611,7 +611,7 @@ export default function DesignSystem() {
         <p className="_row textsize-regular-lh-small">
           Les primitives <code>ui/</code> sont servies en stories isolées (Storybook 10 + addon a11y + pages docs auto)
           sur GitHub Pages, hors du domaine principal (noindex) :
-          <a href={config.design_system_url} target="_blank" rel="noopener noreferrer">lelabelrecords-stack.github.io/website</a>
+          <a href={config.design_system_url} target="_blank" rel="noopener noreferrer">lelabelrecords.github.io/website</a>
           — référencée depuis le pied de page du site, au même niveau que les liens externes (ligne <code>.footer-info</code>, URL dans <code>config.design_system_url</code>).
           Toute la vitrine est aux couleurs de la charte : manager via `.storybook/manager.js` (`create()` de `storybook/theming/create` : primaire <code>#DB0000</code>, secondaire <code>#343434</code>, fonds blancs, filet <code>#DB0000</code>, marque « Le Label Records — Design system » + <code>/assets/brand/logo-mono.svg</code>) renforcé par `.storybook/manager-head.html` (sidebar blanche, liens mono, sélection rouge, barre blanche filetée) ; pages docs via `parameters.docs.theme` + `.storybook/preview-head.html` (titres/liens/code/tableaux en rouge sur blanc, favicon `/favicon.svg`, fond canvas blanc via `backgrounds`).
           Local : <code>npm run storybook</code> → http://localhost:6006 · build :
